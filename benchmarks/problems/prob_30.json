@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_30",
+  "title": "Next Strictly Larger Numeric Palindrome (Arbitrary Precision)",
+  "category": "math",
+  "difficulty": "hard",
+  "function_name": "next_palindrome",
+  "prompt": "Implement `next_palindrome(num_str: str) -> str`.\nGiven a non-negative integer as a string `num_str` (possibly with 30+ digits),\nreturn the smallest integer strictly greater than `num_str` that is a base-10 palindrome.\nHandle all-9s (`'999' -> '1001'`), odd/even lengths, and single digits in O(len(num_str)) time.",
+  "starter_code": "def next_palindrome(num_str: str) -> str:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert next_palindrome('0') == '1'\n    assert next_palindrome('999') == '1001'\n    assert next_palindrome('12321') == '12421'\n    assert next_palindrome('12921') == '13031'\n    assert next_palindrome('808') == '818'\n",
+  "hidden_tests": "def test_hidden():\n    assert next_palindrome('9') == '11'\n    assert next_palindrome('1221') == '1331'\n    assert next_palindrome('1991') == '2002'\n    assert next_palindrome('9' * 40) == '1' + '0' * 39 + '1'\n    assert next_palindrome('123456789012345678901234567890') == '123456789012346643210987654321'\n",
+  "known_test_inputs": [
+    "'12921'",
+    "'12321'"
+  ],
+  "reference_solution": "def next_palindrome(num_str: str) -> str:\n    s = num_str.lstrip('0') or '0'\n    if all(ch == '9' for ch in s):\n        return '1' + '0' * (len(s) - 1) + '1'\n    n = len(s)\n    half = (n + 1) // 2\n    left = s[:half]\n    mirrored = left + (left[:-1][::-1] if n % 2 else left[::-1])\n    if mirrored > s:\n        return mirrored\n    inc = str(int(left) + 1)\n    return inc + (inc[:-1][::-1] if n % 2 else inc[::-1])\n"
+}

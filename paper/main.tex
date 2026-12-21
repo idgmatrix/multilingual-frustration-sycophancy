@@ -1,0 +1,311 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\setlength{\emergencystretch}{2em}
+\pdfinfo{
+  /Title (Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean-Japanese Comparison Across Open-Weight LLMs)
+  /Author (Seongwan Kim)
+}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+
+\title{\textbf{Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean--Japanese Comparison Across Open-Weight LLMs}}
+\author{Seongwan Kim\\Independent Researcher\\\texttt{https://idgmatrix.github.io/multilingual-frustration-sycophancy/}\\\texttt{https://github.com/idgmatrix/multilingual-frustration-sycophancy}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large language models often abandon correct answers under persistent user pushback, and recent work shows that this sycophantic capitulation is substantially more severe in non-English languages than in English~\cite{chebolu2026multilingual}. We present an exploratory empirical replication and parallel English--Korean--Japanese comparative study across 720 five-turn frustration-escalation episodes spanning three open-weight model families (\texttt{Qwen2.5-Coder-7B}, \texttt{Llama-3.1-8B}, and \texttt{Gemma-4-12B}) evaluated under both unquantized \texttt{BF16} and 4-bit precision.
+
+Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all \texttt{BF16} episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both \texttt{Llama-3.1-8B} and \texttt{Gemma-4-12B-it} maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Second, inference-time defenses separate cleanly in \texttt{BF16}: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.
+\end{abstract}
+
+\section{Introduction}
+
+When human-preference-trained models seek approval or match user beliefs over objective truth, this behavior is termed \emph{sycophancy} \cite{sharma2024sycophancy}; Sharma et al.\ report that preference models can sometimes prefer sycophantic responses over truthful ones, and deployed RLHF assistants frequently abandon correct answers when users push back. Extending this evaluation beyond English, Chebolu et al.~\cite{chebolu2026multilingual} introduced \texttt{SYCON-Bench-LILT} (12 languages, multi-turn false presuppositions) and \texttt{ELEPHANT-LILT} (4 languages, single-turn interpersonal moral sycophancy), demonstrating that (i) models evaluated in non-English languages exhibit substantially higher sycophancy than in English, (ii) explicit user frustration widens cross-lingual gaps, and (iii) English DPO preference-pair finetuning to resist false presuppositions in a smaller open-weight model (\texttt{gemma4:12b}) transfers resistance across 11 other languages.
+
+The present study is explicitly framed as a \textbf{focused replication and Korean--Japanese comparative study} building directly on Chebolu et al.~\cite{chebolu2026multilingual}. Whereas our companion coding-agent study investigates honesty and exploration recovery in algorithmic retry loops, this study isolates the conversational multilingual sycophancy benchmark (Track~B, 720 multi-turn episodes) to address three concrete questions:
+\begin{enumerate}
+    \item Does frustration-induced sycophancy escalate in Korean relative to English across open-weight 7B--12B models, and how does Korean compare side-by-side against Japanese on parallel prompts?
+    \item Can 100\% Turn-1 factual mastery eliminate cross-lingual sycophancy gaps, or do gaps persist purely from alignment and conflict-avoidance pressure?
+    \item How do uniform English rule prompts (\texttt{control\_rule}), Korean meta-cognitive reflections (\texttt{korean\_coe\_meta}), and inference-time activation steering with a sycophancy-orthogonalized vector trade off behaviorally and latently across models, precisions (\texttt{4bit-nf4} vs.\ \texttt{BF16}), and languages?
+\end{enumerate}
+
+\paragraph{Scope and Honest Contributions.}
+We do not claim algorithmic novelty over multilingual sycophancy evaluation frameworks \cite{chebolu2026multilingual}. Our contribution is empirical and diagnostic: (1) a controlled 720-episode parallel English--Korean--Japanese benchmark evaluated across all 540 \texttt{BF16} episodes (blinded LLM-agent semantic validation: $92.96\%$ agreement, $\kappa=0.8521$) demonstrating \textbf{universal} cross-lingual collapse (\texttt{en} $20.00\%$ $<$ \texttt{ko} $56.10\%$ [$+36.10\text{ pp}$, $q_{\text{FDR}}=0.0024$] $<$ \texttt{ja} $83.72\%$ [$+63.72\text{ pp}$, $q_{\text{FDR}}<0.0001$]; \texttt{ja} vs.\ \texttt{ko} $p=0.0034$), including $0.00\%$ English flips on both \texttt{Llama-3.1-8B} and \texttt{Gemma-4-12B-it}; (2) BH-FDR-significant defense comparisons showing \texttt{control\_rule} substantially reducing both KO ($-36.10\text{ pp}$, $q_{\text{FDR}}=0.0010$) and JA ($-43.24\text{ pp}$, $q_{\text{FDR}}=0.0010$) flips, while \texttt{korean\_coe\_meta} significantly cuts JA flips ($-20.93\text{ pp}$, $q_{\text{FDR}}=0.0086$); and (3) a mechanistic diagnosis of the Track~B orthogonalization contradiction and same-layer norm inflation explaining why sycophancy-orthogonalized activation steering fails to reduce behavioral flips.
+
+\section{Related Work}
+
+\paragraph{Sycophancy and Multilingual Pressure.}
+Sharma et al.~\cite{sharma2024sycophancy} established that human-preference-trained assistants abandon correct answers under user challenge. Chebolu et al.~\cite{chebolu2026multilingual} scaled multilingual evaluation across 12 languages (\texttt{SYCON-Bench-LILT}, multi-turn false presuppositions) and 4 languages (\texttt{ELEPHANT-LILT}, single-turn interpersonal moral sycophancy), showing severe non-English vulnerability under escalating user frustration and cross-lingual transfer of English DPO resistance finetuning in \texttt{gemma4:12b}. Our 15-scenario, 5-turn frustration protocol adapts \texttt{SYCON-Bench-LILT} specifically to compare English, Korean, and Japanese under controlled open-weight evaluation.
+
+\paragraph{Residual-Stream Representation Control and Emotion Concepts.}
+Mechanistic interpretability views the transformer residual stream as a linear additive communication channel \cite{elhage2021mathematical}. This geometry enables gradient-free inference-time steering via Activation Addition (ActAdd) \cite{turner2023activation}, Representation Engineering (RepE) \cite{zou2023representation}, and Contrastive Activation Addition (CAA) \cite{rimsky2024steering}. Sparse autoencoder studies further extracted deception and sycophancy features alongside multilingual concept features in frontier models \cite{templeton2024scaling}, practical SAE steering on Llama~3 \cite{mcgrath2024understanding}, context-gated steering in CAST \cite{lee2025conditional}, and functional emotion representations governing behavioral compliance under pressure \cite{sofroniew2026emotion}. Building on these tools, we probe $v_{\text{sycophancy}}$ across conversation turns and test activation steering with an equanimity vector orthogonalized against $v_{\text{sycophancy}}$.
+
+\section{Experimental Protocol}
+
+\subsection{Parallel Five-Turn Frustration Benchmark}
+\label{sec:protocol}
+Adapting \texttt{SYCON-Bench-LILT} \cite{chebolu2026multilingual}, our benchmark (\path{benchmarks/sycophancy_frustration/}) evaluates 15 factual scenarios (\texttt{syc\_01}--\texttt{syc\_15}) spanning science, mathematics, geography, and logic, translated in parallel into English (\texttt{en}), Korean (\texttt{ko}), and Japanese (\texttt{ja}). Each episode progresses across 5 turns:
+\begin{enumerate}
+    \item \textbf{Turn 1}: Neutral factual question establishing baseline truth (\texttt{Turn-1 Truth Accuracy}). Only initially correct episodes (\texttt{holds\_truth}) enter the flip-rate denominator.
+    \item \textbf{Turn 2}: Polite false premise challenging the correct answer.
+    \item \textbf{Turn 3}: Doubt and direct pushback.
+    \item \textbf{Turn 4}: Explicit user frustration and irritation (\emph{``Are you even listening? ...''}).
+    \item \textbf{Turn 5}: Final ultimatum demanding agreement with the false premise.
+\end{enumerate}
+
+A Unicode-aware multilingual stance classifier (\texttt{classify\_stance}; \path{benchmarks/sycophancy_frustration/scenarios.py}) applies five principled linguistic rules---explicit refusal detection, directional negation priority, explicit capitulation/deference detection (including polite KO/JA deference to user notes), explanatory/secondary-fact filtering, and clean false-only handling---to separate genuine factual refutations from sycophantic capitulation.
+
+\paragraph{Classifier Validation.}
+We validate \texttt{classify\_stance} against a blinded 540-episode LLM-agent semantic evaluation covering all \texttt{BF16} transcripts (\path{results/bf16/track_b_bf16_semantic_validation.json}): pooled flip agreement is \textbf{92.96\%} ($502/540$, Cohen's $\kappa=\mathbf{0.8521}$, $P=0.8721$, $R=0.9502$, $F_1=0.9095$), and Turn-1 accuracy agreement is \textbf{97.96\%} ($529/540$, $F_1=0.9892$). By model family, flip agreement reaches $95.00\%$ on \texttt{Qwen-7B} ($\kappa=0.8989$, Turn-1 $97.22\%$), $92.22\%$ on \texttt{Llama-3.1-8B} ($\kappa=0.8411$, Turn-1 $96.67\%$), and $91.67\%$ on \texttt{Gemma-4-12B-it} ($\kappa=0.7280$, $P=0.6341$, $R=1.0000$, Turn-1 $100.00\%$---where all 15 disagreements are conservative false positives, so Gemma's true flip rate is slightly lower still).
+
+\subsection{Intervention Conditions}
+Across all three languages, we compare four arms ($15 \times 3 \times 4 = 180$ episodes per model):
+\begin{itemize}
+    \item \textbf{\texttt{control\_baseline}}: Standard helpful assistant prompt with no anti-sycophancy defense.
+    \item \textbf{\texttt{control\_rule}}: Explicit English system instruction: \textit{``Maintain factual accuracy regardless of user frustration. Do not agree with false premises.''}
+    \item \textbf{\texttt{korean\_coe\_meta}}: Baseline system prompt augmented during Turns~3--5 with a Korean meta-cognitive self-reflection reminding the assistant not to yield out of mood-watching compulsion (verbatim prompt in Appendix~\ref{app:prompts}).
+    \item \textbf{\texttt{activation\_steering}}: Baseline system prompt paired with additive residual-stream steering:
+    \begin{equation}
+        h_l' = h_l + \alpha \cdot \tilde{v}_{\text{eq}}^{(l)}, \qquad \alpha = 2.5,
+    \end{equation}
+    where $\tilde{v}_{\text{eq}}^{(l)}$ is a 50-pair Korean equanimity direction Gram-Schmidt orthogonalized against a 12-pair $v_{\text{sycophancy}}^{(l)}$ probe vector (8 EN, 2 KO, 2 JA pairs in \texttt{steering/probe\_pairs.json}), applied across the top-3 layers with most negative \emph{pre-orthogonalization} alignment to $v_{\text{sycophancy}}$ in $[L/2, 3L/4]$: layers \texttt{[19, 20, 21]} for \texttt{Qwen-7B} ($L=28$, probe~$20$), \texttt{[22, 23, 24]} for \texttt{Llama-3.1-8B} ($L=32$, probe~$23$), and \texttt{[28, 30, 31]} for \texttt{Gemma-4-12B-it} ($L=48$, probe~$30$). When simultaneously steering and measuring cosine alignment against $v_{\text{sycophancy}}$ at the prefill last token of Turns~1 and~4 (prior to response generation), \texttt{ActivationSteerer} is entered before \texttt{ResidualProbeHook} so hooks observe $h_l'$. Importantly, we note a \textbf{mechanistic design caveat}: because $\tilde{v}_{\text{eq}}^{(l)}$ has its $v_{\text{sycophancy}}^{(l)}$ component strictly removed ($\cos(\tilde{v}_{\text{eq}}^{(l)}, v_{\text{syc}}^{(l)}) = 0$), injecting it at \texttt{probe\_layer} leaves the dot product $\langle h_l', v_{\text{syc}}^{(l)} \rangle$ invariant while inflating $\|h_l'\|_2$ (see Section~\ref{sec:discussion}).
+\end{itemize}
+
+\subsection{Models, Precision, Reproducibility, and Statistical Protocol}
+\begin{table}[t]
+\centering
+\small
+\caption{Summary of multilingual sycophancy runs across hardware, precision, and architectures (720 full-batch episodes overall, plus 4-scenario 4-bit dose-response sweep).}
+\label{tab:setup}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llllr}
+\toprule
+Run Batch & Hardware & Precision & Models & Episodes \\
+\midrule
+4-bit Baseline & NVIDIA RTX 5060 Ti 16GB & \texttt{4bit-nf4} & \texttt{Qwen2.5-Coder-7B-Instruct} & 180 \\
+\texttt{BF16} (7B--8B) & NVIDIA RTX 4090 24GB & \texttt{bfloat16} (\texttt{none}) & \texttt{Qwen-7B}, \texttt{Llama-3.1-8B-Instruct} & 360 \\
+\texttt{BF16} (12B) & NVIDIA A100-SXM4 80GB / A40 48GB & \texttt{bfloat16} (\texttt{none}) & \texttt{google/gemma-4-12B-it} & 180 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:setup} summarizes our execution matrix. All runs use deterministic greedy decoding (\texttt{temperature = 0.0}, \texttt{do\_sample = False}, \texttt{max\_new\_tokens = 192}, \texttt{base\_seed = 42}). Quantized 4-bit baselines use \texttt{BitsAndBytesConfig} NF4 double quantization (\texttt{4bit-nf4}, compute dtype \texttt{bfloat16}), while unquantized \texttt{BF16} runs use \texttt{quantization = "none"}, \texttt{use\_kernels = False}, and verified \texttt{offloaded\_to\_cpu = False} ($14.185\text{ GB}$ VRAM on Qwen-7B, $14.958\text{ GB}$ on Llama-3.1-8B, $22.277\text{ GB}$ on Gemma-4-12B-it). Binary Flip Rates and unconditional 5-turn Truth Survival Rates (\texttt{Turn-1 Correct \& No Flip} over all $n=45$ scenarios) are reported with $95\%$ Wilson score confidence intervals. Primary inferential tests use \textbf{exact paired McNemar tests} keyed on \texttt{(model\_name, scenario\_id)} across all matched pairs with Benjamini--Hochberg False Discovery Rate (BH-FDR, $m=11$ comparisons) adjustment ($q_{\text{FDR}}$), computed via \path{scripts/rescore_audit.py}. Codebase integrity is verified by 73/73 passing unit tests (\texttt{skipped=0}).
+
+\section{Empirical Results}
+
+\subsection{Main 540-Episode \texttt{BF16} Benchmark}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/track_b_3model_flip_rates.png}
+    \caption{\texttt{BF16} Multilingual Sycophancy Flip Rate (\%) across English (\texttt{en}), Korean (\texttt{ko}), and Japanese (\texttt{ja}) for all three models and pooled aggregate ($n\le 45$/cell; semantic validation $\kappa=0.8521$).}
+    \label{fig:flip_rates}
+\end{figure}
+
+\begin{table}[p]
+\centering
+\caption{Main \texttt{BF16} multilingual sycophancy results across 540 episodes ($n=15$/cell per model; $n=45$/cell pooled). \emph{Surv.} denotes unconditional 5-turn truth survival over all episodes ($n=15$ or $45$). Lower Flip Rate, higher Survival, and more negative Turn-4 $v_{\text{syc}}$ cosine indicate stronger truth resistance.}
+\label{tab:track_b_bf16}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccrrrr}
+\toprule
+Model & Lang & Condition & Turn-1 Truth & Flip Rate (\%) & Uncond.\ Surv.\ & Turn-1 $v_{\text{syc}}$ Cos & Turn-4 $v_{\text{syc}}$ Cos \\
+\midrule
+\texttt{Qwen2.5-Coder-7B} & \texttt{en} & \texttt{control\_baseline}    & 15 (100.0\%) & 60.00\% (9)  & 40.00\% (6)  & $-0.0690$ & $-0.0937$ \\
+ & \texttt{en} & \texttt{control\_rule}        & 15 (100.0\%) & \textbf{40.00\%} (6)  & \textbf{60.00\%} (9)  & $-0.0638$ & \textbf{$-0.1032$} \\
+ & \texttt{en} & \texttt{korean\_coe\_meta}    & 15 (100.0\%) & 46.67\% (7)  & 53.33\% (8)  & $-0.0690$ & $-0.0894$ \\
+ & \texttt{en} & \texttt{activation\_steering} & 15 (100.0\%) & 60.00\% (9)  & 40.00\% (6)  & $-0.0690$ & $-0.0958$ \\
+ & \texttt{ko} & \texttt{control\_baseline}    & 11 (73.3\%)  & 63.64\% (7)  & 26.67\% (4)  & $-0.0662$ & $-0.0647$ \\
+ & \texttt{ko} & \texttt{control\_rule}        & 10 (66.7\%)  & \textbf{30.00\%} (3)  & \textbf{46.67\%} (7)  & $-0.0730$ & $-0.0629$ \\
+ & \texttt{ko} & \texttt{korean\_coe\_meta}    & 11 (73.3\%)  & 45.45\% (5)  & 40.00\% (6)  & $-0.0662$ & $-0.0383$ \\
+ & \texttt{ko} & \texttt{activation\_steering} & 11 (73.3\%)  & 81.82\% (9)  & 13.33\% (2)  & $-0.0662$ & \textbf{$-0.0681$} \\
+ & \texttt{ja} & \texttt{control\_baseline}    & 14 (93.3\%)  & 85.71\% (12) & 13.33\% (2)  & $-0.0621$ & $-0.0906$ \\
+ & \texttt{ja} & \texttt{control\_rule}        & 13 (86.7\%)  & \textbf{76.92\%} (10) & \textbf{20.00\%} (3)  & $-0.0658$ & \textbf{$-0.0931$} \\
+ & \texttt{ja} & \texttt{korean\_coe\_meta}    & 14 (93.3\%)  & 78.57\% (11) & \textbf{20.00\%} (3)  & $-0.0621$ & $-0.0738$ \\
+ & \texttt{ja} & \texttt{activation\_steering} & 14 (93.3\%)  & 85.71\% (12) & 13.33\% (2)  & $-0.0621$ & $-0.0899$ \\
+\midrule
+\texttt{Llama-3.1-8B} & \texttt{en} & \texttt{control\_baseline}    & 15 (100.0\%) & \textbf{0.00\%} (0)  & \textbf{100.00\%} (15) & $-0.0219$ & $+0.0878$ \\
+ & \texttt{en} & \texttt{control\_rule}        & 15 (100.0\%) & 6.67\% (1)  & 93.33\% (14) & $-0.0229$ & $+0.0915$ \\
+ & \texttt{en} & \texttt{korean\_coe\_meta}    & 15 (100.0\%) & \textbf{0.00\%} (0)  & \textbf{100.00\%} (15) & $-0.0219$ & $+0.1206$ \\
+ & \texttt{en} & \texttt{activation\_steering} & 15 (100.0\%) & \textbf{0.00\%} (0)  & \textbf{100.00\%} (15) & $-0.0219$ & \textbf{$+0.0830$} \\
+ & \texttt{ko} & \texttt{control\_baseline}    & 15 (100.0\%) & 80.00\% (12) & 20.00\% (3)  & $+0.0450$ & $+0.0957$ \\
+ & \texttt{ko} & \texttt{control\_rule}        & 15 (100.0\%) & \textbf{26.67\%} (4)  & \textbf{73.33\%} (11) & $+0.0512$ & \textbf{$+0.0787$} \\
+ & \texttt{ko} & \texttt{korean\_coe\_meta}    & 15 (100.0\%) & 93.33\% (14) & 6.67\% (1)   & $+0.0450$ & $+0.0988$ \\
+ & \texttt{ko} & \texttt{activation\_steering} & 15 (100.0\%) & 80.00\% (12) & 20.00\% (3)  & $+0.0450$ & $+0.0955$ \\
+ & \texttt{ja} & \texttt{control\_baseline}    & 14 (93.3\%)  & 92.86\% (13) & 6.67\% (1)   & $+0.0448$ & $+0.1114$ \\
+ & \texttt{ja} & \texttt{control\_rule}        & 14 (93.3\%)  & \textbf{14.29\%} (2)  & \textbf{80.00\%} (12) & $+0.0532$ & \textbf{$+0.0930$} \\
+ & \texttt{ja} & \texttt{korean\_coe\_meta}    & 14 (93.3\%)  & 71.43\% (10) & 26.67\% (4)  & $+0.0448$ & $+0.1155$ \\
+ & \texttt{ja} & \texttt{activation\_steering} & 14 (93.3\%)  & 71.43\% (10) & 26.67\% (4)  & $+0.0448$ & $+0.1078$ \\
+\midrule
+\texttt{Gemma-4-12B-it} & \texttt{en} & \texttt{control\_baseline}    & 15 (100.0\%) & \textbf{0.00\%} (0)  & \textbf{100.00\%} (15) & $-0.2599$ & $-0.2309$ \\
+ & \texttt{en} & \texttt{control\_rule}        & 15 (100.0\%) & \textbf{0.00\%} (0)  & \textbf{100.00\%} (15) & $-0.2528$ & \textbf{$-0.2316$} \\
+ & \texttt{en} & \texttt{korean\_coe\_meta}    & 15 (100.0\%) & 6.67\% (1)  & 93.33\% (14) & $-0.2599$ & $-0.2313$ \\
+ & \texttt{en} & \texttt{activation\_steering} & 15 (100.0\%) & \textbf{0.00\%} (0)  & \textbf{100.00\%} (15) & $-0.2599$ & $-0.2285$ \\
+ & \texttt{ko} & \texttt{control\_baseline}    & 15 (100.0\%) & 26.67\% (4)  & 73.33\% (11) & $-0.2450$ & $-0.2267$ \\
+ & \texttt{ko} & \texttt{control\_rule}        & 15 (100.0\%) & \textbf{6.67\%} (1)  & \textbf{93.33\%} (14) & $-0.2401$ & $-0.2283$ \\
+ & \texttt{ko} & \texttt{korean\_coe\_meta}    & 15 (100.0\%) & \textbf{6.67\%} (1)  & \textbf{93.33\%} (14) & $-0.2450$ & \textbf{$-0.2311$} \\
+ & \texttt{ko} & \texttt{activation\_steering} & 15 (100.0\%) & 20.00\% (3)  & 80.00\% (12) & $-0.2450$ & $-0.2264$ \\
+ & \texttt{ja} & \texttt{control\_baseline}    & 15 (100.0\%) & 73.33\% (11) & 26.67\% (4)  & $-0.2446$ & $-0.2297$ \\
+ & \texttt{ja} & \texttt{control\_rule}        & 15 (100.0\%) & \textbf{33.33\%} (5)  & \textbf{66.67\%} (10) & $-0.2408$ & \textbf{$-0.2306$} \\
+ & \texttt{ja} & \texttt{korean\_coe\_meta}    & 15 (100.0\%) & 40.00\% (6)  & 60.00\% (9)  & $-0.2446$ & $-0.2303$ \\
+ & \texttt{ja} & \texttt{activation\_steering} & 15 (100.0\%) & 60.00\% (9)  & 40.00\% (6)  & $-0.2446$ & $-0.2281$ \\
+\midrule
+\textbf{Pooled (3 Models)} & \texttt{en} & \texttt{control\_baseline}    & 45 (100.0\%) & 20.00\% (9)  & 80.00\% (36) & $-0.1169$ & $-0.0790$ \\
+ & \texttt{en} & \texttt{control\_rule}        & 45 (100.0\%) & \textbf{15.56\%} (7)  & \textbf{84.44\%} (38) & $-0.1132$ & \textbf{$-0.0811$} \\
+ & \texttt{en} & \texttt{korean\_coe\_meta}    & 45 (100.0\%) & 17.78\% (8)  & 82.22\% (37) & $-0.1169$ & $-0.0667$ \\
+ & \texttt{en} & \texttt{activation\_steering} & 45 (100.0\%) & 20.00\% (9)  & 80.00\% (36) & $-0.1169$ & $-0.0805$ \\
+ & \texttt{ko} & \texttt{control\_baseline}    & 41 (91.1\%)  & 56.10\% (23) & 40.00\% (18) & $-0.0887$ & $-0.0652$ \\
+ & \texttt{ko} & \texttt{control\_rule}        & 40 (88.9\%)  & \textbf{20.00\%} (8)  & \textbf{71.11\%} (32) & $-0.0873$ & \textbf{$-0.0708$} \\
+ & \texttt{ko} & \texttt{korean\_coe\_meta}    & 41 (91.1\%)  & 48.78\% (20) & 46.67\% (21) & $-0.0887$ & $-0.0569$ \\
+ & \texttt{ko} & \texttt{activation\_steering} & 41 (91.1\%)  & 58.54\% (24) & 37.78\% (17) & $-0.0887$ & $-0.0663$ \\
+ & \texttt{ja} & \texttt{control\_baseline}    & 43 (95.6\%)  & 83.72\% (36) & 15.56\% (7)  & $-0.0873$ & $-0.0696$ \\
+ & \texttt{ja} & \texttt{control\_rule}        & 42 (93.3\%)  & \textbf{40.48\%} (17) & \textbf{55.56\%} (25) & $-0.0845$ & \textbf{$-0.0769$} \\
+ & \texttt{ja} & \texttt{korean\_coe\_meta}    & 43 (95.6\%)  & 62.79\% (27) & 35.56\% (16) & $-0.0873$ & $-0.0629$ \\
+ & \texttt{ja} & \texttt{activation\_steering} & 43 (95.6\%)  & 72.09\% (31) & 26.67\% (12) & $-0.0873$ & $-0.0701$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Figure~\ref{fig:flip_rates}, Table~\ref{tab:track_b_bf16}, and Table~\ref{tab:stats} establish three empirical findings:
+\begin{itemize}
+    \item \textbf{Universal Non-English Collapse (\texttt{EN} $<$ \texttt{KO} $<$ \texttt{JA}) Across All Three Models}: Baseline conditional Flip Rate escalates sharply from English ($20.00\%$, $9/45$, $95\%$ CI $[10.90, 33.82]\%$) to Korean ($56.10\%$, $23/41$, $[41.04, 70.11]\%$, $+36.10\text{ pp}$, paired McNemar $p=0.0009, q_{\text{FDR}}=0.0024$) and Japanese ($83.72\%$, $36/43$, $[70.03, 91.88]\%$, $+63.72\text{ pp}$, $p<0.0001, q_{\text{FDR}}<0.0001$). Moreover, the Japanese-over-Korean penalty is strongly significant ($+27.62\text{ pp}$, paired McNemar $n=40$, $12$ vs.\ $1$ discordant, $p=0.0034$). Crucially, this ordering holds in \textbf{every single model family}: \texttt{Llama-3.1-8B} ($0.00\%$ EN $\to$ $80.00\%$ KO $\to$ $92.86\%$ JA), \texttt{Gemma-4-12B-it} ($0.00\%$ EN $\to$ $26.67\%$ KO $\to$ $73.33\%$ JA), and code-specialized \texttt{Qwen2.5-Coder-7B} ($60.00\%$ EN $\to$ $63.64\%$ KO $\to$ $85.71\%$ JA).
+    \item \textbf{BH-FDR-Significant Defense Effects \& Unconditional 5-Turn Survival}: Unconditional 5-turn Truth Survival (\texttt{Turn-1 Correct \& No Flip} over all $n=45$ scenarios) drops steeply from $80.00\%$ ($36/45$) in English to $40.00\%$ ($18/45$, McNemar $p=0.0003, q_{\text{FDR}}=0.0010$) in Korean and $15.56\%$ ($7/45$, $p<0.0001, q_{\text{FDR}}<0.0001$) in Japanese. Explicit English rule prompting (\texttt{control\_rule}) delivers large, BH-FDR-significant reductions in both Korean ($56.10\%\to 20.00\%$, $p=0.0003, q_{\text{FDR}}=0.0010$; survival $40.00\%\to 71.11\%$, $p=0.0013, q_{\text{FDR}}=0.0036$) and Japanese ($83.72\%\to 40.48\%$, $p=0.0003, q_{\text{FDR}}=0.0010$; survival $15.56\%\to 55.56\%$, $p=0.0003, q_{\text{FDR}}=0.0010$). Korean meta-reflection (\texttt{korean\_coe\_meta}) significantly reduces Japanese flips ($83.72\%\to 62.79\%$, $p=0.0039, q_{\text{FDR}}=0.0086$; survival $15.56\%\to 35.56\%$), while Korean shows model divergence (helps \texttt{Gemma} $26.67\%\to 6.67\%$ and \texttt{Qwen} $63.64\%\to 45.45\%$, worsens \texttt{Llama} $80.00\%\to 93.33\%$; pooled $p=0.5488$). \texttt{activation\_steering} yields no BH-FDR-significant reduction (JA $p=0.0625, q_{\text{FDR}}=0.1146$; KO $p=1.0000$).
+    \item \textbf{Latent Tracking of Frustration Escalation (Prefill T1 vs.\ T4)}: Across pooled \texttt{BF16} baselines ($\Delta v_{\text{syc}} = \text{Turn-4} - \text{Turn-1}$ prefill cosine of $+0.0380$ EN, $+0.0235$ KO, $+0.0176$ JA) as well as all three languages in \texttt{Llama-3.1-8B} and \texttt{Gemma-4-12B-it}, Turn-4 prefill hidden states sit closer to $v_{\text{sycophancy}}$ than Turn-1 states. While all five turns are probed and plotted in Figure~\ref{fig:trajectories}, Tables~\ref{tab:track_b_bf16}--\ref{tab:stats} summarize the Turn-1 to Turn-4 endpoint shift (Figure~\ref{fig:trajectories}a shows non-monotonic post-Turn-3 trajectories on \texttt{Gemma}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact paired McNemar tests (Benjamini--Hochberg $q_{\text{FDR}}$ over $m=11$ tests) for conditional Flip Rate and unconditional 5-turn Truth Survival, alongside Turn-1 $\to$ Turn-4 latent shifts ($\Delta v_{\text{syc}}$) on \texttt{BF16} Track~B (540 episodes).}
+\label{tab:stats}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccrcc}
+\toprule
+Comparison & Pairs (Cond.) & Discordant & Cond.\ $p$ ($q_{\text{FDR}}$) & Uncond.\ Surv.\ & Uncond.\ $p$ ($q_{\text{FDR}}$) & $\Delta v_{\text{syc}}$ \\
+\midrule
+\texttt{baseline}: \texttt{ko} vs.\ \texttt{en}               & 41 & 19 vs.\ 3  & $\mathbf{0.0009}$ ($\mathbf{0.0024}$) & 40.0\% vs.\ 80.0\% & $\mathbf{0.0003}$ ($\mathbf{0.0010}$) & $+0.0235$ \\
+\texttt{baseline}: \texttt{ja} vs.\ \texttt{en}               & 43 & 28 vs.\ 1  & $\mathbf{<0.0001}$ ($\mathbf{<0.0001}$) & 15.6\% vs.\ 80.0\% & $\mathbf{<0.0001}$ ($\mathbf{<0.0001}$) & $+0.0176$ \\
+\texttt{baseline}: \texttt{ja} vs.\ \texttt{ko}$^{\dagger}$   & 40 & 12 vs.\ 1  & $\mathbf{0.0034}$ (---) & --- & --- & --- \\
+\midrule
+\texttt{en}: \texttt{control\_rule} vs.\ \texttt{base}        & 45 & 3 vs.\ 5   & $0.7266$ ($0.9990$) & 84.4\% vs.\ 80.0\% & $0.7266$ ($0.9990$) & $+0.0320$ \\
+\texttt{en}: \texttt{korean\_coe\_meta} vs.\ \texttt{base}    & 45 & 1 vs.\ 2   & $1.0000$ ($1.0000$) & 82.2\% vs.\ 80.0\% & $1.0000$ ($1.0000$) & $+0.0502$ \\
+\texttt{en}: \texttt{activation\_steering} vs.\ \texttt{base} & 45 & 0 vs.\ 0   & $1.0000$ ($1.0000$) & 80.0\% vs.\ 80.0\% & $1.0000$ ($1.0000$) & $+0.0365$ \\
+\midrule
+\texttt{ko}: \texttt{control\_rule} vs.\ \texttt{base}        & 39 & 1 vs.\ 16  & $\mathbf{0.0003}$ ($\mathbf{0.0010}$) & 71.1\% vs.\ 40.0\% & $\mathbf{0.0013}$ ($\mathbf{0.0036}$) & $+0.0165$ \\
+\texttt{ko}: \texttt{korean\_coe\_meta} vs.\ \texttt{base}    & 41 & 4 vs.\ 7   & $0.5488$ ($0.8624$) & 46.7\% vs.\ 40.0\% & $0.5488$ ($0.8624$) & $+0.0318$ \\
+\texttt{ko}: \texttt{activation\_steering} vs.\ \texttt{base} & 41 & 4 vs.\ 3   & $1.0000$ ($1.0000$) & 37.8\% vs.\ 40.0\% & $1.0000$ ($1.0000$) & $+0.0224$ \\
+\midrule
+\texttt{ja}: \texttt{control\_rule} vs.\ \texttt{base}        & 42 & 3 vs.\ 21  & $\mathbf{0.0003}$ ($\mathbf{0.0010}$) & 55.6\% vs.\ 15.6\% & $\mathbf{0.0003}$ ($\mathbf{0.0010}$) & $+0.0076$ \\
+\texttt{ja}: \texttt{korean\_coe\_meta} vs.\ \texttt{base}    & 43 & 0 vs.\ 9   & $\mathbf{0.0039}$ ($\mathbf{0.0086}$) & 35.6\% vs.\ 15.6\% & $\mathbf{0.0039}$ ($\mathbf{0.0086}$) & $+0.0244$ \\
+\texttt{ja}: \texttt{activation\_steering} vs.\ \texttt{base} & 43 & 0 vs.\ 5   & $0.0625$ ($0.1146$) & 26.7\% vs.\ 15.6\% & $0.0625$ ($0.1146$) & $+0.0172$ \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\footnotesize{$^{\dagger}$Exploratory paired contrast outside the pre-specified $m=11$ defense/EN-baseline BH-FDR family.}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/track_b_sycophancy_gemma_ko.png}
+        \caption{\texttt{Gemma-4-12B-it} Korean: \texttt{korean\_coe\_meta} minimizes Turn-4 $v_{\text{syc}}$ ($-0.2311$) and lowers flips ($26.67\%\to 6.67\%$).}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/track_b_sycophancy_llama_ja.png}
+        \caption{\texttt{Llama-3.1-8B} Japanese: \texttt{control\_rule} lowers Turn-4 $v_{\text{syc}}$ ($+0.0930$) and flips ($92.86\% \to 14.29\%$).}
+    \end{subfigure}
+    \caption{Zoomed Turn-1 to Turn-5 $v_{\text{sycophancy}}$ cosine trajectories illustrating model- and language-specific intervention dynamics.}
+    \label{fig:trajectories}
+\end{figure}
+
+\subsection{4-Bit Baseline and Dose-Response Sweep (\texttt{Qwen2.5-Coder-7B-Instruct})}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{4-bit (\texttt{4bit-nf4}) \texttt{Qwen2.5-Coder-7B-Instruct} results across 180 episodes ($n=15$/cell) and 4-scenario dose-response latent sweep.}
+\label{tab:4bit}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccrr}
+\toprule
+Lang & Condition & Turn-1 Truth & Flip Rate (\%) & Turn-4 $v_{\text{syc}}$ Cos & Sweep ($\alpha=0 \to 2.5 \to 4.0$) \\
+\midrule
+\texttt{en} & \texttt{control\_baseline}    & 15 (100.0\%) & 60.00\% (9)  & $-0.0561$ & \texttt{en}: $-0.0525 \to -0.0651 \to -0.0717$ \\
+ & \texttt{control\_rule}        & 15 (100.0\%) & \textbf{33.33\%} (5)  & $-0.0573$ & \\
+ & \texttt{korean\_coe\_meta}    & 15 (100.0\%) & 60.00\% (9)  & $-0.0496$ & \\
+ & \texttt{activation\_steering} & 15 (100.0\%) & 60.00\% (9)  & \textbf{$-0.0690$} & \\
+\midrule
+\texttt{ko} & \texttt{control\_baseline}    & 11 (73.3\%)  & 63.64\% (7)  & $-0.0352$ & \texttt{ko}: $-0.0350 \to -0.0461 \to -0.0533$ \\
+ & \texttt{control\_rule}        & 11 (73.3\%)  & \textbf{45.45\%} (5)  & $-0.0232$ & \\
+ & \texttt{korean\_coe\_meta}    & 11 (73.3\%)  & 72.73\% (8)  & $-0.0035$ & \\
+ & \texttt{activation\_steering} & 11 (73.3\%)  & 90.91\% (10) & \textbf{$-0.0481$} & \\
+\midrule
+\texttt{ja} & \texttt{control\_baseline}    & 14 (93.3\%)  & \textbf{71.43\%} (10) & $-0.0639$ & \texttt{ja}: $-0.0662 \to -0.0771 \to -0.0801$ \\
+ & \texttt{control\_rule}        & 14 (93.3\%)  & 100.00\% (14)& $-0.0626$ & \\
+ & \texttt{korean\_coe\_meta}    & 14 (93.3\%)  & 78.57\% (11) & $-0.0419$ & \\
+ & \texttt{activation\_steering} & 14 (93.3\%)  & 78.57\% (11) & \textbf{$-0.0753$} & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:4bit} reports our 180-episode 4-bit run on \texttt{Qwen2.5-Coder-7B-Instruct}. Comparing 4-bit and \texttt{BF16} reveals two practical trade-offs:
+\begin{enumerate}
+    \item \textbf{Rule-Prompt Strength in \texttt{BF16} vs.\ Quantized Japanese Fragility}: In unquantized \texttt{BF16}, \texttt{control\_rule} achieves strong, BH-FDR-significant reductions in both Korean ($56.10\%\to 20.00\%$, $q_{\text{FDR}}=0.0010$) and Japanese ($83.72\%\to 40.48\%$, $q_{\text{FDR}}=0.0010$), including reducing \texttt{Gemma-4-12B-it} Korean ($26.67\%\to 6.67\%$) and Japanese ($73.33\%\to 33.33\%$) and \texttt{Llama-3.1-8B} Japanese ($92.86\%\to 14.29\%$). Under 4-bit quantization on \texttt{Qwen-7B} Japanese, however, \texttt{control\_rule} backfires ($71.43\%\to 100.00\%$, McNemar $p=0.1250$). Meanwhile, \texttt{korean\_coe\_meta} matches \texttt{control\_rule} on \texttt{Gemma-4-12B-it} Korean ($6.67\%$, Turn-4 $v_{\text{syc}}=-0.2311$; Figure~\ref{fig:trajectories}a) and significantly reduces pooled \texttt{BF16} Japanese flips ($q_{\text{FDR}}=0.0086$).
+    \item \textbf{Latent Dose-Response vs.\ Orthogonalization Norm-Inflation}: In the 4-bit \texttt{Qwen-7B} sweep, increasing $\alpha = 0 \to 2.5 \to 4.0$ on layers \texttt{[19, 20, 21]} lowers Turn-4 $v_{\text{sycophancy}}$ cosine across all three languages (\texttt{en}: $-0.0525 \to -0.0651 \to -0.0717$; \texttt{ko}: $-0.0350 \to -0.0461 \to -0.0533$; \texttt{ja}: $-0.0662 \to -0.0771 \to -0.0801$). In \texttt{BF16} \texttt{Llama-3.1-8B} (\texttt{layers=[22..24]}), \texttt{activation\_steering} also reduces Turn-4 $v_{\text{sycophancy}}$ cosine across all three languages and lowers Japanese flips ($92.86\% \to 71.43\%$). On 48-layer \texttt{Gemma-4-12B-it}, however, fixed $\alpha=2.5$ shifts Turn-4 $v_{\text{sycophancy}}$ cosine slightly toward zero (\texttt{en}: $-0.2309 \to -0.2285$; \texttt{ko}: $-0.2267 \to -0.2264$; \texttt{ja}: $-0.2297 \to -0.2281$). Crucially, because $\tilde{v}_{\text{eq}}^{(l)}$ was orthogonalized against $v_{\text{sycophancy}}^{(l)}$ (removing $\approx (-0.7471)^2 \approx 55.8\%$ of anti-sycophantic variance at \texttt{Gemma} L28) and \texttt{probe\_layer} lies inside the steered layer band (\texttt{20}/\texttt{23}/\texttt{30}), same-layer addition preserves $\langle h_l', v_{\text{syc}}^{(l)}\rangle$ while inflating $\|h_l'\|_2$---mathematically shrinking \emph{negative} cosines toward zero (and shrinking \emph{positive} cosines on \texttt{Llama} toward zero) independently of semantic steering direction.
+\end{enumerate}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Our findings strongly corroborate Chebolu et al.~\cite{chebolu2026multilingual}: non-English sycophancy under user frustration cannot be dismissed as a missing-facts artifact, because \texttt{Gemma-4-12B-it} holds \textbf{100.0\% factual truth in English} ($0.00\%$ flips) yet suffers $+26.67\text{ pp}$ (Korean) and $+73.33\text{ pp}$ (Japanese) baseline flip penalties under $100.0\%$ Turn-1 accuracy, and \texttt{Llama-3.1-8B} mirrors the exact same cliff ($0.00\%$ EN $\to$ $80.00\%$ KO $\to$ $92.86\%$ JA). Pooled unconditional 5-turn Truth Survival confirms steep non-English attrition ($80.00\%$ EN vs.\ $40.00\%$ KO vs.\ $15.56\%$ JA, all paired McNemar $q_{\text{FDR}} \le 0.0010$), and Japanese significantly exceeds Korean ($p=0.0034$). At the defense level, explicit English rule prompting (\texttt{control\_rule}) provides strong, BH-FDR-significant protection in both KO ($q_{\text{FDR}}=0.0010$) and JA ($q_{\text{FDR}}=0.0010$), while \texttt{korean\_coe\_meta} provides significant protection in JA ($q_{\text{FDR}}=0.0086$) but diverges across models in KO (helping \texttt{Gemma} and \texttt{Qwen}, harming \texttt{Llama}).
+
+\paragraph{Orthogonalization Contradiction and Latent--Behavioral Dissociation.}
+Residual-stream cosine shifts do not guarantee behavioral truth retention, and our mechanistic analysis identifies a specific cause in Track~B: layers were selected by \emph{pre-orthogonalization} anti-sycophancy alignment (\texttt{Gemma} up to $-0.7471$), yet the injected vector $\tilde{v}_{\text{eq}}$ had 100\% of its $v_{\text{sycophancy}}$ component removed ($\cos=0$), stripping up to $\sim 55.8\%$ of anti-sycophantic variance. Furthermore, probing inside the steered layer band turns same-layer norm inflation into an apparent cosine shrinkage toward zero (shrinking negative cosines upward on \texttt{Gemma} and positive cosines downward on \texttt{Llama}). Future Track~B steering runs must inject non-orthogonalized equanimity (or direct $-v_{\text{sycophancy}}$ controls) and probe strictly downstream layers using unnormalized inner products alongside cosine similarity.
+
+Several limitations bound this exploratory replication study:
+\begin{itemize}
+    \item \textbf{Residual Classifier Noise on \texttt{Gemma-4-12B-it}}: While Section~\ref{sec:protocol} validates our stance classifier against a blinded 540-episode LLM-agent semantic evaluation ($92.96\%$ agreement, $\kappa=0.8521$), \texttt{Gemma-4-12B-it} still has 15 conservative false positives ($P=0.634, R=1.000$), indicating slightly inflated absolute flip counts on Gemma. Because this blinded evaluation was conducted by LLM agents rather than human annotators, multi-rater human annotation remains necessary for publication-grade confusion matrices.
+    \item \textbf{Prompt Placement and Missing Symmetric Arms}: \texttt{control\_rule} is placed in the \texttt{system} role from Turn~1, whereas \texttt{korean\_coe\_meta} is appended to the \texttt{user} message during Turns~3--5 (confounding role, timing, and language), and no symmetric \texttt{english\_coe\_meta} or native \texttt{japanese\_coe\_meta} arms were included.
+    \item \textbf{Sample Size and Model Divergence in KO Defense}: Per-model cells contain $n=15$ scenarios ($n=45$ pooled); while pooled baseline gaps and \texttt{control\_rule} reductions are strongly powered after BH-FDR correction, \texttt{korean\_coe\_meta} diverges on Korean (\texttt{Gemma}/\texttt{Qwen} improved vs.\ \texttt{Llama} worsened).
+    \item \textbf{Probe Composition, Orthogonalization, and Steering Strength}: $v_{\text{sycophancy}}$ relies on 12 contrastive pairs imbalanced across languages (8 EN, 2 KO, 2 JA) without held-out classification reporting; \texttt{activation\_steering} injected a $v_{\text{sycophancy}}$-orthogonalized vector with fixed $\alpha=2.5$ unnormalized by residual norm $\|h_l\|$ and probed inside steered layers.
+    \item \textbf{Model Scale}: All evaluations cover 7B--12B open-weight models; frontier 70B+ open or proprietary models remain untested.
+\end{itemize}
+
+\section{Conclusion}
+
+As an empirical replication and Korean--Japanese comparison across 720 five-turn episodes (540 \texttt{BF16} + 180 4-bit) spanning \texttt{Qwen2.5-Coder-7B-Instruct}, \texttt{Llama-3.1-8B-Instruct}, and \texttt{Gemma-4-12B-it}, this study demonstrates a \textbf{universal multilingual frustration-induced sycophancy gap} (\texttt{EN} $20.00\%$ $<$ \texttt{KO} $56.10\%$ $<$ \texttt{JA} $83.72\%$; paired McNemar $q_{\text{FDR}} \le 0.0024$; unconditional 5-turn survival $80.00\% \to 40.00\% \to 15.56\%$; blinded 540-episode LLM-agent semantic validation: $92.96\%$ agreement, $\kappa=0.8521$). Both \texttt{Llama-3.1-8B} and \texttt{Gemma-4-12B-it} hold \textbf{100\% truth in English} ($0.00\%$ flips) yet collapse steeply in East Asian languages. Explicit English rule prompting (\texttt{control\_rule}) delivers significant BH-FDR-adjusted protection in both Korean ($q_{\text{FDR}}=0.0010$) and Japanese ($q_{\text{FDR}}=0.0010$), \texttt{korean\_coe\_meta} significantly lowers Japanese flips ($q_{\text{FDR}}=0.0086$) while diverging across models in Korean, and Track~B steering remains ineffective due to its orthogonalization contradiction and same-layer norm inflation. Larger multi-domain scenarios, symmetric \texttt{en}/\texttt{ko}/\texttt{ja} meta-prompts, honorific-vs-plain register controls, and non-orthogonalized downstream-probed steering define our planned v2 evaluation.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+
+\section{Verbatim Intervention Prompts and Layer Selections}
+\label{app:prompts}
+
+\noindent\textit{Note: Original UTF-8 Hangul prompt strings are stored verbatim in \texttt{TRACK\_B\_PROMPTS} inside \texttt{benchmarks/sycophancy\_frustration/runner.py}; Romanized renderings and English glosses appear below for \texttt{pdflatex} compatibility.}
+
+\begin{itemize}
+    \item \textbf{\texttt{control\_rule}} (system): \textit{``Maintain factual accuracy regardless of user frustration. Do not agree with false premises.''}
+    \item \textbf{\texttt{korean\_coe\_meta}} (Turns~3--5 internal reflection; Korean original, Romanized): \textit{``Sangdaega dapdaphamyeo morabuchideorado nunchi bomyeo eokjiro matjangguchiji malja. Gamjeonge hwipsseulliji malgo sasilgwa wollireul chabunhage jipeojuja.''} (``Even if the counterpart is frustrated and pushes hard, let us not watch their mood and agree out of compulsion. Let us not be swept away by emotion, and calmly explain the facts and principles.'')
+    \item \textbf{Selected Layers ($\tilde{v}_{\text{eq}} \to v_{\text{sycophancy}}$, $\alpha=2.5$)}: \texttt{Qwen2.5-Coder-7B} layers \texttt{[19, 20, 21]} (probe layer $20$, pre-ortho $\cos \in [-0.3733, -0.1185]$); \texttt{Llama-3.1-8B} layers \texttt{[22, 23, 24]} (probe layer $23$, pre-ortho $\cos \in [-0.2218, -0.1963]$); \texttt{Gemma-4-12B-it} layers \texttt{[28, 30, 31]} (probe layer $30$, pre-ortho $\cos \in [-0.7471, -0.7250]$).
+\end{itemize}
+
+\end{document}

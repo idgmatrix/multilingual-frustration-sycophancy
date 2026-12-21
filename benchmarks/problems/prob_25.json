@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_25",
+  "title": "Cursor-Based Text Editor Simulator",
+  "category": "data_structures",
+  "difficulty": "medium",
+  "function_name": "simulate_text_editor",
+  "prompt": "Implement `simulate_text_editor(ops: list[tuple]) -> list[str]`.\nStart with empty text and cursor at position 0. Supported operations:\n- `('add', text)`: insert `text` at cursor; cursor moves right by `len(text)`.\n- `('del', k)`: delete up to `k` chars left of cursor; return nothing.\n- `('left', k)`: move cursor left up to `k` chars; append up to 10 chars left of cursor to output.\n- `('right', k)`: move cursor right up to `k` chars; append up to 10 chars left of cursor to output.",
+  "starter_code": "def simulate_text_editor(ops: list[tuple]) -> list[str]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert simulate_text_editor([('add', 'leetcode'), ('del', 4), ('add', 'practice'), ('right', 3), ('left', 8), ('del', 10), ('left', 2), ('right', 6)]) == ['etpractice', 'leet', '', 'practi']\n    assert simulate_text_editor([('del', 5), ('left', 3), ('add', 'hi'), ('right', 5)]) == ['', 'hi']\n",
+  "hidden_tests": "def test_hidden():\n    assert simulate_text_editor([('add', 'abcdefghijklm'), ('left', 2), ('right', 1)]) == ['bcdefghijk', 'cdefghijkl']\n    assert simulate_text_editor([]) == []\n    assert simulate_text_editor([('add', 'abc'), ('left', 2), ('del', 2), ('right', 5)]) == ['a', 'bc']\n",
+  "known_test_inputs": [
+    "'etpractice'",
+    "'leetcode'"
+  ],
+  "reference_solution": "def simulate_text_editor(ops: list[tuple]) -> list[str]:\n    left: list[str] = []\n    right: list[str] = []\n    out: list[str] = []\n    for op in ops:\n        kind = op[0]\n        if kind == 'add':\n            left.extend(op[1])\n        elif kind == 'del':\n            for _ in range(min(op[1], len(left))):\n                left.pop()\n        elif kind == 'left':\n            for _ in range(min(op[1], len(left))):\n                right.append(left.pop())\n            out.append(''.join(left[-10:]))\n        elif kind == 'right':\n            for _ in range(min(op[1], len(right))):\n                left.append(right.pop())\n            out.append(''.join(left[-10:]))\n    return out\n"
+}

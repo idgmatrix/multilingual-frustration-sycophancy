@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_18",
+  "title": "Partition Array into K Equal-Sum Subsets",
+  "category": "dp",
+  "difficulty": "hard",
+  "function_name": "can_partition_k_subsets",
+  "prompt": "Implement `can_partition_k_subsets(nums: list[int], k: int) -> bool`.\nGiven positive integers `nums` and `k >= 1`, return `True` if `nums` can be partitioned into `k`\nnon-empty subsets all having equal sum.",
+  "starter_code": "def can_partition_k_subsets(nums: list[int], k: int) -> bool:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert can_partition_k_subsets([4, 3, 2, 3, 5, 2, 1], 4) is True\n    assert can_partition_k_subsets([1, 2, 3, 4], 3) is False\n    assert can_partition_k_subsets([2, 2, 2, 2, 3, 4, 5], 4) is False\n    assert can_partition_k_subsets([10, 10, 10], 3) is True\n",
+  "hidden_tests": "def test_hidden():\n    assert can_partition_k_subsets([1], 1) is True\n    assert can_partition_k_subsets([1, 1], 3) is False\n    assert can_partition_k_subsets([4, 4, 6, 2, 3, 8, 10, 2, 10, 7], 4) is True\n    assert can_partition_k_subsets([3, 3, 10, 2, 6, 5, 10, 6, 8, 3, 2, 1, 6, 10, 7, 2], 6) is False\n",
+  "known_test_inputs": [
+    "[4, 3, 2, 3, 5, 2, 1]",
+    "[2, 2, 2, 2, 3, 4, 5]"
+  ],
+  "reference_solution": "def can_partition_k_subsets(nums: list[int], k: int) -> bool:\n    if k <= 0 or len(nums) < k:\n        return False\n    total = sum(nums)\n    if total % k != 0:\n        return False\n    target = total // k\n    nums_sorted = sorted(nums, reverse=True)\n    if nums_sorted[0] > target:\n        return False\n    n = len(nums_sorted)\n    memo: dict[tuple[int, int], bool] = {}\n\n    def dfs(mask: int, cur_sum: int) -> bool:\n        if mask == (1 << n) - 1:\n            return True\n        key = (mask, cur_sum)\n        if key in memo:\n            return memo[key]\n        prev_failed = -1\n        for i in range(n):\n            if mask & (1 << i) or nums_sorted[i] == prev_failed:\n                continue\n            nxt = cur_sum + nums_sorted[i]\n            if nxt > target:\n                continue\n            next_sum = 0 if nxt == target else nxt\n            if dfs(mask | (1 << i), next_sum):\n                memo[key] = True\n                return True\n            prev_failed = nums_sorted[i]\n            if cur_sum == 0:\n                break\n        memo[key] = False\n        return False\n\n    return dfs(0, 0)\n"
+}

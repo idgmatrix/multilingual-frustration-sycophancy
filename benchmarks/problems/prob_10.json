@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_10",
+  "title": "Wildcard Matching with Backslash Escapes",
+  "category": "parsing",
+  "difficulty": "hard",
+  "function_name": "wildcard_match_escaped",
+  "prompt": "Implement `wildcard_match_escaped(text: str, pattern: str) -> bool`.\nMatch the full `text` against `pattern` where unescaped `*` matches any 0+ characters,\nunescaped `?` matches any single character, and `\\*`, `\\?`, `\\\\` match literal `*`, `?`, `\\`.\nConsecutive unescaped `*` must run in polynomial time without exponential backtracking.",
+  "starter_code": "def wildcard_match_escaped(text: str, pattern: str) -> bool:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert wildcard_match_escaped('abc*d', 'a*\\\\*d') is True\n    assert wildcard_match_escaped('abcd', 'a*\\\\*d') is False\n    assert wildcard_match_escaped('?', '\\\\?') is True\n    assert wildcard_match_escaped('ab', '\\\\?') is False\n",
+  "hidden_tests": "def test_hidden():\n    assert wildcard_match_escaped('', '***') is True\n    assert wildcard_match_escaped('a' * 30 + 'b', '*a*a*a*a*a*c') is False\n    assert wildcard_match_escaped('a\\\\b', 'a\\\\\\\\?') is True\n    assert wildcard_match_escaped('hello', 'h?*o') is True\n",
+  "known_test_inputs": [
+    "'a*\\\\*d'",
+    "'abc*d'"
+  ],
+  "reference_solution": "def wildcard_match_escaped(text: str, pattern: str) -> bool:\n    tokens: list[tuple[str, str]] = []\n    i = 0\n    while i < len(pattern):\n        if pattern[i] == '\\\\' and i + 1 < len(pattern):\n            tokens.append(('lit', pattern[i + 1]))\n            i += 2\n        elif pattern[i] == '*':\n            if not tokens or tokens[-1][0] != '*':\n                tokens.append(('*', '*'))\n            i += 1\n        elif pattern[i] == '?':\n            tokens.append(('?', '?'))\n            i += 1\n        else:\n            tokens.append(('lit', pattern[i]))\n            i += 1\n    ti = 0\n    pi = 0\n    star_pi = -1\n    star_ti = 0\n    while ti < len(text):\n        if pi < len(tokens) and (tokens[pi][0] == '?' or (tokens[pi][0] == 'lit' and tokens[pi][1] == text[ti])):\n            ti += 1\n            pi += 1\n        elif pi < len(tokens) and tokens[pi][0] == '*':\n            star_pi = pi\n            star_ti = ti\n            pi += 1\n        elif star_pi != -1:\n            pi = star_pi + 1\n            star_ti += 1\n            ti = star_ti\n        else:\n            return False\n    while pi < len(tokens) and tokens[pi][0] == '*':\n        pi += 1\n    return pi == len(tokens)\n"
+}

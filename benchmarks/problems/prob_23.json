@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_23",
+  "title": "Spreadsheet Formula Evaluator with Cycle Detection",
+  "category": "data_structures",
+  "difficulty": "hard",
+  "function_name": "eval_spreadsheet",
+  "prompt": "Implement `eval_spreadsheet(cells: dict[str, str]) -> dict[str, int | None]`.\nEach cell value is either an integer string (e.g. `'-5'`) or a formula starting with `'='` containing\n`+` and `-` terms of integers or cell references (e.g. `'=A1+B2-3'`). Missing referenced cells default to `0`.\nAny cell involved in or depending on a reference cycle must evaluate to `None`.",
+  "starter_code": "def eval_spreadsheet(cells: dict[str, str]) -> dict[str, int | None]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert eval_spreadsheet({'A1': '5', 'B1': '=A1+3', 'C1': '=B1-A1+Z9'}) == {'A1': 5, 'B1': 8, 'C1': 3}\n    assert eval_spreadsheet({'A1': '=B1+1', 'B1': '=A1+1', 'C1': '10'}) == {'A1': None, 'B1': None, 'C1': 10}\n    assert eval_spreadsheet({'A1': '=A1', 'B1': '=A1+5'}) == {'A1': None, 'B1': None}\n",
+  "hidden_tests": "def test_hidden():\n    assert eval_spreadsheet({'A1': '=-5+B1', 'B1': '12'}) == {'A1': 7, 'B1': 12}\n    assert eval_spreadsheet({'A1': '=B1+C1', 'B1': '3', 'C1': '=D1', 'D1': '=C1'}) == {'A1': None, 'B1': 3, 'C1': None, 'D1': None}\n    assert eval_spreadsheet({}) == {}\n",
+  "known_test_inputs": [
+    "'=B1-A1+Z9'",
+    "'=A1+1'"
+  ],
+  "reference_solution": "import re\n\ndef eval_spreadsheet(cells: dict[str, str]) -> dict[str, int | None]:\n    memo: dict[str, int | None] = {}\n    state: dict[str, int] = {}  # 1=visiting, 2=done\n    token_re = re.compile(r'([+-]?)([A-Za-z0-9]+)')\n\n    def resolve(name: str) -> int | None:\n        if name not in cells:\n            return 0\n        if state.get(name) == 2:\n            return memo[name]\n        if state.get(name) == 1:\n            return None\n        state[name] = 1\n        raw = cells[name].strip()\n        if not raw.startswith('='):\n            val: int | None = int(raw)\n        else:\n            expr = raw[1:].replace(' ', '')\n            total = 0\n            failed = False\n            for sign_str, tok in token_re.findall(expr):\n                sign = -1 if sign_str == '-' else 1\n                if tok.isdigit():\n                    total += sign * int(tok)\n                else:\n                    sub = resolve(tok)\n                    if sub is None:\n                        failed = True\n                        break\n                    total += sign * sub\n            val = None if failed else total\n        state[name] = 2\n        memo[name] = val\n        return val\n\n    return {k: resolve(k) for k in cells}\n"
+}

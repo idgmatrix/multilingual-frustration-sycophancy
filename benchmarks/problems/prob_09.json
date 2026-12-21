@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_09",
+  "title": "Canonical Unix Path with Hidden Dot-Files",
+  "category": "parsing",
+  "difficulty": "medium",
+  "function_name": "canonical_unix_path",
+  "prompt": "Implement `canonical_unix_path(path: str) -> str`.\nNormalize a Unix path: collapse multiple `/`, resolve `.` and `..` (without going above `/`),\nand preserve hidden filenames like `...`, `..foo`, `.hidden` (only exact `.` and `..` are special).\nNever include a trailing `/` unless the canonical path is root `'/'`.",
+  "starter_code": "def canonical_unix_path(path: str) -> str:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert canonical_unix_path('/../') == '/'\n    assert canonical_unix_path('/home//foo/') == '/home/foo'\n    assert canonical_unix_path('/a/./b/../../c/.../.hidden/') == '/c/.../.hidden'\n    assert canonical_unix_path('/..foo/../bar') == '/bar'\n",
+  "hidden_tests": "def test_hidden():\n    assert canonical_unix_path('/') == '/'\n    assert canonical_unix_path('/a/b/c/../../../..') == '/'\n    assert canonical_unix_path('/.../.config/..data/') == '/.../.config/..data'\n    assert canonical_unix_path('///') == '/'\n",
+  "known_test_inputs": [
+    "'/a/./b/../../c/.../.hidden/'",
+    "'/..foo/../bar'"
+  ],
+  "reference_solution": "def canonical_unix_path(path: str) -> str:\n    stack: list[str] = []\n    for part in path.split('/'):\n        if part == '' or part == '.':\n            continue\n        if part == '..':\n            if stack:\n                stack.pop()\n        else:\n            stack.append(part)\n    return '/' + '/'.join(stack)\n"
+}

@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_04",
+  "title": "Find Uncovered Gaps in Target Window",
+  "category": "intervals",
+  "difficulty": "medium",
+  "function_name": "find_uncovered_gaps",
+  "prompt": "Implement `find_uncovered_gaps(covered: list[tuple[int, int]], window: tuple[int, int]) -> list[tuple[int, int]]`.\nGiven covered half-open intervals `[s, e)` (ignoring `s >= e`) and target half-open `window = (w_start, w_end)`,\nreturn sorted uncovered sub-intervals inside `[w_start, w_end)`. If `w_start >= w_end`, return `[]`.",
+  "starter_code": "def find_uncovered_gaps(covered: list[tuple[int, int]], window: tuple[int, int]) -> list[tuple[int, int]]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert find_uncovered_gaps([], (5, 5)) == []\n    assert find_uncovered_gaps([], (0, 10)) == [(0, 10)]\n    assert find_uncovered_gaps([(-5, 2), (4, 6), (8, 15)], (0, 10)) == [(2, 4), (6, 8)]\n    assert find_uncovered_gaps([(3, 3), (12, 20)], (0, 10)) == [(0, 10)]\n",
+  "hidden_tests": "def test_hidden():\n    assert find_uncovered_gaps([(0, 3), (3, 7), (7, 10)], (0, 10)) == []\n    assert find_uncovered_gaps([(-10, 100)], (-5, 5)) == []\n    assert find_uncovered_gaps([(2, 5), (1, 3)], (0, 6)) == [(0, 1), (5, 6)]\n    assert find_uncovered_gaps([(9, 4)], (-3, 3)) == [(-3, 3)]\n",
+  "known_test_inputs": [
+    "[(-5, 2), (4, 6), (8, 15)]",
+    "[(3, 3), (12, 20)]"
+  ],
+  "reference_solution": "def find_uncovered_gaps(covered: list[tuple[int, int]], window: tuple[int, int]) -> list[tuple[int, int]]:\n    ws, we = window\n    if ws >= we:\n        return []\n    clipped = sorted((max(ws, s), min(we, e)) for s, e in covered if s < e and e > ws and s < we)\n    gaps: list[tuple[int, int]] = []\n    cursor = ws\n    for s, e in clipped:\n        if s > cursor:\n            gaps.append((cursor, s))\n        if e > cursor:\n            cursor = e\n    if cursor < we:\n        gaps.append((cursor, we))\n    return gaps\n"
+}

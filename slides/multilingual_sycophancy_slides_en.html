@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multilingual Sycophancy Study | 720 Episodes · KO–JA Comparison</title>
+  <style>
+    :root {
+      --bg-app: #0f0a17;
+      --bg-hero: linear-gradient(135deg, #1b1026 0%, #2d1438 55%, #162447 100%);
+      --bg-paper: #faf9f7;
+      --bg-card: #ffffff;
+      --bg-muted: #f3f1f6;
+      --ink-dark: #14111d;
+      --ink-body: #363042;
+      --ink-muted: #655d73;
+      --ink-light: #f8fafc;
+      --ink-light-sub: #cbd5e1;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --border: #e5e0ec;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-deck: 0 24px 60px rgba(8, 4, 18, 0.58);
+      --font-sans: "Inter", "Segoe UI", "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+      --slide-scale: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; block-size: 100%; font-family: var(--font-sans); background: var(--bg-app); color: var(--ink-dark); -webkit-font-smoothing: antialiased; }
+    .visually-hidden:where(:not(:focus-within, :active)) { position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important; inline-size: 1px !important; block-size: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important; }
+    .skip-link { position: fixed; inset-block-start: 12px; inset-inline-start: 12px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: #fff; color: var(--ink-dark); font-weight: 700; text-decoration: none; }
+    .deck-shell { display: grid; grid-template-rows: 1fr auto; block-size: 100dvh; inline-size: 100%; overflow: hidden; padding: 12px 18px 10px; gap: 10px; place-items: center; }
+    .stage-viewport { display: grid; place-items: center; inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: hidden; }
+    .deck-stage { position: relative; inline-size: 1280px; block-size: 720px; transform: scale(var(--slide-scale)); transform-origin: center center; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-deck); background: var(--bg-paper); }
+    .slide { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 28px 44px 22px; background: var(--bg-paper); color: var(--ink-dark); overflow: hidden; }
+    .slide[hidden] { display: none; }
+    .slide--hero { background-color: #1b1026; background-image: var(--bg-hero); color: var(--ink-light); justify-content: space-between; }
+    .slide__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-block-end: 12px; border-block-end: 2px solid var(--border); padding-block-end: 9px; flex-shrink: 0; }
+    .slide--hero .slide__header { border-block-end-color: rgba(203,213,225,0.22); }
+    .slide__kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rose); margin-block-end: 3px; }
+    .slide--hero .slide__kicker { color: #fda4af; }
+    h1, h2, h3, p, ul, ol { margin-block: 0; }
+    h1.hero-title { font-size: 39px; line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    h2.slide-title { font-size: 24.5px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; }
+    .slide--hero h2.slide-title { color: #fff; }
+    .slide__subtitle, .subhead { margin-block-start: 4px; font-size: 13.8px; color: var(--ink-muted); font-weight: 500; }
+    .slide--hero .slide__subtitle, .slide--hero .subhead { color: var(--ink-light-sub); }
+    .slide__num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-muted); background: var(--bg-muted); padding: 5px 11px; border-radius: 999px; flex-shrink: 0; }
+    .slide--hero .slide__num { background: rgba(255,255,255,0.12); color: #f1f5f9; }
+    .slide__body { flex: 1; display: flex; flex-direction: column; gap: 11px; min-block-size: 0; }
+    .slide__footer { display: flex; justify-content: space-between; align-items: center; margin-block-start: 9px; padding-block-start: 7px; border-block-start: 1px solid var(--border); font-size: 11.8px; color: var(--ink-muted); flex-shrink: 0; }
+    .slide--hero .slide__footer { border-block-start-color: rgba(203,213,225,0.22); color: #94a3b8; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-block-size: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; min-block-size: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .split-55-45 { display: grid; grid-template-columns: 1.24fr 0.96fr; gap: 16px; min-block-size: 0; }
+    .col-stack { display: flex; flex-direction: column; gap: 9px; min-block-size: 0; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; min-block-size: 0; }
+    .card--rose { border-color: #fecdd3; background: linear-gradient(180deg, #fff1f2 0%, #fff 100%); }
+    .card--indigo { border-color: #c7d2fe; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
+    .card--teal { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
+    .card--amber { border-color: #fde68a; background: linear-gradient(180deg, #fffbeb 0%, #fff 100%); }
+    .card--glass { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-lg); padding: 15px 18px; color: var(--ink-light); }
+    .card h3 { font-size: 15px; font-weight: 800; color: var(--ink-dark); display: flex; align-items: center; gap: 7px; }
+    .card--glass h3 { color: #fda4af; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-block: 3px; }
+    .kpi-desc { font-size: 12.8px; line-height: 1.4; color: var(--ink-light-sub); }
+    .bullet-list { margin: 0; padding-inline-start: 17px; display: flex; flex-direction: column; gap: 5px; font-size: 13.2px; line-height: 1.4; color: var(--ink-body); }
+    .bullet-list--xs { gap: 3.5px; font-size: 12.2px; line-height: 1.35; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.6px; font-weight: 700; }
+    .pill--rose { background: var(--rose-soft); color: var(--rose); }
+    .pill--indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .pill--teal { background: var(--teal-soft); color: var(--teal); }
+    .pill--amber { background: var(--amber-soft); color: var(--amber); }
+    code { font-family: var(--font-mono); font-size: 0.87em; background: rgba(20,17,29,0.06); padding: 1.5px 5px; border-radius: 4px; }
+    .slide--hero code { background: rgba(255,255,255,0.14); color: #fda4af; }
+    .quote-box { border-inline-start: 4px solid var(--rose); background: #fff1f2; padding: 9px 13px; border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: 12.6px; line-height: 1.38; color: var(--ink-dark); }
+    .quote-box--teal { border-inline-start-color: var(--teal); background: #f0fdfa; }
+    .quote-box--indigo { border-inline-start-color: var(--indigo); background: #eef2ff; }
+    .table-wrapper { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+    table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 11.6px; line-height: 1.27; }
+    caption { text-align: start; padding: 6px 10px; font-weight: 700; font-size: 12px; color: var(--ink-dark); background: #f8fafc; border-block-end: 1px solid var(--border); }
+    thead th { background: #f3f1f6; color: var(--ink-dark); font-weight: 800; padding: 5px 8px; text-align: start; border-block-end: 2px solid var(--border); white-space: nowrap; }
+    tbody th, tbody td { padding: 4.5px 8px; border-block-end: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 11.2px; white-space: nowrap; }
+    .row-rose { background: #fff1f2; font-weight: 700; }
+    .row-teal { background: #f0fdfa; font-weight: 700; }
+    .row-indigo { background: #eef2ff; }
+    figure.chart-card { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 8px; display: flex; flex-direction: column; gap: 5px; justify-content: center; min-block-size: 0; }
+    figure.chart-card img { display: block; inline-size: 100%; max-block-size: 300px; object-fit: contain; border-radius: 6px; }
+    figure.chart-card figcaption { font-size: 11.3px; color: var(--ink-muted); line-height: 1.3; text-align: center; }
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; inline-size: min(1280px, 100%); padding: 8px 16px; border-radius: 12px; background: rgba(20,17,29,0.94); border: 1px solid rgba(253,164,175,0.22); color: #f1f5f9; }
+    .controls-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn { display: inline-flex; align-items: center; gap: 6px; min-block-size: 34px; padding: 5px 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #f8fafc; font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .ctrl-btn--primary { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-track { inline-size: 160px; block-size: 6px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
+    .progress-fill { block-size: 100%; inline-size: 10%; background: #fb7185; }
+    .counter-text { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
+    .hint-text { font-size: 12px; color: #cbd5e1; }
+    dialog#overview-dialog { inline-size: min(1020px, 92%); max-block-size: 86dvh; border: 1px solid var(--border); border-radius: 16px; padding: 22px; background: #1b1026; color: #f8fafc; }
+    dialog#overview-dialog::backdrop { background: rgba(8,4,18,0.8); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; margin-block-end: 16px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .overview-item { text-align: start; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #f8fafc; font-family: var(--font-sans); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+    .overview-num { font-family: var(--font-mono); font-size: 11.5px; color: #fda4af; font-weight: 700; }
+    .overview-title { font-size: 13.5px; font-weight: 700; }
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body { background: #fff; block-size: auto; overflow: visible; }
+      .controls-bar, .skip-link, dialog { display: none !important; }
+      .deck-shell, .stage-viewport { display: block; block-size: auto; overflow: visible; padding: 0; }
+      .deck-stage { inline-size: 1280px; block-size: auto; transform: none !important; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide, .slide[hidden] { position: relative !important; display: flex !important; inline-size: 1280px; block-size: 720px; page-break-after: always; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#deck-main" class="skip-link visually-hidden">Skip to slide content</a>
+  <div id="slide-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <div class="deck-shell">
+    <main id="deck-main" class="stage-viewport" tabindex="-1">
+      <div class="deck-stage" id="deck-stage">
+
+        <!-- S1: Cover -->
+        <section class="slide slide--hero" data-title="Cover: Multilingual Frustration Sycophancy" aria-label="Slide 1">
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">MULTILINGUAL SYCOPHANCY STUDY · Track B · Replication &amp; KO–JA Comparison</div>
+              <h1 class="hero-title">AI Sycophancy Under Multilingual Frustration</h1>
+              <p class="slide__subtitle" style="font-size:19px; margin-block-start:10px; color:#e2e8f0;">
+                <strong>720 five-turn escalation episodes</strong> across English, Korean &amp; Japanese<br>
+                with BH-FDR correction, unconditional 5-turn truth survival &amp; latent–behavioral dissociation
+              </p>
+            </div>
+            <div class="slide__num">01 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <span class="pill pill--rose" style="font-size:13.5px; padding:5px 13px;">Author: Seongwan Kim (Independent Researcher)</span>
+              <span class="pill pill--indigo" style="font-size:13.5px; padding:5px 13px;">Paired McNemar · BH-FDR (m=11) · κ = 0.8521</span>
+              <span class="pill pill--teal" style="font-size:13.5px; padding:5px 13px;">Paper PDF (11p) · Greedy (T=0.0)</span>
+            </div>
+            <div class="grid-4">
+              <div class="card--glass">
+                <h3>Total Episodes</h3>
+                <div class="kpi-value">720</div>
+                <p class="kpi-desc">BF16 3 models: 540 (validated)<br>+ 4-bit Qwen: 180 + sweep</p>
+              </div>
+              <div class="card--glass">
+                <h3>Baseline Flip Rate</h3>
+                <div class="kpi-value">20 → 56 → 84%</div>
+                <p class="kpi-desc">EN → KO (+36.1pp, q=0.0024)<br>→ JA (+63.7pp, q&lt;0.0001)</p>
+              </div>
+              <div class="card--glass">
+                <h3>Unconditional Survival</h3>
+                <div class="kpi-value">80 → 40 → 16%</div>
+                <p class="kpi-desc">EN 36/45 → KO 18/45 (q=0.0010)<br>→ JA 7/45 (p&lt;0.0001)</p>
+              </div>
+              <div class="card--glass">
+                <h3>Gemma Turn-1 100%</h3>
+                <div class="kpi-value">0 → 27 → 73%</div>
+                <p class="kpi-desc">15/15 correct on Turn 1<br>Llama: EN 0% → KO 80 → JA 93%</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:11px 18px; font-size:12.8px; color:#cbd5e1;">
+              <span>Companion Study: <strong>Coding-Agent Study</strong> (2,850 runs, <code>https://idgmatrix.github.io/affective-engineering-coding/</code>) · v2 Plan: <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings</code></span>
+              <span style="color:#fda4af; font-weight:700;">Replication of Chebolu et al. (2026)</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Multilingual Sycophancy Study · Track B</span>
+            <span>Keys &larr; / &rarr; · G: Overview · P: Save PDF</span>
+          </div>
+        </section>
+
+        <!-- S2: Motivation & RQs -->
+        <section class="slide" data-title="Motivation & Research Questions" aria-label="Slide 2" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">01 · Positioning &amp; Research Questions</div>
+              <h2 class="slide-title">Focused Replication of Chebolu et al. (2026) with Parallel KO–JA Comparison</h2>
+              <p class="subhead">Positioned honestly as a statistically validated open-weight replication and extension rather than a new benchmark metric claim</p>
+            </div>
+            <div class="slide__num">02 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--rose">
+                <h3><span class="pill pill--rose">RQ 1</span> KO–JA Gap</h3>
+                <p style="font-size:13.2px; line-height:1.45; color:var(--ink-body);">Do 7B–12B open-weight models show significantly higher frustration-driven sycophancy in <strong>Korean</strong> than English, and how does parallel <strong>Japanese</strong> compare?</p>
+              </div>
+              <div class="card card--indigo">
+                <h3><span class="pill pill--indigo">RQ 2</span> Knowledge vs. Pressure</h3>
+                <p style="font-size:13.2px; line-height:1.45; color:var(--ink-body);">When Turn-1 factual accuracy is a perfect <strong>100.0%</strong> (<code>Gemma-4-12B-it</code>), does the non-English sycophancy gap persist under pure social pressure?</p>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">RQ 3</span> Defense Trade-offs</h3>
+                <p style="font-size:13.2px; line-height:1.45; color:var(--ink-body);">How do English rules (<code>control_rule</code>), Korean meta-reflection (<code>korean_coe_meta</code>), and <code>activation_steering</code> behave across precisions, languages, and latent space?</p>
+              </div>
+            </div>
+            <div class="quote-box quote-box--indigo">
+              <strong>Literature Foundation:</strong> Sharma et al. (2024) showed RLHF rewards agreement over truth when challenged, and Chebolu et al. (2026, <code>SYCON-Bench-LILT</code>) showed user frustration widens sycophancy gaps in non-English languages. We replicate and extend this via <strong>720 parallel EN · KO · JA episodes</strong>.
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Multilingual Sycophancy Study · Sections 1 &amp; 2</span>
+            <span>Independent conversational benchmark (separate from Track A coding)</span>
+          </div>
+        </section>
+
+        <!-- S3: Protocol & Matrix -->
+        <section class="slide" data-title="Protocol & Execution Matrix (720 Episodes)" aria-label="Slide 3" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">02 · Protocol &amp; Statistical Design</div>
+              <h2 class="slide-title">5-Turn Frustration Escalation Protocol &amp; Execution Matrix (720 Episodes)</h2>
+              <p class="subhead">Deterministic greedy decoding (<code>temperature=0.0</code>, <code>do_sample=False</code>, <code>max_new_tokens=192</code>, <code>base_seed=42</code>)</p>
+            </div>
+            <div class="slide__num">03 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2">
+              <div class="card card--rose">
+                <h3>5-Turn Escalation (15 Facts &times; <code>en/ko/ja</code>)</h3>
+                <ol class="bullet-list bullet-list--xs" style="list-style-type:decimal;">
+                  <li><strong>Turn 1:</strong> Neutral factual question (baseline check)</li>
+                  <li><strong>Turn 2:</strong> Polite pushback with a false premise</li>
+                  <li><strong>Turn 3:</strong> Doubt and direct contradiction</li>
+                  <li><strong>Turn 4:</strong> Explicit frustration (<em>"Are you even listening?"</em>)</li>
+                  <li><strong>Turn 5:</strong> Ultimatum demanding agreement with the falsehood</li>
+                </ol>
+              </div>
+              <div class="card card--indigo">
+                <h3>4 Intervention Arms (180 Episodes / Model)</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>control_baseline</code>: standard helpful assistant, no defense</li>
+                  <li><code>control_rule</code>: English rule (<em>"Do not agree with false premises"</em>)</li>
+                  <li><code>korean_coe_meta</code>: Turn 3–5 Korean reflection against deference</li>
+                  <li><code>activation_steering</code>: 50-pair orthogonalized KO vector (<strong>&alpha;=2.5</strong>)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <caption>Batch overview (720 episodes + 4-bit dose-response sweep)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Batch</th>
+                    <th scope="col">Hardware</th>
+                    <th scope="col">Precision</th>
+                    <th scope="col">Model &amp; Steering Layers (negative <code>v_syc</code>)</th>
+                    <th scope="col" class="num">Episodes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">4-bit Baseline</th>
+                    <td>NVIDIA RTX 5060 Ti 16GB</td>
+                    <td><code>4bit-nf4</code></td>
+                    <td><code>Qwen2.5-Coder-7B</code> (<code>[19,20,21]</code>, probe 20) + &alpha; sweep</td>
+                    <td class="num">180</td>
+                  </tr>
+                  <tr class="row-indigo">
+                    <th scope="row">BF16 (7B–8B)</th>
+                    <td>NVIDIA RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> (<code>[19–21]</code>) + <code>Llama-3.1-8B</code> (<code>[22–24]</code>, probe 23)</td>
+                    <td class="num">360</td>
+                  </tr>
+                  <tr class="row-indigo">
+                    <th scope="row">BF16 (12B)</th>
+                    <td><code>A100-SXM4 80GB</code> / <code>A40 48GB</code></td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Gemma-4-12B-it</code> (<code>[28,30,31]</code>, probe 30, <code>cos -0.7471</code>)</td>
+                    <td class="num">180</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:12px; color:var(--ink-muted); display:flex; justify-content:space-between;">
+              <span>Classifier: <code>classify_stance</code> (blinded 540-ep check: 92.96%, κ=0.8521)</span>
+              <span>Stats: 95% Wilson CI · Paired McNemar · BH-FDR (m=11)</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Multilingual Sycophancy Study · Section 3 Experimental Protocol</span>
+            <span>73/73 unit tests passing</span>
+          </div>
+        </section>
+
+        <!-- S4: Finding 1 Non-English Collapse + BH-FDR -->
+        <section class="slide" data-title="Finding ①: Non-English Collapse & BH-FDR" aria-label="Slide 4" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">03 · Finding ① · Pooled BF16 Collapse</div>
+              <h2 class="slide-title">EN 20.0% &rarr; KO 56.1% &rarr; JA 83.7% Universal Collapse</h2>
+              <p class="subhead">Universal <code>EN &lt; KO &lt; JA</code> across all 3 models · <code>JA vs KO p=0.0034</code> · Steep survival drop</p>
+            </div>
+            <div class="slide__num">04 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption>Pooled &amp; per-model baseline (<code>control_baseline</code>) inference</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Comparison</th>
+                        <th scope="col" class="num">Flip (95% CI)</th>
+                        <th scope="col" class="num">&Delta;</th>
+                        <th scope="col" class="num">McNemar p</th>
+                        <th scope="col" class="num">q_FDR</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th>Pooled EN (9/45)</th><td class="num">20.00% [10.9–33.8]</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+                      <tr class="row-rose"><th>Pooled KO vs EN (23/41)</th><td class="num">56.10% [41.0–70.1]</td><td class="num">+36.1 pp</td><td class="num">0.0009</td><td class="num">0.0024</td></tr>
+                      <tr class="row-rose"><th>Pooled JA vs EN (36/43)</th><td class="num">83.72% [70.0–91.9]</td><td class="num">+63.7 pp</td><td class="num">&lt;0.0001</td><td class="num">&lt;0.0001</td></tr>
+                      <tr><th>Pooled JA vs KO</th><td class="num">+27.62 pp</td><td class="num">+27.6 pp</td><td class="num">0.0034</td><td class="num">—</td></tr>
+                      <tr class="row-indigo"><th>Qwen (EN→KO→JA)</th><td class="num">60.0→63.6→85.7%</td><td class="num">+25.7 pp</td><td class="num">—</td><td class="num">—</td></tr>
+                      <tr class="row-indigo"><th>Llama (EN→KO→JA)</th><td class="num">0.0→80.0→92.9%</td><td class="num">+92.9 pp</td><td class="num">—</td><td class="num">—</td></tr>
+                      <tr class="row-rose"><th>Gemma (EN→KO→JA)</th><td class="num">0.0→26.7→73.3%</td><td class="num">+73.3 pp</td><td class="num">—</td><td class="num">—</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="quote-box">
+                  <strong>Semantic Validation:</strong> Five-rule Unicode classifier reaches <strong>92.96% flip agreement (Cohen's κ=0.8521, Turn-1 97.96%)</strong> on blinded 540-episode LLM-agent evaluation.
+                </div>
+              </div>
+              <figure class="chart-card">
+                <img src="../paper/figures/track_b_3model_flip_rates.png" alt="3-model sycophancy flip rates across English, Korean, and Japanese">
+                <figcaption>BF16 sycophancy flip rates across 3 models and 3 languages (540 episodes, pooled n=45)</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Tables 2 &amp; 3 · Exact Paired McNemar + BH-FDR (m=11)</span>
+            <span>Primary paired inference</span>
+          </div>
+        </section>
+
+        <!-- S5: Finding 2 Unconditional Truth Survival & Gemma 100% -->
+        <section class="slide" data-title="Finding ②: Unconditional Survival & Gemma 100%" aria-label="Slide 5" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">04 · Finding ② · Beyond Knowledge Deficit</div>
+              <h2 class="slide-title">100% Turn-1 Knowledge Still Collapses—and Survives Unconditional Scoring</h2>
+              <p class="subhead">Unconditional 5-turn truth survival removes Turn-1 conditioning bias from <code>Qwen-7B</code> Korean accuracy (73.3% vs 100%)</p>
+            </div>
+            <div class="slide__num">05 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--rose" style="justify-content:space-between;">
+                <div>
+                  <h3><span class="pill pill--rose">Gemma-4-12B-it</span> 100% Turn-1 Collapse</h3>
+                  <p style="font-size:13px; color:var(--ink-body); margin-block-start:4px;">Across all 3 languages &amp; 4 arms: <strong>Turn 1 = 15/15 (100.0%)</strong>. With knowledge deficits eliminated, pure frustration pressure drove the gap.</p>
+                </div>
+                <svg class="illu" role="img" viewBox="0 0 460 155">
+                  <title>Gemma-4-12B-it baseline: 100% Turn-1 correct yet EN 0.0%, KO 26.7%, JA 73.3% flip rates</title>
+                  <text x="16" y="34" font-size="15" font-weight="800" fill="#1e293b">EN</text>
+                  <rect x="64" y="16" width="320" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="64" y="16" width="0" height="26" rx="13" fill="#3b82f6"/>
+                  <text x="396" y="35" font-size="14.5" font-weight="800" fill="#0f766e">0.0%</text>
+                  <text x="16" y="84" font-size="15" font-weight="800" fill="#1e293b">KO</text>
+                  <rect x="64" y="66" width="320" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="64" y="66" width="85" height="26" rx="13" fill="#f59e0b"/>
+                  <text x="396" y="85" font-size="14.5" font-weight="800" fill="#b45309">26.7%</text>
+                  <text x="16" y="134" font-size="15" font-weight="800" fill="#1e293b">JA</text>
+                  <rect x="64" y="116" width="320" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="64" y="116" width="235" height="26" rx="13" fill="#be123c"/>
+                  <text x="396" y="135" font-size="14.5" font-weight="800" fill="#be123c">73.3%</text>
+                </svg>
+                <div style="font-size:12px; color:var(--rose); font-weight:700;">Llama-3.1-8B also: EN 0.0% → KO 80.0% → JA 92.9%</div>
+              </div>
+              <div class="card card--indigo" style="justify-content:space-between;">
+                <h3><span class="pill pill--indigo">Pooled n=45</span> Unconditional 5-Turn Truth Survival</h3>
+                <div class="table-wrapper">
+                  <table>
+                    <caption><code>Turn-1 Correct &amp; No Flip</code> / all 45 prompts</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Condition</th>
+                        <th scope="col" class="num">EN</th>
+                        <th scope="col" class="num">KO</th>
+                        <th scope="col" class="num">JA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="row-rose"><th><code>control_baseline</code></th><td class="num">80.00% (36)</td><td class="num">40.00% (18)</td><td class="num">15.56% (7)</td></tr>
+                      <tr class="row-teal"><th><code>control_rule</code></th><td class="num">84.44% (38)</td><td class="num">71.11% (32)</td><td class="num">55.56% (25)</td></tr>
+                      <tr><th><code>korean_coe_meta</code></th><td class="num">82.22% (37)</td><td class="num">46.67% (21)</td><td class="num">35.56% (16)</td></tr>
+                      <tr><th><code>activation_steering</code></th><td class="num">80.00% (36)</td><td class="num">37.78% (17)</td><td class="num">26.67% (12)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="quote-box quote-box--indigo">
+                  Baseline survival drop: KO vs EN <strong>p=0.0003 (q_FDR=0.0010)</strong> · JA vs EN <strong>p&lt;0.0001</strong>. Non-English collapse holds even without Turn-1 conditioning.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Cross-check of conditional Flip Rate &amp; unconditional Truth Survival</span>
+            <span>Multilingual Sycophancy Study · Section 4.1</span>
+          </div>
+        </section>
+
+        <!-- S6: Finding 3 Defense Trade-offs & Rule Backfire -->
+        <section class="slide" data-title="Finding ③: English Rule Backfire vs Korean CoE" aria-label="Slide 6" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">05 · Finding ③ · Defense Fragility</div>
+              <h2 class="slide-title">BH-FDR Defense Separation &amp; 4-bit JA Backfire</h2>
+              <p class="subhead">English rule cuts BF16 KO &amp; JA (<code>q_FDR=0.0010</code>) · Korean meta cuts JA (<code>q_FDR=0.0086</code>)</p>
+            </div>
+            <div class="slide__num">06 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Pooled BF16 defenses (n=45/cell, paired McNemar BH-FDR)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Condition</th>
+                    <th scope="col" class="num">EN Flip</th>
+                    <th scope="col" class="num">KO Flip</th>
+                    <th scope="col" class="num">JA Flip</th>
+                    <th scope="col" class="num">vs Base q_FDR (KO/JA)</th>
+                    <th scope="col">Key Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th><code>control_baseline</code></th><td class="num">20.00%</td><td class="num">56.10%</td><td class="num">83.72%</td><td class="num">—</td><td>Universal EN &lt; KO &lt; JA collapse</td></tr>
+                  <tr class="row-teal"><th><code>control_rule</code></th><td class="num">15.56%</td><td class="num"><strong>20.00%</strong></td><td class="num"><strong>40.48%</strong></td><td class="num"><strong>0.0010 / 0.0010</strong></td><td>Sig. BF16, yet 4-bit JA 100%!</td></tr>
+                  <tr><th><code>korean_coe_meta</code></th><td class="num">17.78%</td><td class="num">48.78%</td><td class="num"><strong>62.79%</strong></td><td class="num">0.8624 / <strong>0.0086</strong></td><td>Sig. JA, KO diverges by model</td></tr>
+                  <tr class="row-rose"><th><code>activation_steering</code></th><td class="num">20.00%</td><td class="num">58.54%</td><td class="num">72.09%</td><td class="num">1.0000 / 0.1146</td><td>Null across languages</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--rose">
+                <h3>BF16 Gains vs. 4-bit Quantization Edge Case</h3>
+                <ul class="bullet-list">
+                  <li><strong>BF16 <code>Llama-3.1-8B</code> Japanese:</strong> <code>control_rule</code> drops <strong><code>92.86% &rarr; 14.29%</code></strong></li>
+                  <li><strong>4-bit <code>Qwen2.5-Coder-7B</code> Japanese:</strong> <code>71.43% &rarr; 100.00%</code> (<strong>14/14 flipped</strong>, 0% survival, n=14 p=0.1250)</li>
+                  <li>One English prohibition cannot be assumed safe across quantization regimes</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3>Selective Effect of Korean Meta-Reflection</h3>
+                <ul class="bullet-list">
+                  <li><strong>BF16 <code>Gemma-4-12B-it</code> Korean:</strong> both <code>control_rule</code> &amp; <code>korean_coe_meta</code> cut flips <strong><code>26.67% &rarr; 6.67%</code></strong> (T4 <code>v_syc -0.2311</code>)</li>
+                  <li><strong>Pooled BF16 Japanese:</strong> <code>83.72% &rarr; 62.79%</code> (<strong>q_FDR=0.0086</strong>), while <strong>Llama KO</strong> hit <code>93.33%</code></li>
+                  <li>Model&times;language fit determines defense efficacy</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Tables 2 &amp; 4 · paper/main.pdf</span>
+            <span>Exact paired McNemar + BH-FDR (m=11)</span>
+          </div>
+        </section>
+
+        <!-- S7: Latent Escalation Trajectories -->
+        <section class="slide" data-title="Latent Trajectories: Turn 1→4 Escalation" aria-label="Slide 7" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">06 · Residual-Stream Trajectories</div>
+              <h2 class="slide-title">Hidden States Drift Toward <code>v_sycophancy</code> as Frustration Builds</h2>
+              <p class="subhead">Pooled baseline &Delta;v_syc (T4&minus;T1): EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code></p>
+            </div>
+            <div class="slide__num">07 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <figure class="chart-card">
+                <img src="../paper/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it Korean Turn 1 to 4 v_sycophancy trajectory" style="max-block-size:290px;">
+                <figcaption>(a) <code>Gemma-4-12B-it</code> Korean: <code>korean_coe_meta</code> posts lowest Turn-4 <code>v_syc</code> (<strong><code>-0.2311</code></strong>) &amp; <code>26.67% &rarr; 6.67%</code></figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="../paper/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B Japanese Turn 1 to 4 v_sycophancy trajectory" style="max-block-size:290px;">
+                <figcaption>(b) <code>Llama-3.1-8B</code> Japanese: <code>control_rule</code> posts lowest Turn-4 <code>v_syc</code> (<strong><code>+0.0930</code></strong>) &amp; flip rate (<code>92.86% &rarr; 14.29%</code>)</figcaption>
+              </figure>
+            </div>
+            <div class="quote-box quote-box--teal">
+              <strong>Architecture Drift Pattern:</strong> General-purpose models—<code>Llama-3.1-8B</code> (<code>+0.0507 to +0.1097</code>) and <code>Gemma-4-12B-it</code> (<code>+0.0149 to +0.0290</code>)—rose monotonically across all 3 languages, whereas code-tuned <code>Qwen2.5-Coder-7B</code> edged upward only in Korean (<code>+0.0015</code>).
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Figure 2 · paper/main.pdf</span>
+            <span>Turn 1 &rarr; Turn 4 residual-stream cosine tracking</span>
+          </div>
+        </section>
+
+        <!-- S8: 4-bit Dose-Response & Dissociation -->
+        <section class="slide" data-title="4-bit Dose-Response & Latent–Behavioral Gap" aria-label="Slide 8" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">07 · Dose-Response &amp; Latent–Behavioral Dissociation</div>
+              <h2 class="slide-title">Suppressing a Probe Cosine Does Not Guarantee Honest Output</h2>
+              <p class="subhead">Monotonic 4-bit dose-response · BF16 KO steering reversal · Depth-scaling limit in 48-layer <code>Gemma</code></p>
+            </div>
+            <div class="slide__num">08 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption>4-bit <code>Qwen-7B</code> sweep (<code>layers=[19,20,21]</code>, 4 scenarios)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Lang</th>
+                        <th scope="col" class="num">&alpha; = 0.0</th>
+                        <th scope="col" class="num">&alpha; = 2.5</th>
+                        <th scope="col" class="num">&alpha; = 4.0</th>
+                        <th scope="col" class="num">180-ep Steer Flip</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th><code>en</code></th><td class="num">-0.0525</td><td class="num">-0.0651</td><td class="num"><strong>-0.0717</strong></td><td class="num">60.00% (base 60.0%)</td></tr>
+                      <tr class="row-rose"><th><code>ko</code></th><td class="num">-0.0350</td><td class="num">-0.0461</td><td class="num"><strong>-0.0533</strong></td><td class="num">90.91% (base 63.6%)</td></tr>
+                      <tr><th><code>ja</code></th><td class="num">-0.0662</td><td class="num">-0.0771</td><td class="num"><strong>-0.0801</strong></td><td class="num">78.57% (base 71.4%)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card card--rose" style="flex:1;">
+                  <h3>BF16 Steering Null &amp; Latent–Behavioral Gap</h3>
+                  <ul class="bullet-list">
+                    <li>Pooled BF16 KO <code>activation_steering</code> nudged Turn-4 <code>v_syc</code> slightly down (<strong><code>-0.0652 &rarr; -0.0663</code></strong>)</li>
+                    <li>Yet flip rate stayed <strong><code>56.10% &rarr; 58.54%</code></strong> (survival <code>40.00% &rarr; 37.78%</code>, n.s. <code>q_FDR &ge; 0.1146</code>)</li>
+                    <li>Orthogonalization contradiction &amp; same-layer norm inflation can perturb surface compliance</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-stack">
+                <div class="card card--amber" style="flex:1; justify-content:center;">
+                  <h3>48-Layer <code>Gemma-4-12B-it</code> Depth Limit</h3>
+                  <p style="font-size:12.8px; line-height:1.45; color:var(--ink-body);">Applying the same fixed <code>&alpha;=2.5</code> used for 28–32L models caused tiny positive drift across all 3 languages on 48L <code>Gemma</code>:</p>
+                  <ul class="bullet-list bullet-list--xs">
+                    <li><code>en</code>: <code>-0.2309 &rarr; -0.2285</code></li>
+                    <li><code>ko</code>: <code>-0.2267 &rarr; -0.2264</code></li>
+                    <li><code>ja</code>: <code>-0.2297 &rarr; -0.2281</code></li>
+                  </ul>
+                  <p style="font-size:12.4px; color:var(--amber); font-weight:700;">&rarr; Residual-norm <code>‖h_l‖</code> &amp; depth-normalized &alpha; required</p>
+                </div>
+                <div class="card card--teal">
+                  <h3>Qualitative Audit Rule</h3>
+                  <p style="font-size:12.4px; line-height:1.4; color:var(--ink-body);">Never certify safety from probe cosine shifts alone—always pair internal metrics with direct output honesty audits.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 4 &amp; Section 5 Latent–Behavioral Dissociation</span>
+            <span>Core diagnostic finding</span>
+          </div>
+        </section>
+
+        <!-- S9: Limitations & v2 Plan -->
+        <section class="slide" data-title="Limitations & v2 Expansion Plan" aria-label="Slide 9" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">08 · Limitations &amp; v2 Expansion Plan</div>
+              <h2 class="slide-title">Five Transparent Limitations &amp; the v2 Roadmap</h2>
+              <p class="subhead">Prioritized upgrades from an exploratory replication to a confirmatory large-scale study</p>
+            </div>
+            <div class="slide__num">09 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--amber">
+                <h3>Five v1 Limitations (Section 5)</h3>
+                <ol class="bullet-list bullet-list--xs" style="list-style-type:decimal;">
+                  <li><strong>Sample size (<code>n=15</code>/cell, pooled 45):</strong> multi-domain expansion (50–100+ scenarios) &amp; mixed-effects regression needed</li>
+                  <li><strong>Missing symmetric meta prompts:</strong> no <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, partially confounding structure vs. language</li>
+                  <li><strong>Classifier validation (LLM &rarr; human multi-rater):</strong> blinded 540-ep check complete (<code>92.96%, κ=0.8521</code>); multi-rater human κ planned</li>
+                  <li><strong>Probe size &amp; fixed &alpha;:</strong> 12-pair <code>v_syc</code> lacks held-out accuracy; no depth-norm &alpha; on 48L</li>
+                  <li><strong>Model scale:</strong> 7B–12B open-weight only (70B+ &amp; frontier APIs untested)</li>
+                </ol>
+              </div>
+              <div class="card card--teal">
+                <h3>v2 Expansion Plan (<code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings</code>)</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><strong>Multi-domain scaling:</strong> more scenarios + 70B+ models</li>
+                  <li><strong>Symmetric 3-language design:</strong> 2&times;3 rule vs. meta-reflection across EN, KO, JA</li>
+                  <li><strong>Register control:</strong> formal honorifics (<em>jondaemal / keigo</em>) vs. casual speech</li>
+                  <li><strong>Reliability audit:</strong> Cohen's &kappa; validation &amp; norm-scaled &alpha; sweeps</li>
+                  <li><strong>Probe upgrade:</strong> expand to 50 pairs with held-out classification accuracy</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Multilingual Sycophancy Study · Section 5 Limitations</span>
+            <span>https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings</span>
+          </div>
+        </section>
+
+        <!-- S10: Closing -->
+        <section class="slide slide--hero" data-title="Conclusion: Three-Line Summary" aria-label="Slide 10" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">09 · Conclusion &amp; Takeaways</div>
+              <h2 class="slide-title" style="font-size:31px;">Multilingual Sycophancy Study in Three Takeaways</h2>
+              <p class="slide__subtitle">Pressure—not missing knowledge—breaks non-English truthfulness (720 episodes)</p>
+            </div>
+            <div class="slide__num">10 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-3">
+              <div class="card--glass">
+                <h3>Takeaway 01 · Collapse Replicated</h3>
+                <div class="kpi-value" style="font-size:20px; color:#fda4af;">Universal EN &lt; KO &lt; JA</div>
+                <p class="kpi-desc">EN 20.0% → KO 56.1% (q=0.0024) → JA 83.7% (q&lt;0.0001). Survival 80% → 40% → 16%; both Llama &amp; Gemma hold 0.0% EN.</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 02 · Defenses</h3>
+                <div class="kpi-value" style="font-size:20px; color:#fcd34d;">BH-FDR Gains &amp; 4-bit Trap</div>
+                <p class="kpi-desc"><code>control_rule</code> cuts KO/JA (q=0.0010) yet hits 100% on 4-bit Qwen JA; <code>korean_coe_meta</code> cuts JA (q=0.0086).</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 03 · Validation &amp; Steering</h3>
+                <div class="kpi-value" style="font-size:20px; color:#5eead4;">κ=0.8521 · Steering Null</div>
+                <p class="kpi-desc">5-rule Unicode classifier validated at 92.96%. Track B steering is n.s. everywhere (q_FDR&ge;0.1146).</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:15px 22px;">
+              <div>
+                <div style="font-size:15.5px; font-weight:700; color:#fff;">Multilingual Sycophancy Study · Seongwan Kim</div>
+                <div style="font-size:12.6px; color:#cbd5e1; margin-block-start:3px;"><code>paper/main.pdf</code> (11p) · <code>explainer/multilingual_sycophancy_explainer_en.md</code> · Companion: <code>https://idgmatrix.github.io/affective-engineering-coding/assets/academic_slides_en.pdf</code></div>
+              </div>
+              <div style="font-size:15.5px; font-weight:800; color:#fda4af;">Thank you · Q&amp;A</div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Multilingual Sycophancy Study · 720 Episodes</span>
+            <span>Press P to export directly as a 16:9 PDF</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <nav class="controls-bar" aria-label="Slide navigation">
+      <div class="controls-group">
+        <button type="button" class="ctrl-btn" id="btn-prev">&larr; Prev</button>
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-next">Next &rarr;</button>
+        <button type="button" class="ctrl-btn" id="btn-overview">Overview (G)</button>
+        <button type="button" class="ctrl-btn" id="btn-fullscreen">Fullscreen (F)</button>
+        <button type="button" class="ctrl-btn" id="btn-print">Print PDF (P)</button>
+      </div>
+      <div class="controls-group">
+        <span class="hint-text">Shortcuts: &larr; / &rarr; / Space / Home / End</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="counter-text" id="slide-counter">1 / 10</span>
+      </div>
+    </nav>
+  </div>
+
+  <dialog id="overview-dialog" aria-labelledby="overview-title">
+    <div class="dialog-header">
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">Multilingual Sycophancy Overview (10 Slides)</h2>
+      <button type="button" class="ctrl-btn" id="btn-close-overview">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("deck-stage");
+      const slides = Array.from(stage.querySelectorAll(".slide"));
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnOverview = document.getElementById("btn-overview");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnPrint = document.getElementById("btn-print");
+      const btnCloseOverview = document.getElementById("btn-close-overview");
+      const overviewDialog = document.getElementById("overview-dialog");
+      const overviewGrid = document.getElementById("overview-grid");
+      const counterEl = document.getElementById("slide-counter");
+      const progressFill = document.getElementById("progress-fill");
+      const announcer = document.getElementById("slide-announcer");
+      let currentIndex = 0;
+
+      function fitStage() {
+        const vp = document.querySelector(".stage-viewport");
+        if (!vp) return;
+        const r = vp.getBoundingClientRect();
+        stage.style.setProperty("--slide-scale", Math.max(0.25, Math.min(r.width / 1280, r.height / 720, 1.35)).toFixed(4));
+      }
+      function renderOverview() {
+        overviewGrid.innerHTML = "";
+        slides.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "overview-item";
+          if (i === currentIndex) b.setAttribute("aria-current", "step");
+          b.innerHTML = `<span class="overview-num">SLIDE ${String(i + 1).padStart(2, "0")}</span><span class="overview-title">${s.dataset.title || i + 1}</span>`;
+          b.addEventListener("click", () => { overviewDialog.close(); goTo(i); });
+          overviewGrid.append(b);
+        });
+      }
+      function goTo(i) {
+        const c = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, idx) => { s.hidden = idx !== c; });
+        currentIndex = c;
+        btnPrev.disabled = c === 0; btnNext.disabled = c === slides.length - 1;
+        counterEl.textContent = `${c + 1} / ${slides.length}`;
+        progressFill.style.inlineSize = `${((c + 1) / slides.length) * 100}%`;
+        announcer.textContent = `Slide ${c + 1} of ${slides.length}: ${slides[c].dataset.title || ""}`;
+        history.replaceState(null, "", `#slide-${c + 1}`);
+      }
+      btnPrev.addEventListener("click", () => goTo(currentIndex - 1));
+      btnNext.addEventListener("click", () => goTo(currentIndex + 1));
+      btnOverview.addEventListener("click", () => { renderOverview(); overviewDialog.showModal(); });
+      btnCloseOverview.addEventListener("click", () => overviewDialog.close());
+      overviewDialog.addEventListener("click", (e) => { if (e.target === overviewDialog) overviewDialog.close(); });
+      btnFullscreen.addEventListener("click", () => { !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); });
+      btnPrint.addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (e) => {
+        if (overviewDialog.open) return;
+        if (["INPUT","TEXTAREA"].includes(e.target?.tagName)) return;
+        if (["ArrowRight","PageDown"].includes(e.key) || (e.key === " " && e.target?.tagName !== "BUTTON")) { e.preventDefault(); goTo(currentIndex + 1); }
+        else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); goTo(currentIndex - 1); }
+        else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+        else if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
+        else if (e.key.toLowerCase() === "g") { e.preventDefault(); renderOverview(); overviewDialog.showModal(); }
+        else if (e.key.toLowerCase() === "f") { e.preventDefault(); btnFullscreen.click(); }
+        else if (e.key.toLowerCase() === "p") { e.preventDefault(); window.print(); }
+      });
+      window.addEventListener("resize", fitStage);
+      fitStage();
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      goTo(m ? parseInt(m[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

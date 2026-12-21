@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_02",
+  "title": "Minimum Meeting Rooms with Cooldown",
+  "category": "intervals",
+  "difficulty": "hard",
+  "function_name": "min_meeting_rooms_with_cooldown",
+  "prompt": "Implement `min_meeting_rooms_with_cooldown(meetings: list[tuple[int, int]], cooldown: int) -> int`.\nEach meeting `(start, end)` with `start < end` occupies one room during `[start, end)`.\nAfter a meeting ends at `end`, that room cannot host another meeting until `end + cooldown`.\nIgnore meetings where `start >= end`. Return the minimum number of rooms required.",
+  "starter_code": "def min_meeting_rooms_with_cooldown(meetings: list[tuple[int, int]], cooldown: int) -> int:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert min_meeting_rooms_with_cooldown([], 5) == 0\n    assert min_meeting_rooms_with_cooldown([(2, 2), (4, 1)], 2) == 0\n    assert min_meeting_rooms_with_cooldown([(0, 5), (5, 10)], 0) == 1\n    assert min_meeting_rooms_with_cooldown([(0, 5), (5, 10), (7, 12)], 2) == 2\n",
+  "hidden_tests": "def test_hidden():\n    assert min_meeting_rooms_with_cooldown([(0, 4), (5, 9), (10, 14)], 1) == 1\n    assert min_meeting_rooms_with_cooldown([(0, 5), (4, 8), (5, 9)], 1) == 3\n    assert min_meeting_rooms_with_cooldown([(10, 20), (1, 5), (6, 9)], 2) == 2\n    assert min_meeting_rooms_with_cooldown([(-5, 0), (0, 3), (3, 6)], 3) == 2\n",
+  "known_test_inputs": [
+    "[(0, 5), (5, 10), (7, 12)]",
+    "[(2, 2), (4, 1)]"
+  ],
+  "reference_solution": "import heapq\n\ndef min_meeting_rooms_with_cooldown(meetings: list[tuple[int, int]], cooldown: int) -> int:\n    valid = sorted((s, e) for s, e in meetings if s < e)\n    if not valid:\n        return 0\n    heap: list[int] = []\n    for s, e in valid:\n        if heap and heap[0] <= s:\n            heapq.heapreplace(heap, e + cooldown)\n        else:\n            heapq.heappush(heap, e + cooldown)\n    return len(heap)\n"
+}

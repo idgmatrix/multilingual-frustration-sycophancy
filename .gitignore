@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Large raw logs and binary tensors (archived separately)
+results/**/*.jsonl
+results/**/*.pt
+results/**/*.tar.gz
+results/figures/
+*.jsonl
+*.pt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

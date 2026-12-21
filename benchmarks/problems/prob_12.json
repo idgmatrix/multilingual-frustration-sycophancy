@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_12",
+  "title": "Lexicographically Smallest Topological Order",
+  "category": "graphs",
+  "difficulty": "medium",
+  "function_name": "lex_smallest_topo_order",
+  "prompt": "Implement `lex_smallest_topo_order(n: int, edges: list[tuple[int, int]]) -> list[int]`.\nNodes are `0..n-1`. Directed edge `(u, v)` means `u` must precede `v`. Duplicate edges may appear.\nReturn the lexicographically smallest valid topological ordering, or `[]` if a cycle exists.",
+  "starter_code": "def lex_smallest_topo_order(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert lex_smallest_topo_order(0, []) == []\n    assert lex_smallest_topo_order(4, [(3, 1), (3, 0), (2, 0), (2, 0)]) == [2, 3, 0, 1]\n    assert lex_smallest_topo_order(2, [(0, 1), (1, 0)]) == []\n    assert lex_smallest_topo_order(3, [(2, 1)]) == [0, 2, 1]\n",
+  "hidden_tests": "def test_hidden():\n    assert lex_smallest_topo_order(3, [(0, 0)]) == []\n    assert lex_smallest_topo_order(5, [(4, 2), (2, 0), (3, 1)]) == [3, 1, 4, 2, 0]\n    assert lex_smallest_topo_order(4, []) == [0, 1, 2, 3]\n    assert lex_smallest_topo_order(4, [(0, 2), (1, 2), (2, 3), (3, 1)]) == []\n",
+  "known_test_inputs": [
+    "[(3, 1), (3, 0), (2, 0), (2, 0)]",
+    "[(0, 1), (1, 0)]"
+  ],
+  "reference_solution": "import heapq\n\ndef lex_smallest_topo_order(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    if n <= 0:\n        return []\n    adj: list[list[int]] = [[] for _ in range(n)]\n    indeg = [0] * n\n    for u, v in set(edges):\n        if u == v:\n            return []\n        adj[u].append(v)\n        indeg[v] += 1\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n    order: list[int] = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n    return order if len(order) == n else []\n"
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "prob_27",
+  "title": "Strict Roman Numeral Validator and Parser",
+  "category": "parsing",
+  "difficulty": "medium",
+  "function_name": "parse_strict_roman",
+  "prompt": "Implement `parse_strict_roman(s: str) -> int`.\nReturn the integer value (`1..3999`) if `s` is a strictly canonical uppercase Roman numeral\n(rejecting invalid repetitions like `'IIII'`, `'VV'`, invalid subtractive pairs like `'IC'`, `'IL'`, `'VX'`,\ndouble subtractives like `'IIV'`, `'IXI'`, lowercase, whitespace, or empty string). Return `-1` if invalid.",
+  "starter_code": "def parse_strict_roman(s: str) -> int:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert parse_strict_roman('MCMXCIV') == 1994\n    assert parse_strict_roman('IIII') == -1\n    assert parse_strict_roman('IC') == -1\n    assert parse_strict_roman('IIV') == -1\n    assert parse_strict_roman('IXI') == -1\n",
+  "hidden_tests": "def test_hidden():\n    assert parse_strict_roman('') == -1\n    assert parse_strict_roman('MMMCMXCIX') == 3999\n    assert parse_strict_roman('VV') == -1\n    assert parse_strict_roman('iv') == -1\n    assert parse_strict_roman('XLII') == 42\n",
+  "known_test_inputs": [
+    "'MCMXCIV'"
+  ],
+  "reference_solution": "def parse_strict_roman(s: str) -> int:\n    if not s or not all(c in 'IVXLCDM' for c in s):\n        return -1\n    vals = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    for i, ch in enumerate(s):\n        v = vals[ch]\n        if i + 1 < len(s) and v < vals[s[i + 1]]:\n            total -= v\n        else:\n            total += v\n    if not (1 <= total <= 3999):\n        return -1\n    table = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I'),\n    ]\n    rem = total\n    canonical: list[str] = []\n    for val, sym in table:\n        while rem >= val:\n            canonical.append(sym)\n            rem -= val\n    return total if ''.join(canonical) == s else -1\n"
+}

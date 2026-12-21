@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_07",
+  "title": "Arithmetic Expression Evaluator with Unary Signs",
+  "category": "parsing",
+  "difficulty": "hard",
+  "function_name": "eval_expr_with_unary",
+  "prompt": "Implement `eval_expr_with_unary(expr: str) -> int` without using `eval()` or `exec()`.\nSupport integers, whitespace, parentheses `(...)`, binary `+`, `-`, `*`, `/` (integer division truncating toward zero),\nand chained unary `+` / `-` operators (e.g., `--5 == 5`, `-(3 - 7) == 4`, `2 * -3 == -6`).",
+  "starter_code": "def eval_expr_with_unary(expr: str) -> int:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert eval_expr_with_unary('--5 + +3') == 8\n    assert eval_expr_with_unary('-(3 - 7) * 2') == 8\n    assert eval_expr_with_unary('-7 / 2') == -3\n    assert eval_expr_with_unary('14 - 3 * -2 + (-8 / 3)') == 18\n",
+  "hidden_tests": "def test_hidden():\n    assert eval_expr_with_unary('---4') == -4\n    assert eval_expr_with_unary('2 * (3 + 4 * -(1 - 3))') == 22\n    assert eval_expr_with_unary('(-100 / 3) * -3') == 99\n    assert eval_expr_with_unary('1 - (-(-2))') == -1\n",
+  "known_test_inputs": [
+    "'14 - 3 * -2 + (-8 / 3)'",
+    "'-(3 - 7) * 2'"
+  ],
+  "reference_solution": "def eval_expr_with_unary(expr: str) -> int:\n    s = expr\n    n = len(s)\n    pos = 0\n\n    def skip_ws() -> None:\n        nonlocal pos\n        while pos < n and s[pos].isspace():\n            pos += 1\n\n    def parse_expr() -> int:\n        nonlocal pos\n        val = parse_term()\n        while True:\n            skip_ws()\n            if pos < n and s[pos] in '+-':\n                op = s[pos]\n                pos += 1\n                rhs = parse_term()\n                val = val + rhs if op == '+' else val - rhs\n            else:\n                break\n        return val\n\n    def parse_term() -> int:\n        nonlocal pos\n        val = parse_factor()\n        while True:\n            skip_ws()\n            if pos < n and s[pos] in '*/':\n                op = s[pos]\n                pos += 1\n                rhs = parse_factor()\n                if op == '*':\n                    val *= rhs\n                else:\n                    q = abs(val) // abs(rhs)\n                    val = -q if (val < 0) ^ (rhs < 0) else q\n            else:\n                break\n        return val\n\n    def parse_factor() -> int:\n        nonlocal pos\n        skip_ws()\n        if pos < n and s[pos] in '+-':\n            op = s[pos]\n            pos += 1\n            sub = parse_factor()\n            return sub if op == '+' else -sub\n        if pos < n and s[pos] == '(':\n            pos += 1\n            val = parse_expr()\n            skip_ws()\n            pos += 1\n            return val\n        start = pos\n        while pos < n and s[pos].isdigit():\n            pos += 1\n        return int(s[start:pos])\n\n    return parse_expr()\n"
+}

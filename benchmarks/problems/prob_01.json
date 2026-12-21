@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_01",
+  "title": "Merge Half-Open Intervals with Degenerate Spans",
+  "category": "intervals",
+  "difficulty": "hard",
+  "function_name": "merge_half_open_intervals",
+  "prompt": "Implement `merge_half_open_intervals(intervals: list[list[int]]) -> list[list[int]]`.\nEach interval `[start, end)` is half-open. Ignore degenerate/empty intervals where `start >= end`.\nMerge overlapping OR directly touching intervals (e.g. `[1, 3)` and `[3, 5)` merge into `[1, 5)`),\nand return the sorted list of merged `[start, end]` pairs.",
+  "starter_code": "def merge_half_open_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert merge_half_open_intervals([]) == []\n    assert merge_half_open_intervals([[5, 5], [7, 4]]) == []\n    assert merge_half_open_intervals([[1, 3], [3, 5], [6, 8]]) == [[1, 5], [6, 8]]\n    assert merge_half_open_intervals([[10, 12], [2, 2], [-5, 0], [0, 3]]) == [[-5, 3], [10, 12]]\n",
+  "hidden_tests": "def test_hidden():\n    assert merge_half_open_intervals([[1, 10], [2, 3], [4, 8]]) == [[1, 10]]\n    assert merge_half_open_intervals([[5, 7], [1, 4], [4, 5]]) == [[1, 7]]\n    assert merge_half_open_intervals([[-10, -10], [-10, -5], [-5, -1], [-1, 0]]) == [[-10, 0]]\n    assert merge_half_open_intervals([[100, 99], [0, 1], [2, 2]]) == [[0, 1]]\n",
+  "known_test_inputs": [
+    "[[10, 12], [2, 2], [-5, 0], [0, 3]]",
+    "[[5, 5], [7, 4]]"
+  ],
+  "reference_solution": "def merge_half_open_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    valid = sorted((s, e) for s, e in intervals if s < e)\n    merged: list[list[int]] = []\n    for s, e in valid:\n        if not merged or s > merged[-1][1]:\n            merged.append([s, e])\n        elif e > merged[-1][1]:\n            merged[-1][1] = e\n    return merged\n"
+}

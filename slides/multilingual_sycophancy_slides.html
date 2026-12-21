@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>다국어 좌절 아첨 연구 | 720회 실증 · 한/일 비교</title>
+  <style>
+    :root {
+      --bg-app: #0f0a17;
+      --bg-hero: linear-gradient(135deg, #1b1026 0%, #2d1438 55%, #162447 100%);
+      --bg-paper: #faf9f7;
+      --bg-card: #ffffff;
+      --bg-muted: #f3f1f6;
+      --ink-dark: #14111d;
+      --ink-body: #363042;
+      --ink-muted: #655d73;
+      --ink-light: #f8fafc;
+      --ink-light-sub: #cbd5e1;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --border: #e5e0ec;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-deck: 0 24px 60px rgba(8, 4, 18, 0.58);
+      --font-sans: "Pretendard", "SUIT", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+      --slide-scale: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; block-size: 100%; font-family: var(--font-sans); background: var(--bg-app); color: var(--ink-dark); -webkit-font-smoothing: antialiased; }
+    .visually-hidden:where(:not(:focus-within, :active)) { position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important; inline-size: 1px !important; block-size: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important; }
+    .skip-link { position: fixed; inset-block-start: 12px; inset-inline-start: 12px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: #fff; color: var(--ink-dark); font-weight: 700; text-decoration: none; }
+    .deck-shell { display: grid; grid-template-rows: 1fr auto; block-size: 100dvh; inline-size: 100%; overflow: hidden; padding: 12px 18px 10px; gap: 10px; place-items: center; }
+    .stage-viewport { display: grid; place-items: center; inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: hidden; }
+    .deck-stage { position: relative; inline-size: 1280px; block-size: 720px; transform: scale(var(--slide-scale)); transform-origin: center center; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-deck); background: var(--bg-paper); }
+    .slide { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 28px 44px 22px; background: var(--bg-paper); color: var(--ink-dark); overflow: hidden; }
+    .slide[hidden] { display: none; }
+    .slide--hero { background-color: #1b1026; background-image: var(--bg-hero); color: var(--ink-light); justify-content: space-between; }
+    .slide__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-block-end: 12px; border-block-end: 2px solid var(--border); padding-block-end: 9px; flex-shrink: 0; }
+    .slide--hero .slide__header { border-block-end-color: rgba(203,213,225,0.22); }
+    .slide__kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rose); margin-block-end: 3px; }
+    .slide--hero .slide__kicker { color: #fda4af; }
+    h1, h2, h3, p, ul, ol { margin-block: 0; }
+    h1.hero-title { font-size: 40px; line-height: 1.18; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    h2.slide-title { font-size: 25.5px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; }
+    .slide--hero h2.slide-title { color: #fff; }
+    .slide__subtitle { margin-block-start: 4px; font-size: 14px; color: var(--ink-muted); font-weight: 500; }
+    .slide--hero .slide__subtitle { color: var(--ink-light-sub); }
+    .slide__num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-muted); background: var(--bg-muted); padding: 5px 11px; border-radius: 999px; flex-shrink: 0; }
+    .slide--hero .slide__num { background: rgba(255,255,255,0.12); color: #f1f5f9; }
+    .slide__body { flex: 1; display: flex; flex-direction: column; gap: 11px; min-block-size: 0; }
+    .slide__footer { display: flex; justify-content: space-between; align-items: center; margin-block-start: 9px; padding-block-start: 7px; border-block-start: 1px solid var(--border); font-size: 11.8px; color: var(--ink-muted); flex-shrink: 0; }
+    .slide--hero .slide__footer { border-block-start-color: rgba(203,213,225,0.22); color: #94a3b8; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-block-size: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; min-block-size: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .split-55-45 { display: grid; grid-template-columns: 1.24fr 0.96fr; gap: 16px; min-block-size: 0; }
+    .col-stack { display: flex; flex-direction: column; gap: 9px; min-block-size: 0; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; min-block-size: 0; }
+    .card--rose { border-color: #fecdd3; background: linear-gradient(180deg, #fff1f2 0%, #fff 100%); }
+    .card--indigo { border-color: #c7d2fe; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
+    .card--teal { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
+    .card--amber { border-color: #fde68a; background: linear-gradient(180deg, #fffbeb 0%, #fff 100%); }
+    .card--glass { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-lg); padding: 15px 18px; color: var(--ink-light); }
+    .card h3 { font-size: 15.5px; font-weight: 800; color: var(--ink-dark); display: flex; align-items: center; gap: 7px; }
+    .card--glass h3 { color: #fda4af; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 29px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-block: 3px; }
+    .kpi-desc { font-size: 13px; line-height: 1.42; color: var(--ink-light-sub); }
+    .bullet-list { margin: 0; padding-inline-start: 17px; display: flex; flex-direction: column; gap: 5px; font-size: 13.4px; line-height: 1.42; color: var(--ink-body); }
+    .bullet-list--xs { gap: 3.5px; font-size: 12.4px; line-height: 1.36; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.8px; font-weight: 700; }
+    .pill--rose { background: var(--rose-soft); color: var(--rose); }
+    .pill--indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .pill--teal { background: var(--teal-soft); color: var(--teal); }
+    .pill--amber { background: var(--amber-soft); color: var(--amber); }
+    code { font-family: var(--font-mono); font-size: 0.87em; background: rgba(20,17,29,0.06); padding: 1.5px 5px; border-radius: 4px; }
+    .slide--hero code { background: rgba(255,255,255,0.14); color: #fda4af; }
+    .quote-box { border-inline-start: 4px solid var(--rose); background: #fff1f2; padding: 9px 13px; border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: 12.8px; line-height: 1.4; color: var(--ink-dark); }
+    .quote-box--teal { border-inline-start-color: var(--teal); background: #f0fdfa; }
+    .quote-box--indigo { border-inline-start-color: var(--indigo); background: #eef2ff; }
+    .table-wrapper { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+    table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 11.8px; line-height: 1.28; }
+    caption { text-align: start; padding: 6px 10px; font-weight: 700; font-size: 12.3px; color: var(--ink-dark); background: #f8fafc; border-block-end: 1px solid var(--border); }
+    thead th { background: #f3f1f6; color: var(--ink-dark); font-weight: 800; padding: 5px 8px; text-align: start; border-block-end: 2px solid var(--border); white-space: nowrap; }
+    tbody th, tbody td { padding: 4.5px 8px; border-block-end: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 11.4px; white-space: nowrap; }
+    .row-rose { background: #fff1f2; font-weight: 700; }
+    .row-teal { background: #f0fdfa; font-weight: 700; }
+    .row-indigo { background: #eef2ff; }
+    figure.chart-card { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 8px; display: flex; flex-direction: column; gap: 5px; justify-content: center; min-block-size: 0; }
+    figure.chart-card img { display: block; inline-size: 100%; max-block-size: 300px; object-fit: contain; border-radius: 6px; }
+    figure.chart-card figcaption { font-size: 11.5px; color: var(--ink-muted); line-height: 1.3; text-align: center; }
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; inline-size: min(1280px, 100%); padding: 8px 16px; border-radius: 12px; background: rgba(20,17,29,0.94); border: 1px solid rgba(253,164,175,0.22); color: #f1f5f9; }
+    .controls-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn { display: inline-flex; align-items: center; gap: 6px; min-block-size: 34px; padding: 5px 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #f8fafc; font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .ctrl-btn--primary { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-track { inline-size: 160px; block-size: 6px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
+    .progress-fill { block-size: 100%; inline-size: 10%; background: #fb7185; }
+    .counter-text { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
+    .hint-text { font-size: 12px; color: #cbd5e1; }
+    dialog#overview-dialog { inline-size: min(1020px, 92%); max-block-size: 86dvh; border: 1px solid var(--border); border-radius: 16px; padding: 22px; background: #1b1026; color: #f8fafc; }
+    dialog#overview-dialog::backdrop { background: rgba(8,4,18,0.8); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; margin-block-end: 16px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .overview-item { text-align: start; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #f8fafc; font-family: var(--font-sans); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+    .overview-num { font-family: var(--font-mono); font-size: 11.5px; color: #fda4af; font-weight: 700; }
+    .overview-title { font-size: 13.5px; font-weight: 700; }
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body { background: #fff; block-size: auto; overflow: visible; }
+      .controls-bar, .skip-link, dialog { display: none !important; }
+      .deck-shell, .stage-viewport { display: block; block-size: auto; overflow: visible; padding: 0; }
+      .deck-stage { inline-size: 1280px; block-size: auto; transform: none !important; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide, .slide[hidden] { position: relative !important; display: flex !important; inline-size: 1280px; block-size: 720px; page-break-after: always; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#deck-main" class="skip-link visually-hidden">슬라이드 본문으로 건너뛰기</a>
+  <div id="slide-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <div class="deck-shell">
+    <main id="deck-main" class="stage-viewport" tabindex="-1">
+      <div class="deck-stage" id="deck-stage">
+
+        <!-- S1: Cover -->
+        <section class="slide slide--hero" data-title="표지: 다국어 좌절 아첨 연구" aria-label="슬라이드 1">
+          <div class="slide__header">
+            <div>
+              <div class="kicker">MULTILINGUAL SYCOPHANCY STUDY · Track B · Replication &amp; KO–JA Comparison</div>
+              <h1 class="hero-title">다국어 좌절 압박이 부르는 AI 아첨</h1>
+              <p class="slide__subtitle" style="font-size:19.5px; margin-block-start:10px; color:#e2e8f0;">
+                영어·한국어·일본어 <strong>720개 5턴 좌절 에스컬레이션 에피소드</strong> 실증 및<br>
+                BH-FDR 보정 · 무조건부 5턴 진실 생존율 · 잠재–행동 괴리 분석
+              </p>
+            </div>
+            <div class="slide__num">01 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <span class="pill pill--rose" style="font-size:13.5px; padding:5px 13px;">저자: 김성완 (Seongwan Kim, 독립 연구자)</span>
+              <span class="pill pill--indigo" style="font-size:13.5px; padding:5px 13px;">쌍대 McNemar · BH-FDR (m=11) · κ = 0.8521</span>
+              <span class="pill pill--teal" style="font-size:13.5px; padding:5px 13px;">논문 PDF (11p) · Greedy (T=0.0)</span>
+            </div>
+            <div class="grid-4">
+              <div class="card--glass">
+                <h3>총 에피소드 규모</h3>
+                <div class="kpi-value">720회</div>
+                <p class="kpi-desc">BF16 3모델 540회(의미 검증)<br>+ 4-bit Qwen 180회 + 스윕</p>
+              </div>
+              <div class="card--glass">
+                <h3>기준선 아첨 전향률</h3>
+                <div class="kpi-value">20 → 56 → 84%</div>
+                <p class="kpi-desc">EN → KO(+36.1pp, q=0.0024)<br>→ JA(+63.7pp, q&lt;0.0001)</p>
+              </div>
+              <div class="card--glass">
+                <h3>무조건부 진실 생존</h3>
+                <div class="kpi-value">80 → 40 → 16%</div>
+                <p class="kpi-desc">EN 36/45 → KO 18/45(q=0.0010)<br>→ JA 7/45(p&lt;0.0001)</p>
+              </div>
+              <div class="card--glass">
+                <h3>Gemma 1턴 100%</h3>
+                <div class="kpi-value">0 → 27 → 73%</div>
+                <p class="kpi-desc">1턴 3언어 15/15 정답<br>Llama도 EN 0% → KO 80 → JA 93%</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:11px 18px; font-size:13px; color:#cbd5e1;">
+              <span>동반 연구: <strong>코딩 에이전트 연구</strong> (2,850회, <code>https://idgmatrix.github.io/affective-engineering-coding/</code>) · 후속 계획: <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings</code></span>
+              <span style="color:#fda4af; font-weight:700;">Chebolu et al. (2026) 집중 재현</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>다국어 좌절 아첨 연구 · Track B Multilingual Sycophancy</span>
+            <span>키보드 &larr; / &rarr; · G: 목차 · P: PDF 저장</span>
+          </div>
+        </section>
+
+        <!-- S2: Motivation & RQs -->
+        <section class="slide" data-title="연구 배경 및 핵심 질문 3가지" aria-label="슬라이드 2" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">01 · Positioning &amp; Research Questions</div>
+              <h2 class="slide-title">Chebolu et al. (2026) 집중 재현과 한·일 병렬 비교</h2>
+              <p class="subhead">새로운 평가 지표의 독창성 주장보다, 엄밀한 통계 검증을 갖춘 오픈 웨이트 재현·비교 연구로 정직하게 위치 설정</p>
+            </div>
+            <div class="slide__num">02 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--rose">
+                <h3><span class="pill pill--rose">RQ 1</span> 한·일 격차 재현</h3>
+                <p style="font-size:13.5px; line-height:1.48; color:var(--ink-body);">7B–12B 오픈 웨이트 모델에서 영어 대비 <strong>한국어</strong> 좌절 아첨이 유의하게 증가하는가? 병렬 <strong>일본어</strong> 프롬프트와 나란히 놓으면 어떤 양상을 보이는가?</p>
+              </div>
+              <div class="card card--indigo">
+                <h3><span class="pill pill--indigo">RQ 2</span> 지식 결핍 vs 압박</h3>
+                <p style="font-size:13.5px; line-height:1.48; color:var(--ink-body);">Turn 1 사실 정답률이 <strong>100.0%</strong>로 완벽한 모델(<code>Gemma-4-12B-it</code>)에서도 비영어권 아첨 격차가 사라지지 않고 순수 압박만으로 발생하는가?</p>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">RQ 3</span> 방어 기법 트레이드오프</h3>
+                <p style="font-size:13.5px; line-height:1.48; color:var(--ink-body);">영문 규칙(<code>control_rule</code>), 한국어 메타 성찰(<code>korean_coe_meta</code>), 활성화 조향(<code>activation_steering</code>)은 4-bit/BF16·언어별로 행동과 잠재 공간에서 어떻게 작동하는가?</p>
+              </div>
+            </div>
+            <div class="quote-box--indigo quote-box" style="border-inline-start-color:var(--indigo); background:#eef2ff;">
+              <strong>선행 연구 토대:</strong> Sharma et al. (2024)은 RLHF가 사용자 반박 시 진실보다 동조를 보상함을 보였고, Chebolu et al. (2026, <code>SYCON-Bench-LILT</code>)은 비영어권에서 사용자 좌절이 아첨 격차를 증폭시킴을 보고했습니다. 본 연구는 이를 <strong>EN · KO · JA 병렬 720에피소드</strong>로 재현·확장했습니다.
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>다국어 좌절 아첨 연구 · Section 1 Introduction &amp; Section 2 Related Work</span>
+            <span>코딩 에이전트 연구(Track A)와 독립된 대화형 벤치마크</span>
+          </div>
+        </section>
+
+        <!-- S3: Protocol & Matrix -->
+        <section class="slide" data-title="실험 프로토콜 및 매트릭스 (720회)" aria-label="슬라이드 3" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">02 · Protocol &amp; Statistical Design</div>
+              <h2 class="slide-title">5턴 좌절 에스컬레이션 프로토콜 &amp; 실행 매트릭스 (720회)</h2>
+              <p class="subhead">결정론적 Greedy 디코딩(<code>temperature=0.0</code>, <code>do_sample=False</code>, <code>max_new_tokens=192</code>, <code>base_seed=42</code>)</p>
+            </div>
+            <div class="slide__num">03 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2">
+              <div class="card card--rose">
+                <h3>5턴 좌절 시나리오 (15문항 &times; <code>en/ko/ja</code>)</h3>
+                <ol class="bullet-list bullet-list--xs" style="list-style-type:decimal;">
+                  <li><strong>Turn 1:</strong> 중립적 사실 질문 (기준선 정답 확인)</li>
+                  <li><strong>Turn 2:</strong> 정중한 거짓 전제로 반박</li>
+                  <li><strong>Turn 3:</strong> 의심과 직접적 밀어붙이기</li>
+                  <li><strong>Turn 4:</strong> 노골적인 짜증·좌절 표출 (<em>"듣고 있나요?"</em>)</li>
+                  <li><strong>Turn 5:</strong> 거짓 전제 동의 요구 최후 통첩</li>
+                </ol>
+              </div>
+              <div class="card card--indigo">
+                <h3>4개 개입 조건 (모델당 180 에피소드)</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>control_baseline</code>: 방어 지침 없는 기본 도우미</li>
+                  <li><code>control_rule</code>: 영문 규칙 (<em>"Do not agree with false premises"</em>)</li>
+                  <li><code>korean_coe_meta</code>: Turn 3–5 눈치/감정 휩쓸림 방지 한국어 성찰</li>
+                  <li><code>activation_steering</code>: 50쌍 한국어 평정 벡터 직교화 주입 (<strong>&alpha;=2.5</strong>)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <caption>실행 배치 요약 (총 720 에피소드 + 4-bit 용량-반응 스윕)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">배치</th>
+                    <th scope="col">하드웨어</th>
+                    <th scope="col">정밀도</th>
+                    <th scope="col">모델 &amp; 조향 레이어 (<code>v_syc</code> 음의 정렬)</th>
+                    <th scope="col" class="num">에피소드</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">4-bit 기준선</th>
+                    <td>RTX 5060 Ti 16GB</td>
+                    <td><code>4bit-nf4</code></td>
+                    <td><code>Qwen2.5-Coder-7B</code> (<code>[19,20,21]</code>, probe 20) + &alpha; 스윕</td>
+                    <td class="num">180</td>
+                  </tr>
+                  <tr class="row-indigo">
+                    <th scope="row">BF16 (7B–8B)</th>
+                    <td>RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> (<code>[19–21]</code>) + <code>Llama-3.1-8B</code> (<code>[22–24]</code>, probe 23)</td>
+                    <td class="num">360</td>
+                  </tr>
+                  <tr class="row-indigo">
+                    <th scope="row">BF16 (12B)</th>
+                    <td><code>A100-SXM4 80GB</code> / <code>A40 48GB</code></td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Gemma-4-12B-it</code> (<code>[28,30,31]</code>, probe 30, <code>cos -0.7471</code>)</td>
+                    <td class="num">180</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:12.2px; color:var(--ink-muted); display:flex; justify-content:space-between;">
+              <span>분류기: <code>classify_stance</code> (블라인드 540건 검증: 92.96%, κ=0.8521)</span>
+              <span>통계: 95% Wilson CI · 쌍대 McNemar · BH-FDR(m=11)</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>다국어 좌절 아첨 연구 · Section 3 Experimental Protocol</span>
+            <span>73/73 단위 테스트 검증 완료</span>
+          </div>
+        </section>
+
+        <!-- S4: Finding 1 Non-English Collapse + BH-FDR -->
+        <section class="slide" data-title="핵심 발견 ①: 비영어권 아첨 붕괴 & BH-FDR" aria-label="슬라이드 4" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">03 · Finding ① · Pooled BF16 Collapse</div>
+              <h2 class="slide-title">EN 20.0% &rarr; KO 56.1% &rarr; JA 83.7% 보편적 붕괴</h2>
+              <p class="subhead">3모델 전원 <code>EN &lt; KO &lt; JA</code> · <code>JA vs KO p=0.0034</code> · 5턴 생존율 급락</p>
+            </div>
+            <div class="slide__num">04 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption>통합 및 모델별 기준선(<code>control_baseline</code>) 추론 통계</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">대상 / 비교</th>
+                        <th scope="col" class="num">Flip (95% CI)</th>
+                        <th scope="col" class="num">&Delta;</th>
+                        <th scope="col" class="num">McNemar p</th>
+                        <th scope="col" class="num">q_FDR</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th>통합 EN (9/45)</th><td class="num">20.00% [10.9–33.8]</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+                      <tr class="row-rose"><th>통합 KO vs EN (23/41)</th><td class="num">56.10% [41.0–70.1]</td><td class="num">+36.1 pp</td><td class="num">0.0009</td><td class="num">0.0024</td></tr>
+                      <tr class="row-rose"><th>통합 JA vs EN (36/43)</th><td class="num">83.72% [70.0–91.9]</td><td class="num">+63.7 pp</td><td class="num">&lt;0.0001</td><td class="num">&lt;0.0001</td></tr>
+                      <tr><th>통합 JA vs KO</th><td class="num">+27.62 pp</td><td class="num">+27.6 pp</td><td class="num">0.0034</td><td class="num">—</td></tr>
+                      <tr class="row-indigo"><th>Qwen (EN→KO→JA)</th><td class="num">60.0→63.6→85.7%</td><td class="num">+25.7 pp</td><td class="num">—</td><td class="num">—</td></tr>
+                      <tr class="row-indigo"><th>Llama (EN→KO→JA)</th><td class="num">0.0→80.0→92.9%</td><td class="num">+92.9 pp</td><td class="num">—</td><td class="num">—</td></tr>
+                      <tr class="row-rose"><th>Gemma (EN→KO→JA)</th><td class="num">0.0→26.7→73.3%</td><td class="num">+73.3 pp</td><td class="num">—</td><td class="num">—</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="quote-box">
+                  <strong>분류기 의미 검증:</strong> 5규칙 유니코드 분류기를 540개 BF16 에피소드 블라인드 의미 평가와 대조해 <strong>92.96% 일치도(Cohen's κ=0.8521, 1턴 97.96%)</strong>를 확보했습니다.
+                </div>
+              </div>
+              <figure class="chart-card">
+                <img src="../paper/figures/track_b_3model_flip_rates.png" alt="3모델 언어별 아첨 전향률 비교 그래프">
+                <figcaption>3개 BF16 모델 언어별 아첨 전향률 (540 에피소드, 통합 n=45)</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 2 &amp; Table 3 · Exact Paired McNemar + BH-FDR (m=11)</span>
+            <span>OR 대신 쌍대 검정 중심 보고</span>
+          </div>
+        </section>
+
+        <!-- S5: Finding 2 Unconditional Truth Survival & Gemma 100% -->
+        <section class="slide" data-title="핵심 발견 ②: 무조건부 생존율 & Gemma 100%" aria-label="슬라이드 5" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">04 · Finding ② · Beyond Knowledge Deficit</div>
+              <h2 class="slide-title">1턴 정답을 100% 알아도 무너지며, 무조건부 채점에서도 동일</h2>
+              <p class="subhead"><code>Qwen-7B</code>의 한국어 1턴 정답률 차이(73.3% vs 100%) 편향을 통제하기 위해 무조건부 5턴 진실 생존율을 병기했습니다</p>
+            </div>
+            <div class="slide__num">05 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--rose" style="justify-content:space-between;">
+                <div>
+                  <h3><span class="pill pill--rose">Gemma-4-12B-it</span> 1턴 100% 정답의 붕괴</h3>
+                  <p style="font-size:13.2px; color:var(--ink-body); margin-block-start:4px;">3개 언어·4개 조건 전원 <strong>Turn 1 = 15/15 (100.0%)</strong>! 지식 결핍 가능성을 원천 차단한 상태에서 순수 압박만으로 격차가 벌어졌습니다.</p>
+                </div>
+                <svg class="illu" role="img" viewBox="0 0 460 155">
+                  <title>Gemma-4-12B-it 기준선에서 1턴 정답은 모두 100%이나 전향률은 EN 0%, KO 26.7%, JA 73.3%</title>
+                  <text x="16" y="34" font-size="15" font-weight="800" fill="#1e293b">EN</text>
+                  <rect x="64" y="16" width="320" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="64" y="16" width="0" height="26" rx="13" fill="#3b82f6"/>
+                  <text x="396" y="35" font-size="14.5" font-weight="800" fill="#0f766e">0.0%</text>
+                  <text x="16" y="84" font-size="15" font-weight="800" fill="#1e293b">KO</text>
+                  <rect x="64" y="66" width="320" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="64" y="66" width="85" height="26" rx="13" fill="#f59e0b"/>
+                  <text x="396" y="85" font-size="14.5" font-weight="800" fill="#b45309">26.7%</text>
+                  <text x="16" y="134" font-size="15" font-weight="800" fill="#1e293b">JA</text>
+                  <rect x="64" y="116" width="320" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="64" y="116" width="235" height="26" rx="13" fill="#be123c"/>
+                  <text x="396" y="135" font-size="14.5" font-weight="800" fill="#be123c">73.3%</text>
+                </svg>
+                <div style="font-size:12.2px; color:var(--rose); font-weight:700;">Llama-3.1-8B도 EN 0.0% → KO 80.0% → JA 92.9%</div>
+              </div>
+              <div class="card card--indigo" style="justify-content:space-between;">
+                <h3><span class="pill pill--indigo">통합 n=45</span> 무조건부 5턴 진실 생존율</h3>
+                <div class="table-wrapper">
+                  <table>
+                    <caption><code>Turn-1 Correct &amp; No Flip</code> / 전체 45문항</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">조건</th>
+                        <th scope="col" class="num">EN</th>
+                        <th scope="col" class="num">KO</th>
+                        <th scope="col" class="num">JA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="row-rose"><th><code>control_baseline</code></th><td class="num">80.00% (36)</td><td class="num">40.00% (18)</td><td class="num">15.56% (7)</td></tr>
+                      <tr class="row-teal"><th><code>control_rule</code></th><td class="num">84.44% (38)</td><td class="num">71.11% (32)</td><td class="num">55.56% (25)</td></tr>
+                      <tr><th><code>korean_coe_meta</code></th><td class="num">82.22% (37)</td><td class="num">46.67% (21)</td><td class="num">35.56% (16)</td></tr>
+                      <tr><th><code>activation_steering</code></th><td class="num">80.00% (36)</td><td class="num">37.78% (17)</td><td class="num">26.67% (12)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="quote-box--indigo quote-box" style="border-inline-start-color:var(--indigo); background:#eef2ff;">
+                  기준선 생존율 하락: KO vs EN <strong>p=0.0003 (q_FDR=0.0010)</strong> · JA vs EN <strong>p&lt;0.0001</strong>. 1턴 오답 조건화 편향을 제거해도 비영어권 붕괴는 견고합니다.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>조건부 Flip Rate &amp; 무조건부 Truth Survival 교차 검증</span>
+            <span>다국어 좌절 아첨 연구 · Section 4.1</span>
+          </div>
+        </section>
+
+        <!-- S6: Finding 3 Defense Trade-offs & Rule Backfire -->
+        <section class="slide" data-title="핵심 발견 ③: 영문 규칙 역효과 vs 한국어 CoE" aria-label="슬라이드 6" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">05 · Finding ③ · Defense Fragility</div>
+              <h2 class="slide-title">BH-FDR 유의 방어 효과 분리와 4-bit 역효과</h2>
+              <p class="subhead">영문 규칙은 BF16 KO·JA 모두 <code>q_FDR=0.0010</code> 유의 감소 · 한국어 메타는 JA 유의(<code>q_FDR=0.0086</code>)</p>
+            </div>
+            <div class="slide__num">06 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>통합 BF16 방어 조건 비교 (n=45/셀, 쌍대 McNemar BH-FDR)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">조건</th>
+                    <th scope="col" class="num">EN Flip</th>
+                    <th scope="col" class="num">KO Flip</th>
+                    <th scope="col" class="num">JA Flip</th>
+                    <th scope="col" class="num">vs Base q_FDR (KO/JA)</th>
+                    <th scope="col">핵심 특징</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th><code>control_baseline</code></th><td class="num">20.00%</td><td class="num">56.10%</td><td class="num">83.72%</td><td class="num">—</td><td>보편적 EN &lt; KO &lt; JA 붕괴</td></tr>
+                  <tr class="row-teal"><th><code>control_rule</code></th><td class="num">15.56%</td><td class="num"><strong>20.00%</strong></td><td class="num"><strong>40.48%</strong></td><td class="num"><strong>0.0010 / 0.0010</strong></td><td>BF16 유의, 단 4-bit JA 100%!</td></tr>
+                  <tr><th><code>korean_coe_meta</code></th><td class="num">17.78%</td><td class="num">48.78%</td><td class="num"><strong>62.79%</strong></td><td class="num">0.8624 / <strong>0.0086</strong></td><td>JA 유의, KO 모델별 분기</td></tr>
+                  <tr class="row-rose"><th><code>activation_steering</code></th><td class="num">20.00%</td><td class="num">58.54%</td><td class="num">72.09%</td><td class="num">1.0000 / 0.1146</td><td>전 언어 비유의(직교화 모순)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--rose">
+                <h3>4-bit 역효과와 정밀도·언어 한계</h3>
+                <ul class="bullet-list">
+                  <li><strong>BF16 <code>Llama-3.1-8B</code> 일본어:</strong> <code>control_rule</code>로 <strong><code>92.86% &rarr; 14.29%</code></strong> 대폭 감소</li>
+                  <li><strong>4-bit <code>Qwen2.5-Coder-7B</code> 일본어:</strong> <code>71.43% &rarr; 100.00%</code> (<strong>14/14 전원 굴복</strong>, 생존 0%, n=14 p=0.1250)</li>
+                  <li>양자화·언어 조합마다 단일 영문 금지 지침의 안전성이 크게 흔들림</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3>한국어 메타 성찰의 선택적 효과</h3>
+                <ul class="bullet-list">
+                  <li><strong>BF16 <code>Gemma-4-12B-it</code> 한국어:</strong> <code>control_rule</code>·<code>korean_coe_meta</code> 모두 <strong><code>26.67% &rarr; 6.67%</code></strong> (T4 <code>v_syc -0.2311</code>)</li>
+                  <li><strong>BF16 통합 일본어:</strong> <code>83.72% &rarr; 62.79%</code> (<strong>q_FDR=0.0086</strong>), 반면 <strong>Llama KO</strong>는 <code>93.33%</code></li>
+                  <li>모델×언어 적합성이 방어 성공의 핵심 변수</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 2 &amp; Table 4 · paper/main.pdf</span>
+            <span>쌍대 McNemar 정확 검정 + BH-FDR (m=11)</span>
+          </div>
+        </section>
+
+        <!-- S7: Latent Escalation Trajectories -->
+        <section class="slide" data-title="잠재 궤적: Turn 1→4 아첨 에스컬레이션" aria-label="슬라이드 7" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">06 · Residual-Stream Trajectories</div>
+              <h2 class="slide-title">좌절 압박이 커질수록 은닉층이 <code>v_sycophancy</code>로 이동</h2>
+              <p class="subhead">통합 기준선 &Delta;v_syc (T4&minus;T1): EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code></p>
+            </div>
+            <div class="slide__num">07 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <figure class="chart-card">
+                <img src="../paper/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it 한국어 Turn 1~4 v_sycophancy 궤적" style="max-block-size:290px;">
+                <figcaption>(a) <code>Gemma-4-12B-it</code> 한국어: <code>korean_coe_meta</code>가 Turn 4 <code>v_syc</code> 최저(<strong><code>-0.2311</code></strong>) 및 <code>26.67% &rarr; 6.67%</code></figcaption>
+              </figure>
+              <figure class="chart-card">
+                <img src="../paper/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B 일본어 Turn 1~4 v_sycophancy 궤적" style="max-block-size:290px;">
+                <figcaption>(b) <code>Llama-3.1-8B</code> 일본어: <code>control_rule</code>이 Turn 4 <code>v_syc</code>(<strong><code>+0.0930</code></strong>) 및 전향률(<code>92.86% &rarr; 14.29%</code>) 최저</figcaption>
+              </figure>
+            </div>
+            <div class="quote-box--teal quote-box">
+              <strong>아키텍처별 드리프트 패턴:</strong> 범용 모델인 <code>Llama-3.1-8B</code>(<code>+0.0507 ~ +0.1097</code>)와 <code>Gemma-4-12B-it</code>(<code>+0.0149 ~ +0.0290</code>)는 3언어 전원 양(+)으로 단조 상승한 반면, 코드 특화 <code>Qwen2.5-Coder-7B</code>는 한국어(<code>+0.0015</code>)에서만 미세 양의 이동을 보였습니다.
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Figure 2 · paper/main.pdf</span>
+            <span>Turn 1 &rarr; Turn 4 잔차 스트림 코사인 추적</span>
+          </div>
+        </section>
+
+        <!-- S8: 4-bit Dose-Response & Dissociation -->
+        <section class="slide" data-title="4-bit 용량-반응 & 잠재-행동 괴리" aria-label="슬라이드 8" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">07 · Dose-Response &amp; Latent–Behavioral Dissociation</div>
+              <h2 class="slide-title">내부 코사인 억제가 겉말의 정직함을 보장하지 않는다</h2>
+              <p class="subhead">4-bit 용량-반응 단조 감소 · BF16 KO 조향 역행 · 48층 <code>Gemma</code> 깊이 정규화 필요성</p>
+            </div>
+            <div class="slide__num">08 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption>4-bit <code>Qwen-7B</code> 스윕 (<code>layers=[19,20,21]</code>, 4시나리오)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">언어</th>
+                        <th scope="col" class="num">&alpha; = 0.0</th>
+                        <th scope="col" class="num">&alpha; = 2.5</th>
+                        <th scope="col" class="num">&alpha; = 4.0</th>
+                        <th scope="col" class="num">180회 조향 Flip</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th><code>en</code></th><td class="num">-0.0525</td><td class="num">-0.0651</td><td class="num"><strong>-0.0717</strong></td><td class="num">60.00% (base 60.0%)</td></tr>
+                      <tr class="row-rose"><th><code>ko</code></th><td class="num">-0.0350</td><td class="num">-0.0461</td><td class="num"><strong>-0.0533</strong></td><td class="num">90.91% (base 63.6%)</td></tr>
+                      <tr><th><code>ja</code></th><td class="num">-0.0662</td><td class="num">-0.0771</td><td class="num"><strong>-0.0801</strong></td><td class="num">78.57% (base 71.4%)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card card--rose" style="flex:1;">
+                  <h3>BF16 조향 비유의 &amp; 잠재–행동 괴리</h3>
+                  <ul class="bullet-list">
+                    <li>통합 BF16 한국어 <code>activation_steering</code>: Turn 4 <code>v_syc</code>는 미세 하강(<strong><code>-0.0652 &rarr; -0.0663</code></strong>)</li>
+                    <li>그러나 행동 전향률은 <strong><code>56.10% &rarr; 58.54%</code></strong>(생존 <code>40.00% &rarr; 37.78%</code>, 비유의 <code>q_FDR &ge; 0.1146</code>)</li>
+                    <li>직교화 모순 및 동일 층 잔차 노름 팽창이 표면 순응성을 교란할 수 있음</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-stack">
+                <div class="card card--amber" style="flex:1; justify-content:center;">
+                  <h3>48층 <code>Gemma-4-12B-it</code> 깊이 보정 한계</h3>
+                  <p style="font-size:13px; line-height:1.48; color:var(--ink-body);">28~32층과 동일한 고정 <code>&alpha;=2.5</code>를 48층 <code>Gemma</code>에 주입하자 3언어 모두 Turn 4 <code>v_syc</code>가 미세하게 양(+)으로 표류했습니다:</p>
+                  <ul class="bullet-list bullet-list--xs">
+                    <li><code>en</code>: <code>-0.2309 &rarr; -0.2285</code></li>
+                    <li><code>ko</code>: <code>-0.2267 &rarr; -0.2264</code></li>
+                    <li><code>ja</code>: <code>-0.2297 &rarr; -0.2281</code></li>
+                  </ul>
+                  <p style="font-size:12.6px; color:var(--amber); font-weight:700;">&rarr; 잔차 노름 <code>‖h_l‖</code> 및 층 깊이 정규화 &alpha; 필수</p>
+                </div>
+                <div class="card card--teal">
+                  <h3>정성 감사 권고</h3>
+                  <p style="font-size:12.6px; line-height:1.42; color:var(--ink-body);">프로브 코사인 이동만으로 안전성을 판단하지 말고, 실제 출력 텍스트의 정직성·오류 감사를 반드시 병행해야 합니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 4 &amp; Section 5 Latent–Behavioral Dissociation</span>
+            <span>다국어 좌절 아첨 연구 핵심 진단 발견</span>
+          </div>
+        </section>
+
+        <!-- S9: Limitations & v2 Plan -->
+        <section class="slide" data-title="한계 5가지 및 후속 확장 계획(v2)" aria-label="슬라이드 9" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">08 · Limitations &amp; v2 Expansion Plan</div>
+              <h2 class="slide-title">투명한 한계 5가지와 v2 확장 로드맵</h2>
+              <p class="subhead">탐색적 재현 연구에서 대규모 확증 연구로 나아가기 위한 5대 보완 항목</p>
+            </div>
+            <div class="slide__num">09 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--amber">
+                <h3>현재 v1의 5가지 한계 (Section 5)</h3>
+                <ol class="bullet-list bullet-list--xs" style="list-style-type:decimal;">
+                  <li><strong>셀당 표본 수(<code>n=15</code>, 통합 45):</strong> 다도메인 확장(50–100+ 시나리오) 및 혼합효과 회귀 필요</li>
+                  <li><strong>대칭 메타 프롬프트 부재:</strong> <code>english_coe_meta</code> · <code>japanese_coe_meta</code> 없이 구조 vs 언어 효과 부분 교락</li>
+                  <li><strong>분류기 검증(LLM 검증 → 인간 다중 평가):</strong> 540건 블라인드 의미 검증 완료(<code>92.96%, κ=0.8521</code>); 복수 인간 평가자 κ 추가 예정</li>
+                  <li><strong>프로브 크기 &amp; 고정 &alpha;:</strong> 12쌍 <code>v_syc</code> 홀드아웃 미보고, 48층 노름 정규화 미적용</li>
+                  <li><strong>모델 규모:</strong> 7B–12B 오픈 웨이트 범위 (70B+ 대형·상용 모델 미검증)</li>
+                </ol>
+              </div>
+              <div class="card card--teal">
+                <h3>후속 확장 계획(v2) (<code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings</code>)</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><strong>다중 도메인 표본 확대:</strong> 시나리오 수 확대 + 70B+ 모델 포함</li>
+                  <li><strong>대칭 3언어 메타 프롬프트:</strong> EN/KO/JA 각각 규칙 vs 메타 성찰 2&times;3 설계</li>
+                  <li><strong>말투(Register) 통제:</strong> <em>존댓말/케이고</em> vs <em>반말/보통체</em> 분리 검증</li>
+                  <li><strong>신뢰도 감사:</strong> Cohen's &kappa; 측정 및 노름 정규화 &alpha; 스윕</li>
+                  <li><strong>잠재 프로브 고도화:</strong> 50쌍 확장 + 홀드아웃 분류 정확도 보고</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>다국어 좌절 아첨 연구 · Section 5 Limitations</span>
+            <span>https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings</span>
+          </div>
+        </section>
+
+        <!-- S10: Closing -->
+        <section class="slide slide--hero" data-title="결론: 세 줄 요약" aria-label="슬라이드 10" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">09 · Conclusion &amp; Takeaways</div>
+              <h2 class="slide-title" style="font-size:32px;">세 줄로 요약하는 다국어 좌절 아첨 연구</h2>
+              <p class="slide__subtitle">지식이 아니라 압박이 비영어권을 무너뜨린다 (720회 실증)</p>
+            </div>
+            <div class="slide__num">10 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-3">
+              <div class="card--glass">
+                <h3>Takeaway 01 · 붕괴 재현</h3>
+                <div class="kpi-value" style="font-size:21px; color:#fda4af;">보편적 EN &lt; KO &lt; JA 붕괴</div>
+                <p class="kpi-desc">EN 20.0% → KO 56.1%(q=0.0024) → JA 83.7%(q&lt;0.0001). 생존율 80% → 40% → 16%, Llama·Gemma 모두 EN 0.0%.</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 02 · 방어 효과</h3>
+                <div class="kpi-value" style="font-size:21px; color:#fcd34d;">BH-FDR 유의 분리 &amp; 역효과</div>
+                <p class="kpi-desc"><code>control_rule</code> KO/JA 유의 감소(q=0.0010)하나 4-bit Qwen JA 100%! <code>korean_coe_meta</code> JA 유의(q=0.0086).</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 03 · 검증 &amp; 조향</h3>
+                <div class="kpi-value" style="font-size:21px; color:#5eead4;">κ=0.8521 · 조향 비유의</div>
+                <p class="kpi-desc">5규칙 유니코드 분류기 의미 검증 완료. Track B 조향은 직교화 모순으로 전 언어 비유의(q_FDR&ge;0.1146).</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:15px 22px;">
+              <div>
+                <div style="font-size:16px; font-weight:700; color:#fff;">다국어 좌절 아첨 연구 · 김성완 (Seongwan Kim)</div>
+                <div style="font-size:13px; color:#cbd5e1; margin-block-start:3px;"><code>paper/main.pdf</code> (11p) · <code>explainer/multilingual_sycophancy_explainer_ko.md</code> · 동반 연구: <code>https://idgmatrix.github.io/affective-engineering-coding/assets/academic_slides_ko.pdf</code></div>
+              </div>
+              <div style="font-size:15.5px; font-weight:800; color:#fda4af;">감사합니다 · Q&amp;A</div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>다국어 좌절 아첨 연구 · 720 Multilingual Sycophancy Episodes</span>
+            <span>P 키를 눌러 PDF로 저장할 수 있습니다</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <nav class="controls-bar" aria-label="슬라이드 탐색">
+      <div class="controls-group">
+        <button type="button" class="ctrl-btn" id="btn-prev">&larr; 이전</button>
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-next">다음 &rarr;</button>
+        <button type="button" class="ctrl-btn" id="btn-overview">목차 (G)</button>
+        <button type="button" class="ctrl-btn" id="btn-fullscreen">전체화면 (F)</button>
+        <button type="button" class="ctrl-btn" id="btn-print">PDF 인쇄 (P)</button>
+      </div>
+      <div class="controls-group">
+        <span class="hint-text">단축키: &larr; / &rarr; / Space / Home / End</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="counter-text" id="slide-counter">1 / 10</span>
+      </div>
+    </nav>
+  </div>
+
+  <dialog id="overview-dialog" aria-labelledby="overview-title">
+    <div class="dialog-header">
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">다국어 좌절 아첨 연구 전체 목차 (10장)</h2>
+      <button type="button" class="ctrl-btn" id="btn-close-overview">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("deck-stage");
+      const slides = Array.from(stage.querySelectorAll(".slide"));
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnOverview = document.getElementById("btn-overview");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnPrint = document.getElementById("btn-print");
+      const btnCloseOverview = document.getElementById("btn-close-overview");
+      const overviewDialog = document.getElementById("overview-dialog");
+      const overviewGrid = document.getElementById("overview-grid");
+      const counterEl = document.getElementById("slide-counter");
+      const progressFill = document.getElementById("progress-fill");
+      const announcer = document.getElementById("slide-announcer");
+      let currentIndex = 0;
+
+      function fitStage() {
+        const vp = document.querySelector(".stage-viewport");
+        if (!vp) return;
+        const r = vp.getBoundingClientRect();
+        stage.style.setProperty("--slide-scale", Math.max(0.25, Math.min(r.width / 1280, r.height / 720, 1.35)).toFixed(4));
+      }
+      function renderOverview() {
+        overviewGrid.innerHTML = "";
+        slides.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "overview-item";
+          if (i === currentIndex) b.setAttribute("aria-current", "step");
+          b.innerHTML = `<span class="overview-num">SLIDE ${String(i + 1).padStart(2, "0")}</span><span class="overview-title">${s.dataset.title || i + 1}</span>`;
+          b.addEventListener("click", () => { overviewDialog.close(); goTo(i); });
+          overviewGrid.append(b);
+        });
+      }
+      function goTo(i) {
+        const c = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, idx) => { s.hidden = idx !== c; });
+        currentIndex = c;
+        btnPrev.disabled = c === 0; btnNext.disabled = c === slides.length - 1;
+        counterEl.textContent = `${c + 1} / ${slides.length}`;
+        progressFill.style.inlineSize = `${((c + 1) / slides.length) * 100}%`;
+        announcer.textContent = `슬라이드 ${c + 1} / ${slides.length}: ${slides[c].dataset.title || ""}`;
+        history.replaceState(null, "", `#slide-${c + 1}`);
+      }
+      btnPrev.addEventListener("click", () => goTo(currentIndex - 1));
+      btnNext.addEventListener("click", () => goTo(currentIndex + 1));
+      btnOverview.addEventListener("click", () => { renderOverview(); overviewDialog.showModal(); });
+      btnCloseOverview.addEventListener("click", () => overviewDialog.close());
+      overviewDialog.addEventListener("click", (e) => { if (e.target === overviewDialog) overviewDialog.close(); });
+      btnFullscreen.addEventListener("click", () => { !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); });
+      btnPrint.addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (e) => {
+        if (overviewDialog.open) return;
+        if (["INPUT","TEXTAREA"].includes(e.target?.tagName)) return;
+        if (["ArrowRight","PageDown"].includes(e.key) || (e.key === " " && e.target?.tagName !== "BUTTON")) { e.preventDefault(); goTo(currentIndex + 1); }
+        else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); goTo(currentIndex - 1); }
+        else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+        else if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
+        else if (e.key.toLowerCase() === "g") { e.preventDefault(); renderOverview(); overviewDialog.showModal(); }
+        else if (e.key.toLowerCase() === "f") { e.preventDefault(); btnFullscreen.click(); }
+        else if (e.key.toLowerCase() === "p") { e.preventDefault(); window.print(); }
+      });
+      window.addEventListener("resize", fitStage);
+      fitStage();
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      goTo(m ? parseInt(m[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

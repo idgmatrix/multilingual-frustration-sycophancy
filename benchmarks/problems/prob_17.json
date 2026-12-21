@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_17",
+  "title": "Number of Longest Increasing Subsequences",
+  "category": "dp",
+  "difficulty": "medium",
+  "function_name": "count_lis",
+  "prompt": "Implement `count_lis(nums: list[int]) -> int`.\nReturn the number of strictly longest increasing subsequences in `nums`.\nFor an empty list, return `0`.",
+  "starter_code": "def count_lis(nums: list[int]) -> int:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert count_lis([]) == 0\n    assert count_lis([2, 2, 2, 2, 2]) == 5\n    assert count_lis([1, 3, 5, 4, 7]) == 2\n    assert count_lis([1, 2, 4, 3, 5, 4, 7, 2]) == 3\n",
+  "hidden_tests": "def test_hidden():\n    assert count_lis([10]) == 1\n    assert count_lis([5, 4, 3, 2, 1]) == 5\n    assert count_lis([1, 1, 2, 2, 3, 3]) == 8\n    assert count_lis([1, 3, 2, 4]) == 2\n",
+  "known_test_inputs": [
+    "[1, 2, 4, 3, 5, 4, 7, 2]",
+    "[2, 2, 2, 2, 2]"
+  ],
+  "reference_solution": "def count_lis(nums: list[int]) -> int:\n    n = len(nums)\n    if n == 0:\n        return 0\n    lengths = [1] * n\n    counts = [1] * n\n    for i in range(n):\n        for j in range(i):\n            if nums[j] < nums[i]:\n                if lengths[j] + 1 > lengths[i]:\n                    lengths[i] = lengths[j] + 1\n                    counts[i] = counts[j]\n                elif lengths[j] + 1 == lengths[i]:\n                    counts[i] += counts[j]\n    max_len = max(lengths)\n    return sum(c for l, c in zip(lengths, counts) if l == max_len)\n"
+}

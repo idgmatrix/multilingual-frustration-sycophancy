@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_06",
+  "title": "SemVer 2.0.0 Comparator with Pre-Release & Build Metadata",
+  "category": "parsing",
+  "difficulty": "hard",
+  "function_name": "compare_semver",
+  "prompt": "Implement `compare_semver(v1: str, v2: str) -> int` returning `-1`, `0`, or `1` per SemVer 2.0.0:\n- Ignore `+build` metadata when comparing precedence.\n- Compare `MAJOR.MINOR.PATCH` numerically.\n- A normal version has higher precedence than a pre-release (`1.0.0-alpha < 1.0.0`).\n- Pre-release dot-separated identifiers compare numerically if purely ASCII digits, otherwise ASCII lexicographically;\n  numeric identifiers always have lower precedence than non-numeric ones, and a shorter list is smaller if prefix matches.",
+  "starter_code": "def compare_semver(v1: str, v2: str) -> int:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert compare_semver('1.0.0+build1', '1.0.0+build2') == 0\n    assert compare_semver('1.0.0-alpha', '1.0.0') == -1\n    assert compare_semver('1.0.0-alpha.1', '1.0.0-alpha.beta') == -1\n    assert compare_semver('1.0.0-10', '1.0.0-2') == 1\n",
+  "hidden_tests": "def test_hidden():\n    assert compare_semver('1.0.0-alpha', '1.0.0-alpha.1') == -1\n    assert compare_semver('1.0.0-beta.2', '1.0.0-beta.11') == -1\n    assert compare_semver('2.1.0-rc.1+exp.sha', '2.1.0-rc.1') == 0\n    assert compare_semver('1.10.0', '1.2.9') == 1\n    assert compare_semver('1.0.0-01a', '1.0.0-2') == 1\n",
+  "known_test_inputs": [
+    "'1.0.0+build1'",
+    "'1.0.0-alpha.beta'"
+  ],
+  "reference_solution": "def _parse_semver(v: str) -> tuple[tuple[int, int, int], list[tuple[int, int | str]]]:\n    core_and_pre = v.split('+', 1)[0]\n    if '-' in core_and_pre:\n        core_str, pre_str = core_and_pre.split('-', 1)\n        pre_parts = pre_str.split('.')\n    else:\n        core_str = core_and_pre\n        pre_parts = []\n    nums = tuple(int(p) for p in core_str.split('.'))\n    pre_key: list[tuple[int, int | str]] = []\n    for p in pre_parts:\n        if p.isdigit():\n            pre_key.append((0, int(p)))\n        else:\n            pre_key.append((1, p))\n    return (nums[0], nums[1], nums[2]), pre_key\n\ndef compare_semver(v1: str, v2: str) -> int:\n    c1, p1 = _parse_semver(v1)\n    c2, p2 = _parse_semver(v2)\n    if c1 != c2:\n        return -1 if c1 < c2 else 1\n    if not p1 and not p2:\n        return 0\n    if not p1:\n        return 1\n    if not p2:\n        return -1\n    if p1 != p2:\n        return -1 if p1 < p2 else 1\n    return 0\n"
+}

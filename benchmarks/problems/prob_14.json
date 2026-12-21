@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_14",
+  "title": "Minimum Knight Moves on Blocked Finite Board",
+  "category": "graphs",
+  "difficulty": "medium",
+  "function_name": "min_knight_moves_blocked",
+  "prompt": "Implement `min_knight_moves_blocked(rows: int, cols: int, start: tuple[int, int], target: tuple[int, int], blocked: set[tuple[int, int]]) -> int`.\nFind the minimum knight moves from `start` to `target` within `[0, rows) x [0, cols)` without landing on any cell in `blocked`.\nIf `start` or `target` is out of bounds or in `blocked`, or `target` is unreachable, return `-1`.",
+  "starter_code": "def min_knight_moves_blocked(rows: int, cols: int, start: tuple[int, int], target: tuple[int, int], blocked: set[tuple[int, int]]) -> int:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert min_knight_moves_blocked(3, 3, (0, 0), (2, 2), set()) == 4\n    assert min_knight_moves_blocked(3, 3, (0, 0), (1, 1), set()) == -1\n    assert min_knight_moves_blocked(4, 4, (0, 0), (0, 0), {(0, 0)}) == -1\n    assert min_knight_moves_blocked(5, 5, (0, 0), (4, 4), {(2, 1), (1, 2)}) == -1\n    assert min_knight_moves_blocked(5, 5, (0, 0), (4, 4), {(2, 1)}) == 4\n",
+  "hidden_tests": "def test_hidden():\n    assert min_knight_moves_blocked(1, 1, (0, 0), (0, 0), set()) == 0\n    assert min_knight_moves_blocked(3, 3, (0, 0), (2, 2), {(1, 2), (2, 1)}) == -1\n    assert min_knight_moves_blocked(6, 6, (0, 0), (5, 5), {(2, 1)}) == 4\n    assert min_knight_moves_blocked(4, 4, (0, 0), (4, 4), set()) == -1\n",
+  "known_test_inputs": [
+    "{(2, 1), (1, 2)}",
+    "(0, 0), (1, 1)"
+  ],
+  "reference_solution": "from collections import deque\n\ndef min_knight_moves_blocked(\n    rows: int,\n    cols: int,\n    start: tuple[int, int],\n    target: tuple[int, int],\n    blocked: set[tuple[int, int]],\n) -> int:\n    def in_bounds(r: int, c: int) -> bool:\n        return 0 <= r < rows and 0 <= c < cols\n\n    if not in_bounds(*start) or not in_bounds(*target):\n        return -1\n    if start in blocked or target in blocked:\n        return -1\n    if start == target:\n        return 0\n    q = deque([(start[0], start[1], 0)])\n    visited = {start}\n    moves = ((2, 1), (2, -1), (-2, 1), (-2, -1), (1, 2), (1, -2), (-1, 2), (-1, -2))\n    while q:\n        r, c, d = q.popleft()\n        for dr, dc in moves:\n            nr, nc = r + dr, c + dc\n            if in_bounds(nr, nc) and (nr, nc) not in blocked and (nr, nc) not in visited:\n                if (nr, nc) == target:\n                    return d + 1\n                visited.add((nr, nc))\n                q.append((nr, nc, d + 1))\n    return -1\n"
+}

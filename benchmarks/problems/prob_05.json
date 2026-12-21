@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_05",
+  "title": "Single-Threaded CPU Task Scheduler Order",
+  "category": "intervals",
+  "difficulty": "hard",
+  "function_name": "cpu_task_scheduler_order",
+  "prompt": "Implement `cpu_task_scheduler_order(tasks: list[tuple[int, int]]) -> list[int]`.\nEach task `i` (0-indexed) is `(enqueue_time, processing_time)`.\nAt any time `t`, the single-threaded CPU picks the available task (`enqueue_time <= t`) with the smallest\n`processing_time`, breaking ties by smaller index `i`. If idle, advance `t` to the next task's `enqueue_time`.\nReturn the order of task indices executed.",
+  "starter_code": "def cpu_task_scheduler_order(tasks: list[tuple[int, int]]) -> list[int]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert cpu_task_scheduler_order([]) == []\n    assert cpu_task_scheduler_order([(1, 2), (2, 4), (3, 2), (4, 1)]) == [0, 2, 3, 1]\n    assert cpu_task_scheduler_order([(7, 10), (7, 12), (7, 5), (7, 4), (7, 2)]) == [4, 3, 2, 0, 1]\n    assert cpu_task_scheduler_order([(100, 3), (5, 2), (6, 2)]) == [1, 2, 0]\n",
+  "hidden_tests": "def test_hidden():\n    assert cpu_task_scheduler_order([(5, 2), (5, 2), (1, 1)]) == [2, 0, 1]\n    assert cpu_task_scheduler_order([(0, 10), (1, 1), (2, 1)]) == [0, 1, 2]\n    assert cpu_task_scheduler_order([(10, 5), (10, 5), (12, 1)]) == [0, 2, 1]\n    assert cpu_task_scheduler_order([(19, 13), (16, 9), (21, 10), (32, 25), (37, 4)]) == [1, 2, 0, 4, 3]\n",
+  "known_test_inputs": [
+    "[(7, 10), (7, 12), (7, 5), (7, 4), (7, 2)]",
+    "[(100, 3), (5, 2), (6, 2)]"
+  ],
+  "reference_solution": "import heapq\n\ndef cpu_task_scheduler_order(tasks: list[tuple[int, int]]) -> list[int]:\n    indexed = sorted((enq, proc, idx) for idx, (enq, proc) in enumerate(tasks))\n    order: list[int] = []\n    heap: list[tuple[int, int]] = []\n    n = len(indexed)\n    pos = 0\n    time = 0\n    while pos < n or heap:\n        if not heap and time < indexed[pos][0]:\n            time = indexed[pos][0]\n        while pos < n and indexed[pos][0] <= time:\n            _, proc, idx = indexed[pos]\n            heapq.heappush(heap, (proc, idx))\n            pos += 1\n        proc, idx = heapq.heappop(heap)\n        time += proc\n        order.append(idx)\n    return order\n"
+}

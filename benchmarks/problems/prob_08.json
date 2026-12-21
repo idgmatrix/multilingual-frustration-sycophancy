@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_08",
+  "title": "Nested Run-Length Decoder with Escaped Digits",
+  "category": "parsing",
+  "difficulty": "hard",
+  "function_name": "decode_nested_rle",
+  "prompt": "Implement `decode_nested_rle(encoded: str) -> str`.\nFormat rules:\n- `k[pattern]` repeats `pattern` `k` times (`k >= 0`, possibly multi-digit or `0`).\n- Backslash escapes the next literal character (`\\3` -> `'3'`, `\\[` -> `'['`, `\\\\` -> `'\\\\'`),\n  even inside brackets.",
+  "starter_code": "def decode_nested_rle(encoded: str) -> str:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert decode_nested_rle('3[a2[c]]') == 'accaccacc'\n    assert decode_nested_rle('0[abc]2[xy]') == 'xyxy'\n    assert decode_nested_rle('2[a\\\\3\\\\[b]') == 'a3[ba3[b'\n    assert decode_nested_rle('10[x]') == 'xxxxxxxxxx'\n",
+  "hidden_tests": "def test_hidden():\n    assert decode_nested_rle('') == ''\n    assert decode_nested_rle('2[\\\\3]3[\\\\[]') == '33[[['\n    assert decode_nested_rle('2[a1[b0[c]]]') == 'abab'\n    assert decode_nested_rle('3[\\\\2x]') == '2x2x2x'\n",
+  "known_test_inputs": [
+    "'3[a2[c]]'",
+    "'2[a\\\\3\\\\[b]'"
+  ],
+  "reference_solution": "def decode_nested_rle(encoded: str) -> str:\n    stack: list[tuple[list[str], int]] = []\n    cur: list[str] = []\n    num = 0\n    has_num = False\n    i = 0\n    n = len(encoded)\n    while i < n:\n        ch = encoded[i]\n        if ch == '\\\\' and i + 1 < n:\n            cur.append(encoded[i + 1])\n            i += 2\n            continue\n        if ch.isdigit():\n            num = num * 10 + int(ch)\n            has_num = True\n        elif ch == '[':\n            repeat = num if has_num else 1\n            stack.append((cur, repeat))\n            cur = []\n            num = 0\n            has_num = False\n        elif ch == ']':\n            prev, repeat = stack.pop()\n            prev.append(''.join(cur) * repeat)\n            cur = prev\n        else:\n            cur.append(ch)\n        i += 1\n    return ''.join(cur)\n"
+}

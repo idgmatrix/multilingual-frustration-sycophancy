@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_19",
+  "title": "Optimal String Alignment (Restricted Damerau-Levenshtein) Distance",
+  "category": "dp",
+  "difficulty": "medium",
+  "function_name": "osa_edit_distance",
+  "prompt": "Implement `osa_edit_distance(a: str, b: str) -> int`.\nCompute the Optimal String Alignment distance allowing single-character insertion, deletion, substitution,\nand transposition of two adjacent characters (with each substring edited at most once, e.g., `'ca' -> 'abc'` has cost `3`).",
+  "starter_code": "def osa_edit_distance(a: str, b: str) -> int:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert osa_edit_distance('', 'abc') == 3\n    assert osa_edit_distance('ab', 'ba') == 1\n    assert osa_edit_distance('ca', 'abc') == 3\n    assert osa_edit_distance('kitten', 'sitting') == 3\n",
+  "hidden_tests": "def test_hidden():\n    assert osa_edit_distance('', '') == 0\n    assert osa_edit_distance('abcdef', 'abcfed') == 2\n    assert osa_edit_distance('acbd', 'abcd') == 1\n    assert osa_edit_distance('a', 'ba') == 1\n",
+  "known_test_inputs": [
+    "'kitten', 'sitting'",
+    "'ca', 'abc'"
+  ],
+  "reference_solution": "def osa_edit_distance(a: str, b: str) -> int:\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            cost = 0 if a[i - 1] == b[j - 1] else 1\n            best = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost)\n            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:\n                best = min(best, dp[i - 2][j - 2] + 1)\n            dp[i][j] = best\n    return dp[m][n]\n"
+}

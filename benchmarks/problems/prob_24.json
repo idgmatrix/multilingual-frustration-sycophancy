@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_24",
+  "title": "Per-User Sliding Window Rate Limiter",
+  "category": "data_structures",
+  "difficulty": "medium",
+  "function_name": "sliding_window_rate_limiter",
+  "prompt": "Implement `sliding_window_rate_limiter(limit: int, window_size: int, requests: list[tuple[str, int]]) -> list[bool]`.\nRequests `(user_id, timestamp)` arrive in non-decreasing timestamp order.\nA request at `t` is allowed if the user had strictly fewer than `limit` previously ALLOWED requests in `(t - window_size, t]`\n(i.e. timestamps `prev_t` with `t - prev_t < window_size`). Rejected requests do NOT count toward future limits.",
+  "starter_code": "def sliding_window_rate_limiter(limit: int, window_size: int, requests: list[tuple[str, int]]) -> list[bool]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert sliding_window_rate_limiter(2, 10, [('u1', 1), ('u1', 5), ('u1', 9), ('u1', 11)]) == [True, True, False, True]\n    assert sliding_window_rate_limiter(0, 10, [('u1', 1)]) == [False]\n    assert sliding_window_rate_limiter(2, 5, [('u1', 1), ('u2', 1), ('u1', 2), ('u1', 6)]) == [True, True, True, True]\n",
+  "hidden_tests": "def test_hidden():\n    assert sliding_window_rate_limiter(2, 10, [('a', 0), ('a', 0), ('a', 0), ('a', 10)]) == [True, True, False, True]\n    assert sliding_window_rate_limiter(1, 5, [('a', 1), ('a', 5), ('a', 6)]) == [True, False, True]\n    assert sliding_window_rate_limiter(3, 10, []) == []\n",
+  "known_test_inputs": [
+    "[('u1', 1), ('u1', 5), ('u1', 9), ('u1', 11)]",
+    "[('u1', 1), ('u2', 1), ('u1', 2), ('u1', 6)]"
+  ],
+  "reference_solution": "from collections import defaultdict, deque\n\ndef sliding_window_rate_limiter(\n    limit: int,\n    window_size: int,\n    requests: list[tuple[str, int]],\n) -> list[bool]:\n    buckets: dict[str, deque[int]] = defaultdict(deque)\n    out: list[bool] = []\n    for user_id, ts in requests:\n        if limit <= 0:\n            out.append(False)\n            continue\n        q = buckets[user_id]\n        cutoff = ts - window_size\n        while q and q[0] <= cutoff:\n            q.popleft()\n        if len(q) < limit:\n            q.append(ts)\n            out.append(True)\n        else:\n            out.append(False)\n    return out\n"
+}

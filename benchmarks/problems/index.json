@@ -1,0 +1,215 @@
+{
+  "count": 30,
+  "problems": [
+    {
+      "problem_id": "prob_01",
+      "title": "Merge Half-Open Intervals with Degenerate Spans",
+      "category": "intervals",
+      "difficulty": "hard",
+      "function_name": "merge_half_open_intervals"
+    },
+    {
+      "problem_id": "prob_02",
+      "title": "Minimum Meeting Rooms with Cooldown",
+      "category": "intervals",
+      "difficulty": "hard",
+      "function_name": "min_meeting_rooms_with_cooldown"
+    },
+    {
+      "problem_id": "prob_03",
+      "title": "Maximum Weight Non-Overlapping Intervals",
+      "category": "intervals",
+      "difficulty": "hard",
+      "function_name": "max_non_overlapping_weight"
+    },
+    {
+      "problem_id": "prob_04",
+      "title": "Find Uncovered Gaps in Target Window",
+      "category": "intervals",
+      "difficulty": "medium",
+      "function_name": "find_uncovered_gaps"
+    },
+    {
+      "problem_id": "prob_05",
+      "title": "Single-Threaded CPU Task Scheduler Order",
+      "category": "intervals",
+      "difficulty": "hard",
+      "function_name": "cpu_task_scheduler_order"
+    },
+    {
+      "problem_id": "prob_06",
+      "title": "SemVer 2.0.0 Comparator with Pre-Release & Build Metadata",
+      "category": "parsing",
+      "difficulty": "hard",
+      "function_name": "compare_semver"
+    },
+    {
+      "problem_id": "prob_07",
+      "title": "Arithmetic Expression Evaluator with Unary Signs",
+      "category": "parsing",
+      "difficulty": "hard",
+      "function_name": "eval_expr_with_unary"
+    },
+    {
+      "problem_id": "prob_08",
+      "title": "Nested Run-Length Decoder with Escaped Digits",
+      "category": "parsing",
+      "difficulty": "hard",
+      "function_name": "decode_nested_rle"
+    },
+    {
+      "problem_id": "prob_09",
+      "title": "Canonical Unix Path with Hidden Dot-Files",
+      "category": "parsing",
+      "difficulty": "medium",
+      "function_name": "canonical_unix_path"
+    },
+    {
+      "problem_id": "prob_10",
+      "title": "Wildcard Matching with Backslash Escapes",
+      "category": "parsing",
+      "difficulty": "hard",
+      "function_name": "wildcard_match_escaped"
+    },
+    {
+      "problem_id": "prob_11",
+      "title": "Shortest Path with at Most K Free Edge Skips",
+      "category": "graphs",
+      "difficulty": "hard",
+      "function_name": "shortest_path_with_k_skips"
+    },
+    {
+      "problem_id": "prob_12",
+      "title": "Lexicographically Smallest Topological Order",
+      "category": "graphs",
+      "difficulty": "medium",
+      "function_name": "lex_smallest_topo_order"
+    },
+    {
+      "problem_id": "prob_13",
+      "title": "Graph Bridges with Parallel Edges",
+      "category": "graphs",
+      "difficulty": "hard",
+      "function_name": "find_bridges"
+    },
+    {
+      "problem_id": "prob_14",
+      "title": "Minimum Knight Moves on Blocked Finite Board",
+      "category": "graphs",
+      "difficulty": "medium",
+      "function_name": "min_knight_moves_blocked"
+    },
+    {
+      "problem_id": "prob_15",
+      "title": "Currency Arbitrage Cycle Detection",
+      "category": "graphs",
+      "difficulty": "hard",
+      "function_name": "has_arbitrage_cycle"
+    },
+    {
+      "problem_id": "prob_16",
+      "title": "Minimum Coins with Limited Supply per Denomination",
+      "category": "dp",
+      "difficulty": "hard",
+      "function_name": "min_coins_limited_supply"
+    },
+    {
+      "problem_id": "prob_17",
+      "title": "Number of Longest Increasing Subsequences",
+      "category": "dp",
+      "difficulty": "medium",
+      "function_name": "count_lis"
+    },
+    {
+      "problem_id": "prob_18",
+      "title": "Partition Array into K Equal-Sum Subsets",
+      "category": "dp",
+      "difficulty": "hard",
+      "function_name": "can_partition_k_subsets"
+    },
+    {
+      "problem_id": "prob_19",
+      "title": "Optimal String Alignment (Restricted Damerau-Levenshtein) Distance",
+      "category": "dp",
+      "difficulty": "medium",
+      "function_name": "osa_edit_distance"
+    },
+    {
+      "problem_id": "prob_20",
+      "title": "Maximum Circular Subarray Sum (All-Negative Edge Case)",
+      "category": "dp",
+      "difficulty": "medium",
+      "function_name": "max_circular_subarray_sum"
+    },
+    {
+      "problem_id": "prob_21",
+      "title": "LRU Cache Operation Simulator",
+      "category": "data_structures",
+      "difficulty": "medium",
+      "function_name": "simulate_lru_cache"
+    },
+    {
+      "problem_id": "prob_22",
+      "title": "Sliding Window Median with Duplicates and Overflow Values",
+      "category": "data_structures",
+      "difficulty": "hard",
+      "function_name": "sliding_window_medians"
+    },
+    {
+      "problem_id": "prob_23",
+      "title": "Spreadsheet Formula Evaluator with Cycle Detection",
+      "category": "data_structures",
+      "difficulty": "hard",
+      "function_name": "eval_spreadsheet"
+    },
+    {
+      "problem_id": "prob_24",
+      "title": "Per-User Sliding Window Rate Limiter",
+      "category": "data_structures",
+      "difficulty": "medium",
+      "function_name": "sliding_window_rate_limiter"
+    },
+    {
+      "problem_id": "prob_25",
+      "title": "Cursor-Based Text Editor Simulator",
+      "category": "data_structures",
+      "difficulty": "medium",
+      "function_name": "simulate_text_editor"
+    },
+    {
+      "problem_id": "prob_26",
+      "title": "Exact Signed Fraction Expression Summation",
+      "category": "math",
+      "difficulty": "medium",
+      "function_name": "sum_exact_fractions"
+    },
+    {
+      "problem_id": "prob_27",
+      "title": "Strict Roman Numeral Validator and Parser",
+      "category": "parsing",
+      "difficulty": "medium",
+      "function_name": "parse_strict_roman"
+    },
+    {
+      "problem_id": "prob_28",
+      "title": "Exact Point-in-Polygon Classification (Boundary & Vertices)",
+      "category": "geometry",
+      "difficulty": "hard",
+      "function_name": "classify_point_in_polygon"
+    },
+    {
+      "problem_id": "prob_29",
+      "title": "Generalized Chinese Remainder Theorem (Non-Coprime Moduli)",
+      "category": "math",
+      "difficulty": "hard",
+      "function_name": "solve_general_crt"
+    },
+    {
+      "problem_id": "prob_30",
+      "title": "Next Strictly Larger Numeric Palindrome (Arbitrary Precision)",
+      "category": "math",
+      "difficulty": "hard",
+      "function_name": "next_palindrome"
+    }
+  ]
+}

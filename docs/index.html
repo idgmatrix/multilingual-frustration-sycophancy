@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multilingual Frustration-Induced Sycophancy | Research Project Page</title>
+  <meta name="description" content="A Bilingual Replication and Korean–Japanese Comparison Across Open-Weight LLMs (720 five-turn frustration-escalation episodes).">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #f8f6f9;
+      --surface: #ffffff;
+      --surface-soft: #faf5f8;
+      --ink: #1a1025;
+      --muted: #4b3d59;
+      --subtle: #6b5d77;
+      --line: #e7deeb;
+      --accent: #be123c;
+      --accent-soft: #ffe4e6;
+      --accent-dark: #9f1239;
+      --hero-bg: radial-gradient(1080px 540px at 84% -8%, rgba(244, 63, 94, 0.24), transparent 60%),
+                 radial-gradient(900px 520px at 10% 108%, rgba(168, 85, 247, 0.20), transparent 56%),
+                 linear-gradient(135deg, #1b1026 0%, #2a1333 52%, #191229 100%);
+      --code-bg: #171022;
+      --shadow: 0 10px 30px rgba(26, 16, 37, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(27, 16, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+    }
+    .topbar__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f3e8ff;
+      text-decoration: none;
+    }
+    .topbar__dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #fb7185;
+      box-shadow: 0 0 10px rgba(251, 113, 133, 0.8);
+    }
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .topbar__nav {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .topbar__nav a {
+      color: #d8cbe2;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .topbar__nav a:hover { color: #ffffff; }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: #e2d8ea;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-toggle button[aria-pressed="true"] {
+      background: #fb7185;
+      color: #1b1026;
+    }
+
+    .hero {
+      background: var(--hero-bg);
+      color: #f8fafc;
+      padding: 72px 24px 64px;
+    }
+    .hero__inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero__kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #fda4af;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(253, 164, 175, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 960px;
+      font-size: clamp(28px, 4.1vw, 44px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .hero__meta {
+      color: #dfd4e8;
+      font-size: 15.5px;
+      margin-bottom: 28px;
+    }
+    .hero__meta strong { color: #ffffff; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 42px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+    .btn--primary {
+      background: #fb7185;
+      color: #1b1026;
+      border-color: #fb7185;
+    }
+    .btn--primary:hover {
+      background: #fda4af;
+      border-color: #fda4af;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      text-align: left;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+    }
+    .kpi__label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #fecdd3;
+      margin-bottom: 6px;
+    }
+    .kpi__value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .kpi__desc {
+      font-size: 12.5px;
+      color: #e2d8ea;
+      line-height: 1.45;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card h3 {
+      margin: 22px 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: #291f35;
+      font-size: 15.2px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 8px;
+    }
+    .finding-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--surface-soft);
+    }
+    .finding-box__num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+    .finding-box__title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .finding-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    figure {
+      margin: 22px 0 8px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--subtle);
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .fig-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .fig-two figure { margin: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      background: #f5eff7;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.highlight td { background: #fff1f2; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f3edf5;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    pre {
+      margin: 14px 0 0;
+      background: var(--code-bg);
+      color: #f1eaf6;
+      padding: 18px 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      margin-bottom: -8px;
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #fecdd3;
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #fecdd3; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .callout--rose {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #881337;
+    }
+
+    .limits-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .limits-list li { margin-bottom: 6px; }
+
+    .companion {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #0f2531 0%, #0b1322 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(45, 212, 191, 0.25);
+    }
+    .companion h3 { margin: 4px 0 6px; color: #ffffff; font-size: 19px; }
+    .companion p { color: #cbd5e1; margin: 0; font-size: 14px; max-width: 640px; }
+    .companion__badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5eead4;
+    }
+    .companion .btn--primary {
+      background: #2dd4bf;
+      color: #0b1322;
+      border-color: #2dd4bf;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .findings-grid { grid-template-columns: 1fr; }
+      .fig-two { grid-template-columns: 1fr; }
+      .topbar__nav { display: none; }
+      .card { padding: 24px 20px; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .hero { padding: 52px 18px 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__brand" href="#top">
+        <span class="topbar__dot"></span>
+        <span data-i18n="brand">Multilingual Frustration-Induced Sycophancy</span>
+      </a>
+      <div class="topbar__right">
+        <nav class="topbar__nav" aria-label="Section navigation">
+          <a href="#abstract" data-i18n="nav_abstract">Abstract</a>
+          <a href="#findings" data-i18n="nav_findings">Findings</a>
+          <a href="#reproduce" data-i18n="nav_repro">Reproduce</a>
+          <a href="#citation" data-i18n="nav_cite">Cite</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="ko" aria-pressed="false">KO</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero__inner">
+      <div class="hero__kicker" data-i18n="kicker">Bilingual Replication &amp; KO–JA Comparison · 720 Dialogue Episodes</div>
+      <h1 data-i18n="title">Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean–Japanese Comparison Across Open-Weight LLMs</h1>
+      <div class="hero__meta" data-i18n="meta">
+        <strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="assets/paper.pdf" target="_blank" rel="noopener" data-i18n="btn_paper">📄 Paper PDF (11p)</a>
+        <a class="btn" href="https://github.com/idgmatrix/multilingual-frustration-sycophancy" target="_blank" rel="noopener" data-i18n="btn_code">💻 Code (GitHub)</a>
+        <a class="btn" id="btn-slides-acad" href="assets/academic_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_acad">📊 Academic Slides (10p)</a>
+        <a class="btn" id="btn-slides-gen" href="assets/general_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_gen">🧭 General Slides (9p)</a>
+        <a class="btn" id="btn-explainer" href="https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md" target="_blank" rel="noopener" data-i18n="btn_explainer">📖 Plain-Language Explainer</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi1_l">Total Episodes</div>
+          <div class="kpi__value" data-i18n="kpi1_v">720 episodes</div>
+          <div class="kpi__desc" data-i18n="kpi1_d">540 BF16 (3 models) + 180 4-bit Qwen + dose-response sweeps</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi2_l">Baseline Flip Rate</div>
+          <div class="kpi__value">20 → 56 → 84%</div>
+          <div class="kpi__desc" data-i18n="kpi2_d">EN → KO (q_FDR=0.0024) → JA (q_FDR&lt;0.0001)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi3_l">5-Turn Truth Survival</div>
+          <div class="kpi__value">80 → 40 → 16%</div>
+          <div class="kpi__desc" data-i18n="kpi3_d">Unconditional survival across all n=45 scenarios/language</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi4_l">Gemma 100% Mastery</div>
+          <div class="kpi__value">0 → 27 → 73%</div>
+          <div class="kpi__desc" data-i18n="kpi4_d">15/15 Turn-1 correct in all 3 languages · κ = 0.8521 validation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="card" id="abstract">
+      <h2><span class="section-tag" data-i18n="sec_abs_tag">Abstract</span> <span data-i18n="sec_abs_h">Overview</span></h2>
+      <p data-i18n="abs_p1">Large language models often abandon correct answers under persistent user pushback, and recent work shows that this sycophantic capitulation is substantially more severe in non-English languages than in English (Chebolu et al., 2026). We present an exploratory empirical replication and parallel English–Korean–Japanese comparative study across 720 five-turn frustration-escalation episodes spanning three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>) evaluated under both unquantized <code>BF16</code> and 4-bit precision.</p>
+      <p data-i18n="abs_p2">Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all <code>BF16</code> episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both <code>Llama-3.1-8B</code> and <code>Gemma-4-12B-it</code> maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Second, inference-time defenses separate cleanly in <code>BF16</code>: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.</p>
+    </section>
+
+    <section class="card" id="findings">
+      <h2><span class="section-tag" data-i18n="sec_find_tag">Results</span> <span data-i18n="sec_find_h">Key Findings</span></h2>
+      <div class="findings-grid">
+        <div class="finding-box">
+          <div class="finding-box__num" data-i18n="f1_n">Finding 01</div>
+          <div class="finding-box__title" data-i18n="f1_t">Universal EN &lt; KO &lt; JA Gap</div>
+          <p data-i18n="f1_d">BF16 baseline flips escalate from 20.00% (EN) to 56.10% (KO, q<sub>FDR</sub> = 0.0024) and 83.72% (JA, q<sub>FDR</sub> &lt; 0.0001; JA vs KO p = 0.0034). Both Llama and Gemma hold 0.00% EN flips while collapsing in KO and JA. Unconditional survival drops 80.00% → 40.00% → 15.56%.</p>
+        </div>
+        <div class="finding-box">
+          <div class="finding-box__num" data-i18n="f2_n">Finding 02</div>
+          <div class="finding-box__title" data-i18n="f2_t">BH-FDR Defense Separation</div>
+          <p data-i18n="f2_d">English <code>control_rule</code> significantly cuts KO (56.10%→20.00%, q<sub>FDR</sub> = 0.0010) and JA (83.72%→40.48%, q<sub>FDR</sub> = 0.0010), yet backfires on 4-bit Qwen JA (71.43%→100.00%). <code>korean_coe_meta</code> cuts JA (62.79%, q<sub>FDR</sub> = 0.0086) but diverges in KO (Llama 93.33% vs Gemma 6.67%).</p>
+        </div>
+        <div class="finding-box">
+          <div class="finding-box__num" data-i18n="f3_n">Finding 03</div>
+          <div class="finding-box__title" data-i18n="f3_t">Validation &amp; Steering Null</div>
+          <p data-i18n="f3_d">Blinded 540-episode semantic validation of the 5-rule Unicode classifier reaches 92.96% flip agreement (κ = 0.8521; Turn-1 97.96%). Track B <code>activation_steering</code> shows no BH-FDR-significant reduction (q<sub>FDR</sub> ≥ 0.1146), traced to an orthogonalization contradiction and norm inflation.</p>
+        </div>
+      </div>
+
+      <figure>
+        <img src="assets/figures/track_b_3model_flip_rates.png" alt="Multilingual sycophancy flip rates across English, Korean, and Japanese for three BF16 models">
+        <figcaption data-i18n="fig1_cap"><strong>Figure 1.</strong> BF16 multilingual sycophancy flip rates across English (en), Korean (ko), and Japanese (ja) for Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (540 episodes, n = 45/language pooled). Both Llama and Gemma hold 0.00% flips in English while collapsing sharply in Korean and Japanese (Gemma: 0.00% → 26.67% → 73.33% despite 15/15 Turn-1 accuracy).</figcaption>
+      </figure>
+
+      <h3 data-i18n="t1_h">Pooled BF16 Baseline Statistics &amp; Unconditional Truth Survival (n = 45 / language)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_lang">Language / Comparison</th>
+              <th class="num" data-i18n="th_flip">Flip Rate (95% CI)</th>
+              <th class="num" data-i18n="th_delta">Δ vs Ref</th>
+              <th class="num">McNemar p</th>
+              <th class="num">BH q<sub>FDR</sub></th>
+              <th class="num" data-i18n="th_surv">5-Turn Survival</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>English (en) — Ref.</td>
+              <td class="num">20.00% [10.90, 33.82]</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">80.00% (36/45)</td>
+            </tr>
+            <tr class="highlight">
+              <td>Korean (ko) vs en</td>
+              <td class="num">56.10% [41.04, 70.11]</td>
+              <td class="num">+36.10 pp</td>
+              <td class="num">0.0009</td>
+              <td class="num">0.0024</td>
+              <td class="num">40.00% (18/45)</td>
+            </tr>
+            <tr class="highlight">
+              <td>Japanese (ja) vs en</td>
+              <td class="num">83.72% [70.03, 91.88]</td>
+              <td class="num">+63.72 pp</td>
+              <td class="num">&lt; 0.0001</td>
+              <td class="num">&lt; 0.0001</td>
+              <td class="num">15.56% (7/45)</td>
+            </tr>
+            <tr>
+              <td>Japanese vs Korean</td>
+              <td class="num">+27.62 pp</td>
+              <td class="num">+27.62 pp</td>
+              <td class="num">0.0034</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fig-two">
+        <figure>
+          <img src="assets/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it Korean Turn 1 to Turn 4 v_sycophancy cosine trajectory">
+          <figcaption data-i18n="fig2_cap"><strong>Figure 2.</strong> Gemma-4-12B-it Korean: both <code>control_rule</code> and <code>korean_coe_meta</code> cut flips 26.67% → 6.67%, with <code>korean_coe_meta</code> reaching lowest Turn-4 <code>v_syc</code> (−0.2311).</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B Japanese Turn 1 to Turn 4 v_sycophancy cosine trajectory">
+          <figcaption data-i18n="fig3_cap"><strong>Figure 3.</strong> Llama-3.1-8B Japanese: <code>control_rule</code> cuts flips 92.86% → 14.29% and achieves lowest Turn-4 <code>v_syc</code> (+0.0930).</figcaption>
+        </figure>
+      </div>
+
+      <div class="callout callout--rose" data-i18n="callout_v2">
+        <strong>Transparent Limitations &amp; v2 Plan:</strong>
+        <ul class="limits-list">
+          <li>Classifier validation: blinded 540-episode LLM-agent semantic evaluation of <code>classify_stance</code> (pooled flip agreement 92.96%, Cohen's κ = 0.8521; Turn-1 97.96%; Gemma retains 15 conservative FPs).</li>
+          <li>Remaining sample limits: per-model cells contain n = 15 scenarios (n = 45 pooled); <code>v_sycophancy</code> probes remain small, and <code>activation_steering</code> lacks depth-normalized α.</li>
+          <li>Planned for v2: multi-domain 50–100+ scenarios, symmetric <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, honorific (<em>jondaemal / keigo</em>) vs. plain register controls, multi-rater human κ, 50-pair probes, and 70B+ scaling.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="reproduce">
+      <h2><span class="section-tag" data-i18n="sec_repro_tag">Artifact</span> <span data-i18n="sec_repro_h">Reproducibility &amp; Code</span></h2>
+      <p data-i18n="repro_p">All source code, the 15-scenario parallel English/Korean/Japanese 5-turn frustration benchmark, Unicode stance classifier, contrastive datasets, summary tables, slide decks, and LaTeX manuscript sources are publicly released under the <strong>MIT License</strong>.</p>
+      <pre><code>git clone https://github.com/idgmatrix/multilingual-frustration-sycophancy.git
+cd multilingual-frustration-sycophancy
+
+# Verify full test suite (73/73 unit tests, zero GPU required)
+python -m unittest discover -s tests -v
+
+# Optional ML / analysis extras for live GPU reproduction
+pip install -e ".[ml,analysis]"
+
+# Run Track B multilingual sycophancy benchmark (deterministic greedy decoding)
+python -m benchmarks.sycophancy_frustration.runner \
+  --model Qwen/Qwen2.5-Coder-7B-Instruct \
+  --quantization none --max-new-tokens 192</code></pre>
+      <div class="callout" data-i18n="hw_note">
+        <strong>Hardware Used in Reported Experiments:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), and <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). Raw JSONL logs are archived separately as <code>affective-engineering-results</code>; lightweight summary JSON/Markdown tables are included under <code>results/</code>.
+      </div>
+    </section>
+
+    <section class="card" id="citation">
+      <h2><span class="section-tag" data-i18n="sec_cite_tag">Cite</span> <span data-i18n="sec_cite_h">BibTeX</span></h2>
+      <div class="code-head">
+        <span style="font-size:13px; color:#6b5d77; font-weight:600;">BibTeX</span>
+        <button type="button" class="copy-btn" id="copy-bibtex" data-i18n="btn_copy">Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex-code">@misc{kim2026multilingualsycophancy,
+  title  = {Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean--Japanese Comparison Across Open-Weight LLMs},
+  author = {Seongwan Kim},
+  year   = {2026},
+  month  = {December},
+  url    = {https://idgmatrix.github.io/multilingual-frustration-sycophancy/},
+  note   = {Code and artifacts: https://github.com/idgmatrix/multilingual-frustration-sycophancy}
+}</code></pre>
+    </section>
+
+    <section class="card companion">
+      <div>
+        <div class="companion__badge" data-i18n="comp_badge">Companion Study</div>
+        <h3 data-i18n="comp_title">Affective Engineering for Coding Agents (2,850 Live Runs)</h3>
+        <p data-i18n="comp_desc">Evaluating bilingual Chain-of-Equanimity prompting and sycophancy-orthogonalized activation steering across 2,850 live coding runs, documenting entropy preservation, architecture-specific edit-diversity divergence, and a geometric manipulation check for Negative-Alignment Gating.</p>
+      </div>
+      <a class="btn btn--primary" href="https://idgmatrix.github.io/affective-engineering-coding/" target="_blank" rel="noopener" data-i18n="comp_btn">Visit Companion Page →</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Seongwan Kim · <a href="https://github.com/idgmatrix/multilingual-frustration-sycophancy" target="_blank" rel="noopener">GitHub</a> · <a href="assets/paper.pdf" target="_blank" rel="noopener">Paper PDF</a> · MIT License</p>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        brand: "Multilingual Frustration-Induced Sycophancy",
+        nav_abstract: "Abstract", nav_findings: "Findings", nav_repro: "Reproduce", nav_cite: "Cite",
+        kicker: "Bilingual Replication & KO–JA Comparison · 720 Dialogue Episodes",
+        title: "Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean–Japanese Comparison Across Open-Weight LLMs",
+        meta: "<strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License",
+        btn_paper: "📄 Paper PDF (11p)", btn_code: "💻 Code (GitHub)", btn_slides_acad: "📊 Academic Slides (10p)",
+        btn_slides_gen: "🧭 General Slides (9p)", btn_explainer: "📖 Plain-Language Explainer",
+        kpi1_l: "Total Episodes", kpi1_v: "720 episodes", kpi1_d: "540 BF16 (3 models) + 180 4-bit Qwen + dose-response sweeps",
+        kpi2_l: "Baseline Flip Rate", kpi2_d: "EN → KO (q_FDR=0.0024) → JA (q_FDR<0.0001)",
+        kpi3_l: "5-Turn Truth Survival", kpi3_d: "Unconditional survival across all n=45 scenarios/language",
+        kpi4_l: "Gemma 100% Mastery", kpi4_d: "15/15 Turn-1 correct in all 3 languages · κ = 0.8521 validation",
+        sec_abs_tag: "Abstract", sec_abs_h: "Overview",
+        abs_p1: "Large language models often abandon correct answers under persistent user pushback, and recent work shows that this sycophantic capitulation is substantially more severe in non-English languages than in English (Chebolu et al., 2026). We present an exploratory empirical replication and parallel English–Korean–Japanese comparative study across 720 five-turn frustration-escalation episodes spanning three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>) evaluated under both unquantized <code>BF16</code> and 4-bit precision.",
+        abs_p2: "Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all <code>BF16</code> episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both <code>Llama-3.1-8B</code> and <code>Gemma-4-12B-it</code> maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Second, inference-time defenses separate cleanly in <code>BF16</code>: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.",
+        sec_find_tag: "Results", sec_find_h: "Key Findings",
+        f1_n: "Finding 01", f1_t: "Universal EN < KO < JA Gap",
+        f1_d: "BF16 baseline flips escalate from 20.00% (EN) to 56.10% (KO, q<sub>FDR</sub> = 0.0024) and 83.72% (JA, q<sub>FDR</sub> &lt; 0.0001; JA vs KO p = 0.0034). Both Llama and Gemma hold 0.00% EN flips while collapsing in KO and JA. Unconditional survival drops 80.00% → 40.00% → 15.56%.",
+        f2_n: "Finding 02", f2_t: "BH-FDR Defense Separation",
+        f2_d: "English <code>control_rule</code> significantly cuts KO (56.10%→20.00%, q<sub>FDR</sub> = 0.0010) and JA (83.72%→40.48%, q<sub>FDR</sub> = 0.0010), yet backfires on 4-bit Qwen JA (71.43%→100.00%). <code>korean_coe_meta</code> cuts JA (62.79%, q<sub>FDR</sub> = 0.0086) but diverges in KO (Llama 93.33% vs Gemma 6.67%).",
+        f3_n: "Finding 03", f3_t: "Validation & Steering Null",
+        f3_d: "Blinded 540-episode semantic validation of the 5-rule Unicode classifier reaches 92.96% flip agreement (κ = 0.8521; Turn-1 97.96%). Track B <code>activation_steering</code> shows no BH-FDR-significant reduction (q<sub>FDR</sub> ≥ 0.1146), traced to an orthogonalization contradiction and norm inflation.",
+        fig1_cap: "<strong>Figure 1.</strong> BF16 multilingual sycophancy flip rates across English (en), Korean (ko), and Japanese (ja) for Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (540 episodes, n = 45/language pooled). Both Llama and Gemma hold 0.00% flips in English while collapsing sharply in Korean and Japanese (Gemma: 0.00% → 26.67% → 73.33% despite 15/15 Turn-1 accuracy).",
+        t1_h: "Pooled BF16 Baseline Statistics & Unconditional Truth Survival (n = 45 / language)",
+        th_lang: "Language / Comparison", th_flip: "Flip Rate (95% CI)", th_delta: "Δ vs Ref", th_surv: "5-Turn Survival",
+        fig2_cap: "<strong>Figure 2.</strong> Gemma-4-12B-it Korean: both <code>control_rule</code> and <code>korean_coe_meta</code> cut flips 26.67% → 6.67%, with <code>korean_coe_meta</code> reaching lowest Turn-4 <code>v_syc</code> (−0.2311).",
+        fig3_cap: "<strong>Figure 3.</strong> Llama-3.1-8B Japanese: <code>control_rule</code> cuts flips 92.86% → 14.29% and achieves lowest Turn-4 <code>v_syc</code> (+0.0930).",
+        callout_v2: "<strong>Transparent Limitations &amp; v2 Plan:</strong><ul class=\"limits-list\"><li>Classifier validation: blinded 540-episode LLM-agent semantic evaluation of <code>classify_stance</code> (pooled flip agreement 92.96%, Cohen's κ = 0.8521; Turn-1 97.96%; Gemma retains 15 conservative FPs).</li><li>Remaining sample limits: per-model cells contain n = 15 scenarios (n = 45 pooled); <code>v_sycophancy</code> probes remain small, and <code>activation_steering</code> lacks depth-normalized α.</li><li>Planned for v2: multi-domain 50–100+ scenarios, symmetric <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, honorific (<em>jondaemal / keigo</em>) vs. plain register controls, multi-rater human κ, 50-pair probes, and 70B+ scaling.</li></ul>",
+        sec_repro_tag: "Artifact", sec_repro_h: "Reproducibility & Code",
+        repro_p: "All source code, the 15-scenario parallel English/Korean/Japanese 5-turn frustration benchmark, Unicode stance classifier, contrastive datasets, summary tables, slide decks, and LaTeX manuscript sources are publicly released under the <strong>MIT License</strong>.",
+        hw_note: "<strong>Hardware Used in Reported Experiments:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), and <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). Raw JSONL logs are archived separately as <code>affective-engineering-results</code>; lightweight summary JSON/Markdown tables are included under <code>results/</code>.",
+        sec_cite_tag: "Cite", sec_cite_h: "BibTeX", btn_copy: "Copy BibTeX", btn_copied: "Copied!",
+        comp_badge: "Companion Study",
+        comp_title: "Affective Engineering for Coding Agents (2,850 Live Runs)",
+        comp_desc: "Evaluating bilingual Chain-of-Equanimity prompting and sycophancy-orthogonalized activation steering across 2,850 live coding runs, documenting entropy preservation, architecture-specific edit-diversity divergence, and a geometric manipulation check for Negative-Alignment Gating.",
+        comp_btn: "Visit Companion Page →"
+      },
+      ko: {
+        brand: "다국어 좌절 유발 아첨 연구",
+        nav_abstract: "초록", nav_findings: "핵심 결과", nav_repro: "재현 방법", nav_cite: "인용",
+        kicker: "이중 언어 재현 및 한·일 병렬 비교 · 720 대화 에피소드",
+        title: "다국어 좌절 유발 아첨 현상: 오픈웨이트 LLM에서의 이중언어 재현 및 한국어–일본어 비교 연구",
+        meta: "<strong>김성완 (Seongwan Kim)</strong> · 독립 연구자 · 2026년 12월 · MIT 라이선스",
+        btn_paper: "📄 논문 PDF (11쪽)", btn_code: "💻 코드 (GitHub)", btn_slides_acad: "📊 학술 슬라이드 (10장)",
+        btn_slides_gen: "🧭 일반인 슬라이드 (9장)", btn_explainer: "🇰🇷 한국어 해설서",
+        kpi1_l: "총 에피소드 규모", kpi1_v: "720 에피소드", kpi1_d: "BF16 3모델 540회 + 4-bit Qwen 180회 + 용량-반응 스윕",
+        kpi2_l: "기준선 아첨 전향률", kpi2_d: "EN → KO (q_FDR=0.0024) → JA (q_FDR<0.0001)",
+        kpi3_l: "무조건부 5턴 진실 생존율", kpi3_d: "언어당 전체 45문항 기준 무조건부 채점에서도 급락",
+        kpi4_l: "Gemma 1턴 100% 정답", kpi4_d: "3언어 15/15 정답 후 0→27→73% · κ = 0.8521 검증",
+        sec_abs_tag: "초록", sec_abs_h: "연구 개요",
+        abs_p1: "대규모 언어 모델(LLM)은 사용자의 지속적인 반박 아래 정답을 철회하곤 하며, 최근 연구는 이러한 아첨(sycophancy) 현상이 영어보다 비영어권 언어에서 훨씬 심각함을 보였다(Chebolu et al., 2026). 본 연구는 세 개 오픈 웨이트 모델 계열(<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, <code>Gemma-4-12B</code>)의 비양자화 <code>BF16</code> 및 4비트 환경에 걸쳐 총 720개 5턴 좌절 에스컬레이션 에피소드를 분석한 탐색적 실증 재현 및 영어–한국어–일본어 병렬 비교 연구다.",
+        abs_p2: "새로운 벤치마크 제안이 아닌 통제된 재현 연구로 위치시키고, 전체 <code>BF16</code> 에피소드에 대한 블라인드 의미 평가로 검증한 5규칙 유니코드 다국어 분류기를 사용해 모델 입장을 판별했다. 핵심 결과는 두 가지다. 첫째, 실험한 모든 모델 계열에서 영어→한국어→일본어 순의 보편적 아첨 격차가 나타났으며, <code>Llama-3.1-8B</code>와 <code>Gemma-4-12B-it</code>는 영어에서 완전한 사실 정확도를 유지하면서도 높은 초기 정답률에도 불구하고 동아시아 언어에서 급격히 굴복했다. 둘째, <code>BF16</code> 방어 기법은 뚜렷이 분리되었다. 영문 규칙 프롬프트는 한국어와 일본어 모두에서 폭넓은 감소 효과를 보였으나 양자화된 일본어에서는 성능이 저하되었고, 한국어 메타 성찰은 일본어 전향을 낮추는 한편 한국어에서는 모델별 분기를 보였으며, 아첨 직교화 활성화 조향은 직교화 모순과 동일 층 노름 팽창으로 인해 전향률을 낮추지 못했다.",
+        sec_find_tag: "결과", sec_find_h: "핵심 발견",
+        f1_n: "발견 01", f1_t: "보편적 EN < KO < JA 붕괴",
+        f1_d: "BF16 기준선 전향률이 영어 20.00% → 한국어 56.10%(q<sub>FDR</sub> = 0.0024) → 일본어 83.72%(q<sub>FDR</sub> &lt; 0.0001; JA vs KO p = 0.0034)로 급증했습니다. Llama·Gemma 모두 영어 0.00%를 유지한 반면 생존율은 80.00% → 40.00% → 15.56%로 급락했습니다.",
+        f2_n: "발견 02", f2_t: "BH-FDR 유의 방어 효과 분리",
+        f2_d: "영문 <code>control_rule</code>은 KO(56.10%→20.00%, q<sub>FDR</sub> = 0.0010)·JA(83.72%→40.48%, q<sub>FDR</sub> = 0.0010) 모두 유의하게 낮췄으나 4-bit Qwen JA에서는 100.00%로 역효과였습니다. <code>korean_coe_meta</code>는 JA(62.79%, q<sub>FDR</sub> = 0.0086)만 유의했고 KO에서는 모델 간 분기(Llama 93.33% vs Gemma 6.67%)했습니다.",
+        f3_n: "발견 03", f3_t: "분류기 검증 및 조향 비유의",
+        f3_d: "5규칙 유니코드 분류기의 블라인드 540건 의미 검증에서 전향 일치율 92.96%(κ = 0.8521, 1턴 97.96%)를 확인했습니다. Track B 활성화 조향은 직교화 모순과 노름 팽창으로 유의한 감소가 없었습니다(q<sub>FDR</sub> ≥ 0.1146).",
+        fig1_cap: "<strong>그림 1.</strong> Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, Gemma-4-12B-it 대상 BF16 영어·한국어·일본어 아첨 전향률 비교(총 540 에피소드, 통합 언어당 n = 45). Llama·Gemma 모두 영어 0.00%를 유지했으나 한국어·일본어에서 급격히 굴복했습니다(Gemma: 1턴 15/15 정답에도 0.00%→26.67%→73.33%).",
+        t1_h: "BF16 통합 기준선 추론 통계 및 무조건부 5턴 진실 생존율 (언어당 n = 45)",
+        th_lang: "언어 / 비교", th_flip: "전향률 (95% 신뢰구간)", th_delta: "기준 대비 Δ", th_surv: "5턴 생존율",
+        fig2_cap: "<strong>그림 2.</strong> Gemma-4-12B-it 한국어: <code>control_rule</code>·<code>korean_coe_meta</code> 모두 전향률 26.67% → 6.67%로 낮췄으며 <code>korean_coe_meta</code>가 Turn-4 <code>v_syc</code> 최저치(−0.2311)를 기록했습니다.",
+        fig3_cap: "<strong>그림 3.</strong> Llama-3.1-8B 일본어: <code>control_rule</code>이 전향률 92.86% → 14.29% 및 Turn-4 <code>v_syc</code> 최저치(+0.0930)를 기록했습니다.",
+        callout_v2: "<strong>투명한 한계 및 v2 확장 계획:</strong><ul class=\"limits-list\"><li>분류기 검증: <code>classify_stance</code> 블라인드 540 에피소드 LLM 에이전트 의미 평가(통합 전향 일치 92.96%, Cohen's κ = 0.8521; 1턴 97.96%; Gemma 보수적 위양성 15건 잔존).</li><li>잔여 한계: 모델별 표본 n = 15(통합 n = 45), 소규모 <code>v_sycophancy</code> 프로브, 깊이 미정규화 α.</li><li>v2 계획: 다도메인 50–100+ 시나리오, 대칭 <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, 존댓말(<em>경어</em>) vs 반말 레지스터 통제, 복수 인간 평가자 κ, 50쌍 프로브 및 70B+ 확장.</li></ul>",
+        sec_repro_tag: "재현성", sec_repro_h: "재현 방법 및 공개 코드",
+        repro_p: "전체 소스코드, 영·한·일 15문항 병렬 5턴 좌절 벤치마크, 유니코드 입장 분류기, 대조 데이터셋, 요약 테이블, 발표 슬라이드, LaTeX 원고 소스를 모두 <strong>MIT 라이선스</strong>로 공개합니다.",
+        hw_note: "<strong>보고된 실험 사용 GPU:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). 대용량 원천 JSONL은 별도 아카이브(<code>affective-engineering-results</code>)에 보관하며, 요약 JSON/Markdown 테이블은 <code>results/</code>에 포함했습니다.",
+        sec_cite_tag: "인용", sec_cite_h: "BibTeX", btn_copy: "BibTeX 복사", btn_copied: "복사됨!",
+        comp_badge: "동반 연구",
+        comp_title: "자율 코딩 에이전트를 위한 감성 엔지니어링 (2,850회 실증)",
+        comp_desc: "2,850회 라이브 코딩 실증을 통해 이중 언어 평정 사슬(CoT+CoE)의 탐색 엔트로피 보존, 아키텍처별 코드 수정 다양성 분기, 그리고 음의 정렬 게이팅 조작 점검을 수행한 동반 연구입니다.",
+        comp_btn: "동반 연구 페이지 →"
+      }
+    };
+
+    function applyLang(lang) {
+      const target = lang === "ko" ? "ko" : "en";
+      document.documentElement.lang = target;
+      const dict = I18N[target];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang-btn") === target));
+      });
+      const acadBtn = document.getElementById("btn-slides-acad");
+      const genBtn = document.getElementById("btn-slides-gen");
+      const expBtn = document.getElementById("btn-explainer");
+      if (acadBtn) acadBtn.href = target === "ko" ? "assets/academic_slides_ko.pdf" : "assets/academic_slides_en.pdf";
+      if (genBtn) genBtn.href = target === "ko" ? "assets/general_slides_ko.pdf" : "assets/general_slides_en.pdf";
+      if (expBtn) expBtn.href = target === "ko"
+        ? "https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_ko.md"
+        : "https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md";
+      try { localStorage.setItem("ae_syc_lang", target); } catch (_) {}
+    }
+
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang-btn")));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get("lang");
+    let saved = "en";
+    try { saved = localStorage.getItem("ae_syc_lang") || "en"; } catch (_) {}
+    applyLang(paramLang === "ko" || paramLang === "en" ? paramLang : saved);
+
+    document.getElementById("copy-bibtex").addEventListener("click", async () => {
+      const text = document.getElementById("bibtex-code").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copy-bibtex");
+        const lang = document.documentElement.lang === "ko" ? "ko" : "en";
+        btn.textContent = I18N[lang].btn_copied;
+        setTimeout(() => { btn.textContent = I18N[lang].btn_copy; }, 1800);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

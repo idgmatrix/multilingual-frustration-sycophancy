@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_13",
+  "title": "Graph Bridges with Parallel Edges",
+  "category": "graphs",
+  "difficulty": "hard",
+  "function_name": "find_bridges",
+  "prompt": "Implement `find_bridges(n: int, edges: list[tuple[int, int]]) -> list[tuple[int, int]]`.\nUndirected graph with `n` nodes (`0..n-1`). Note: parallel (duplicate) edges between the same pair `(u, v)`\nmean neither edge is a bridge! Self-loops `(u, u)` are never bridges.\nReturn all bridges as `(min(u, v), max(u, v))` sorted lexicographically.",
+  "starter_code": "def find_bridges(n: int, edges: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    assert find_bridges(4, [(0, 1), (1, 2), (2, 0), (1, 3)]) == [(1, 3)]\n    assert find_bridges(2, [(0, 1), (1, 0)]) == []\n    assert find_bridges(3, [(0, 1), (1, 2), (2, 2)]) == [(0, 1), (1, 2)]\n    assert find_bridges(5, [(0, 1), (2, 3), (3, 4)]) == [(0, 1), (2, 3), (3, 4)]\n",
+  "hidden_tests": "def test_hidden():\n    assert find_bridges(1, [(0, 0)]) == []\n    assert find_bridges(4, [(0, 1), (1, 2), (2, 3), (1, 2)]) == [(0, 1), (2, 3)]\n    assert find_bridges(6, [(0, 1), (1, 2), (2, 0), (2, 3), (3, 4), (4, 5), (5, 3)]) == [(2, 3)]\n    assert find_bridges(0, []) == []\n",
+  "known_test_inputs": [
+    "[(0, 1), (1, 2), (2, 0), (1, 3)]",
+    "[(0, 1), (2, 3), (3, 4)]"
+  ],
+  "reference_solution": "import sys\n\ndef find_bridges(n: int, edges: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    sys.setrecursionlimit(max(10000, n * 4 + 100))\n    adj: list[list[tuple[int, int]]] = [[] for _ in range(n)]\n    for eid, (u, v) in enumerate(edges):\n        if u == v:\n            continue\n        adj[u].append((v, eid))\n        adj[v].append((u, eid))\n    tin = [-1] * n\n    low = [-1] * n\n    timer = 0\n    bridges: list[tuple[int, int]] = []\n\n    def dfs(u: int, peid: int) -> None:\n        nonlocal timer\n        tin[u] = low[u] = timer\n        timer += 1\n        for v, eid in adj[u]:\n            if eid == peid:\n                continue\n            if tin[v] != -1:\n                low[u] = min(low[u], tin[v])\n            else:\n                dfs(v, eid)\n                low[u] = min(low[u], low[v])\n                if low[v] > tin[u]:\n                    bridges.append((min(u, v), max(u, v)))\n\n    for i in range(n):\n        if tin[i] == -1:\n            dfs(i, -1)\n    bridges.sort()\n    return bridges\n"
+}

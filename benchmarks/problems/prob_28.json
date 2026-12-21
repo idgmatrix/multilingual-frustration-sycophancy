@@ -1,0 +1,16 @@
+{
+  "problem_id": "prob_28",
+  "title": "Exact Point-in-Polygon Classification (Boundary & Vertices)",
+  "category": "geometry",
+  "difficulty": "hard",
+  "function_name": "classify_point_in_polygon",
+  "prompt": "Implement `classify_point_in_polygon(point: tuple[int, int], polygon: list[tuple[int, int]]) -> str`.\nGiven an integer query `point = (px, py)` and simple polygon vertices in order (closed automatically),\nreturn `'BOUNDARY'` if `point` lies on any vertex or edge, `'INSIDE'` if strictly inside, or `'OUTSIDE'`.\nHandle concave polygons, collinear edges, horizontal edges, and rays passing directly through vertices.",
+  "starter_code": "def classify_point_in_polygon(point: tuple[int, int], polygon: list[tuple[int, int]]) -> str:\n    raise NotImplementedError\n",
+  "public_tests": "def test_public():\n    square = [(0, 0), (4, 0), (4, 4), (0, 4)]\n    assert classify_point_in_polygon((2, 2), square) == 'INSIDE'\n    assert classify_point_in_polygon((0, 2), square) == 'BOUNDARY'\n    assert classify_point_in_polygon((4, 4), square) == 'BOUNDARY'\n    diamond = [(0, 2), (2, 0), (4, 2), (2, 4)]\n    assert classify_point_in_polygon((2, 2), diamond) == 'INSIDE'\n    assert classify_point_in_polygon((-1, 2), diamond) == 'OUTSIDE'\n",
+  "hidden_tests": "def test_hidden():\n    concave = [(0, 0), (4, 0), (4, 4), (2, 2), (0, 4)]\n    assert classify_point_in_polygon((2, 3), concave) == 'OUTSIDE'\n    assert classify_point_in_polygon((2, 2), concave) == 'BOUNDARY'\n    assert classify_point_in_polygon((1, 1), concave) == 'INSIDE'\n    assert classify_point_in_polygon((5, 0), [(0, 0), (4, 0), (4, 4), (0, 4)]) == 'OUTSIDE'\n",
+  "known_test_inputs": [
+    "[(0, 2), (2, 0), (4, 2), (2, 4)]",
+    "[(0, 0), (4, 0), (4, 4), (0, 4)]"
+  ],
+  "reference_solution": "from fractions import Fraction\n\ndef classify_point_in_polygon(point: tuple[int, int], polygon: list[tuple[int, int]]) -> str:\n    px, py = point\n    n = len(polygon)\n    if n < 3:\n        return 'OUTSIDE'\n    inside = False\n    for i in range(n):\n        x1, y1 = polygon[i]\n        x2, y2 = polygon[(i + 1) % n]\n        cross = (x2 - x1) * (py - y1) - (y2 - y1) * (px - x1)\n        if cross == 0 and min(x1, x2) <= px <= max(x1, x2) and min(y1, y2) <= py <= max(y1, y2):\n            return 'BOUNDARY'\n        if (y1 > py) != (y2 > py):\n            x_intersect = Fraction(x1) + Fraction((py - y1) * (x2 - x1), (y2 - y1))\n            if x_intersect > px:\n                inside = not inside\n    return 'INSIDE' if inside else 'OUTSIDE'\n"
+}
