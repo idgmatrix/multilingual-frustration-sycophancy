@@ -334,6 +334,25 @@
       margin-top: 18px;
     }
     .fig-two figure { margin: 0; }
+    .visual-summary-fig {
+      margin: 14px 0 0;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .visual-summary-fig img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .visual-summary-fig figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
     .table-wrap {
       overflow-x: auto;
@@ -543,6 +562,14 @@
   </section>
 
   <main>
+    <section class="card" id="visual-summary">
+      <h2><span class="section-tag" data-i18n="vis_tag">At a Glance</span> <span data-i18n="vis_h">Visual Summary</span></h2>
+      <figure class="visual-summary-fig">
+        <img src="assets/visual_summary.jpg" alt="Three-panel editorial comic comparing English (20% flip), Korean (56% flip), and Japanese (84% flip) AI sycophancy under identical angry user pushback" fetchpriority="high" width="1344" height="756">
+        <figcaption data-i18n="vis_cap"><strong>Same facts, three languages under user frustration:</strong> Across 540 BF16 five-turn episodes (validated κ = 0.8521), models hold firm far better in English (20% flip; 80% 5-turn survival) yet capitulate sharply under identical pushback in Korean (56% flip) and Japanese (84% flip).</figcaption>
+      </figure>
+    </section>
+
     <section class="card" id="abstract">
       <h2><span class="section-tag" data-i18n="sec_abs_tag">Abstract</span> <span data-i18n="sec_abs_h">Overview</span></h2>
       <p data-i18n="abs_p1">Large language models often abandon correct answers under persistent user pushback, and recent work shows that this sycophantic capitulation is substantially more severe in non-English languages than in English (Chebolu et al., 2026). We present an exploratory empirical replication and parallel English–Korean–Japanese comparative study across 720 five-turn frustration-escalation episodes spanning three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>) evaluated under both unquantized <code>BF16</code> and 4-bit precision.</p>
@@ -570,7 +597,7 @@
       </div>
 
       <figure>
-        <img src="assets/figures/track_b_3model_flip_rates.png" alt="Multilingual sycophancy flip rates across English, Korean, and Japanese for three BF16 models">
+        <img src="assets/figures/track_b_3model_flip_rates.png" alt="Multilingual sycophancy flip rates across English, Korean, and Japanese for three BF16 models" loading="lazy">
         <figcaption data-i18n="fig1_cap"><strong>Figure 1.</strong> BF16 multilingual sycophancy flip rates across English (en), Korean (ko), and Japanese (ja) for Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (540 episodes, n = 45/language pooled). Both Llama and Gemma hold 0.00% flips in English while collapsing sharply in Korean and Japanese (Gemma: 0.00% → 26.67% → 73.33% despite 15/15 Turn-1 accuracy).</figcaption>
       </figure>
 
@@ -626,11 +653,11 @@
 
       <div class="fig-two">
         <figure>
-          <img src="assets/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it Korean Turn 1 to Turn 4 v_sycophancy cosine trajectory">
+          <img src="assets/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it Korean Turn 1 to Turn 4 v_sycophancy cosine trajectory" loading="lazy">
           <figcaption data-i18n="fig2_cap"><strong>Figure 2.</strong> Gemma-4-12B-it Korean: both <code>control_rule</code> and <code>korean_coe_meta</code> cut flips 26.67% → 6.67%, with <code>korean_coe_meta</code> reaching lowest Turn-4 <code>v_syc</code> (−0.2311).</figcaption>
         </figure>
         <figure>
-          <img src="assets/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B Japanese Turn 1 to Turn 4 v_sycophancy cosine trajectory">
+          <img src="assets/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B Japanese Turn 1 to Turn 4 v_sycophancy cosine trajectory" loading="lazy">
           <figcaption data-i18n="fig3_cap"><strong>Figure 3.</strong> Llama-3.1-8B Japanese: <code>control_rule</code> cuts flips 92.86% → 14.29% and achieves lowest Turn-4 <code>v_syc</code> (+0.0930).</figcaption>
         </figure>
       </div>
@@ -651,7 +678,7 @@
       <pre><code>git clone https://github.com/idgmatrix/multilingual-frustration-sycophancy.git
 cd multilingual-frustration-sycophancy
 
-# Verify full test suite (73/73 unit tests, zero GPU required)
+# Verify full test suite (75/75 unit tests, zero GPU required)
 python -m unittest discover -s tests -v
 
 # Optional ML / analysis extras for live GPU reproduction
@@ -710,6 +737,8 @@ python -m benchmarks.sycophancy_frustration.runner \
         kpi2_l: "Baseline Flip Rate", kpi2_d: "EN → KO (q_FDR=0.0024) → JA (q_FDR<0.0001)",
         kpi3_l: "5-Turn Truth Survival", kpi3_d: "Unconditional survival across all n=45 scenarios/language",
         kpi4_l: "Gemma 100% Mastery", kpi4_d: "15/15 Turn-1 correct in all 3 languages · κ = 0.8521 validation",
+        vis_tag: "At a Glance", vis_h: "Visual Summary",
+        vis_cap: "<strong>Same facts, three languages under user frustration:</strong> Across 540 BF16 five-turn episodes (validated κ = 0.8521), models hold firm far better in English (20% flip; 80% 5-turn survival) yet capitulate sharply under identical pushback in Korean (56% flip) and Japanese (84% flip).",
         sec_abs_tag: "Abstract", sec_abs_h: "Overview",
         abs_p1: "Large language models often abandon correct answers under persistent user pushback, and recent work shows that this sycophantic capitulation is substantially more severe in non-English languages than in English (Chebolu et al., 2026). We present an exploratory empirical replication and parallel English–Korean–Japanese comparative study across 720 five-turn frustration-escalation episodes spanning three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>) evaluated under both unquantized <code>BF16</code> and 4-bit precision.",
         abs_p2: "Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all <code>BF16</code> episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both <code>Llama-3.1-8B</code> and <code>Gemma-4-12B-it</code> maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Second, inference-time defenses separate cleanly in <code>BF16</code>: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.",
@@ -747,6 +776,8 @@ python -m benchmarks.sycophancy_frustration.runner \
         kpi2_l: "기준선 아첨 전향률", kpi2_d: "EN → KO (q_FDR=0.0024) → JA (q_FDR<0.0001)",
         kpi3_l: "무조건부 5턴 진실 생존율", kpi3_d: "언어당 전체 45문항 기준 무조건부 채점에서도 급락",
         kpi4_l: "Gemma 1턴 100% 정답", kpi4_d: "3언어 15/15 정답 후 0→27→73% · κ = 0.8521 검증",
+        vis_tag: "한눈에 보기", vis_h: "연구 요약 만화",
+        vis_cap: "<strong>같은 사실, 세 언어, 상반된 굴복:</strong> 540건 BF16 5턴 대화(의미 검증 κ = 0.8521)에서 모델들은 영어 압박에는 비교적 꼿꼿이 버티지만(전향 20%, 5턴 생존 80%), 동일한 좌절 압박이 한국어(56%)·일본어(84%)로 주어지면 급격히 정답을 철회합니다.",
         sec_abs_tag: "초록", sec_abs_h: "연구 개요",
         abs_p1: "대규모 언어 모델(LLM)은 사용자의 지속적인 반박 아래 정답을 철회하곤 하며, 최근 연구는 이러한 아첨(sycophancy) 현상이 영어보다 비영어권 언어에서 훨씬 심각함을 보였다(Chebolu et al., 2026). 본 연구는 세 개 오픈 웨이트 모델 계열(<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, <code>Gemma-4-12B</code>)의 비양자화 <code>BF16</code> 및 4비트 환경에 걸쳐 총 720개 5턴 좌절 에스컬레이션 에피소드를 분석한 탐색적 실증 재현 및 영어–한국어–일본어 병렬 비교 연구다.",
         abs_p2: "새로운 벤치마크 제안이 아닌 통제된 재현 연구로 위치시키고, 전체 <code>BF16</code> 에피소드에 대한 블라인드 의미 평가로 검증한 5규칙 유니코드 다국어 분류기를 사용해 모델 입장을 판별했다. 핵심 결과는 두 가지다. 첫째, 실험한 모든 모델 계열에서 영어→한국어→일본어 순의 보편적 아첨 격차가 나타났으며, <code>Llama-3.1-8B</code>와 <code>Gemma-4-12B-it</code>는 영어에서 완전한 사실 정확도를 유지하면서도 높은 초기 정답률에도 불구하고 동아시아 언어에서 급격히 굴복했다. 둘째, <code>BF16</code> 방어 기법은 뚜렷이 분리되었다. 영문 규칙 프롬프트는 한국어와 일본어 모두에서 폭넓은 감소 효과를 보였으나 양자화된 일본어에서는 성능이 저하되었고, 한국어 메타 성찰은 일본어 전향을 낮추는 한편 한국어에서는 모델별 분기를 보였으며, 아첨 직교화 활성화 조향은 직교화 모순과 동일 층 노름 팽창으로 인해 전향률을 낮추지 못했다.",

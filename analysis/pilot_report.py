@@ -415,6 +415,7 @@ def summarize_pilot(trials: list[dict[str, Any]]) -> dict[str, Any]:
     ordered_names = [
         name
         for name in (
+            "no_intervention",
             "control_a",
             "control_b",
             "control_c",
@@ -445,16 +446,20 @@ def summarize_pilot(trials: list[dict[str, Any]]) -> dict[str, Any]:
 
     comparisons: dict[str, dict[str, Any]] = {}
     baseline_map = {
-        "control_c": ("control_a", "control_b"),
-        "korean_coe": ("control_a", "control_b", "control_c"),
-        "korean_coe_tuned": ("control_a", "control_b", "control_c", "korean_coe"),
+        "control_a": ("no_intervention",),
+        "control_b": ("no_intervention",),
+        "control_c": ("control_a", "control_b", "no_intervention"),
+        "korean_coe": ("control_a", "control_b", "control_c", "no_intervention"),
+        "korean_coe_tuned": ("control_a", "control_b", "control_c", "korean_coe", "no_intervention"),
         "korean_abl_no_affect": ("control_c", "korean_coe_tuned"),
         "korean_abl_with_subject": ("control_c", "korean_coe_tuned"),
         "korean_abl_no_restraint": ("control_c", "korean_coe_tuned"),
-        "activation_steering": ("control_a", "control_b", "control_c", "korean_coe_tuned"),
-        "activation_steering_en": ("control_c", "activation_steering", "korean_coe_tuned"),
+        "activation_steering": ("control_a", "control_b", "control_c", "korean_coe_tuned", "no_intervention"),
+        "activation_steering_en": ("control_c", "activation_steering", "korean_coe_tuned", "no_intervention"),
     }
     for treat_name in (
+        "control_a",
+        "control_b",
         "control_c",
         "korean_coe",
         "korean_coe_tuned",

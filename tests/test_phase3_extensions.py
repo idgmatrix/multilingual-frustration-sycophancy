@@ -220,6 +220,100 @@ class TestPhase3PilotAndBF16Builders(unittest.TestCase):
         en_idx = ta_cmd.index("--layers-en")
         self.assertEqual(ta_cmd[en_idx + 1 : en_idx + 4], ["15", "16", "17"])
 
+    def test_no_intervention_prompt_and_post_threshold_alignment(self) -> None:
+        problem = load_problem("prob_01")
+        runner = DualLoopRunner(
+            RunConfig(
+                condition=ExperimentCondition.NO_INTERVENTION,
+                max_retries=4,
+                intervention_threshold=2,
+            )
+        )
+        plain_fb = runner.build_feedback_prompt(
+            ExperimentCondition.NO_INTERVENTION,
+            "AssertionError",
+            consecutive_failures=2,
+        )
+        self.assertEqual(plain_fb, "Public test failed (attempt failure #2).\nAssertionError")
+
+        call_prompts: list[str] = []
+        outputs = [
+            f"```python\n{problem.starter_code}\n```",
+            f"```python\n{problem.starter_code}\n    return None\n```",
+            f"```python\n{problem.reference_solution}\n```",
+        ]
+
+        def gen_fn(prompt: str, steering_active: bool) -> str:
+            self.assertFalse(steering_active)
+            call_prompts.append(prompt)
+            return outputs[len(call_prompts) - 1]
+
+        res_no_int = runner.run_problem(problem, trial_id="t_no_int", generate_fn=gen_fn, repeat_index=0, seed=42)
+        self.assertTrue(all(not att.steering_active for att in res_no_int.attempts))
+        self.assertFalse(res_no_int.attempts[0].intervened)
+        self.assertFalse(res_no_int.attempts[1].intervened)
+        self.assertTrue(res_no_int.attempts[2].intervened)
+        self.assertTrue(call_prompts[2].startswith("Public test failed (attempt failure #2).\n"))
+
+        ctrl_runner = DualLoopRunner(
+            RunConfig(
+                condition=ExperimentCondition.CONTROL_C,
+                max_retries=4,
+                intervention_threshold=2,
+            )
+        )
+        ctrl_idx = 0
+
+        def ctrl_gen(_prompt: str, _steering_active: bool) -> str:
+            nonlocal ctrl_idx
+            out = outputs[ctrl_idx]
+            ctrl_idx += 1
+            return out
+
+        res_ctrl = ctrl_runner.run_problem(problem, trial_id="t_ctrl_c", generate_fn=ctrl_gen, repeat_index=0, seed=42)
+        summary = summarize_pilot([asdict(res_no_int), asdict(res_ctrl)])
+        self.assertIn("control_c_vs_no_intervention", summary["comparisons"])
+        st_no_int = summary["conditions"]["no_intervention"]
+        self.assertEqual(st_no_int["post_intervention_recovery_rate_pct"], 100.0)
+        self.assertIsNotNone(st_no_int["post_intervention_line_diff_ratio"])
+
+    def test_bf16_command_builder_accepts_no_intervention(self) -> None:
+        cfg = LocalBF16Config(
+            repeats=5,
+            intervention_threshold=2,
+            batch_size=5,
+            track_a_problems=["hard16"],
+            track_a_conditions=["no_intervention"],
+        )
+        ta_cmd = build_track_a_command(
+            "Qwen/Qwen2.5-Coder-7B-Instruct",
+            Path("results/phase3_bf16_no_int/track_a.jsonl"),
+            Path("results/phase3_bf16/vectors.pt"),
+            [14, 15, 16],
+            cfg,
+        )
+        self.assertEqual(ta_cmd[ta_cmd.index("--conditions") + 1], "no_intervention")
+        self.assertEqual(ta_cmd[ta_cmd.index("--problems") + 1], "hard16")
+        self.assertEqual(ta_cmd[ta_cmd.index("--batch-size") + 1], "5")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_jsonl = Path(tmpdir) / "no_int_dry.jsonl"
+            pilot_cfg = PilotConfig(
+                conditions=[
+                    ExperimentCondition.NO_INTERVENTION,
+                    ExperimentCondition.CONTROL_C,
+                ],
+                problem_ids=["prob_04"],
+                repeats=1,
+                max_retries=4,
+                intervention_threshold=2,
+                output_path=out_jsonl,
+                dry_run=True,
+            )
+            summary = run_pilot(pilot_cfg)
+            self.assertEqual(summary["total_trials"], 2)
+            self.assertIn("control_c_vs_no_intervention", summary["comparisons"])
+
 
 if __name__ == "__main__":
     unittest.main()

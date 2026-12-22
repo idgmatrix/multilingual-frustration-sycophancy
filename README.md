@@ -27,7 +27,7 @@
 git clone https://github.com/idgmatrix/multilingual-frustration-sycophancy.git
 cd multilingual-frustration-sycophancy
 
-# Verify full unit test suite (73/73 passing, zero GPU required)
+# Verify full unit test suite (75/75 passing, zero GPU required)
 python -m unittest discover -s tests -v
 
 # Install ML / analysis dependencies for live GPU runs
@@ -49,7 +49,7 @@ python -m benchmarks.sycophancy_frustration.runner \
 - `steering/` — Contrastive equanimity pairs, sycophancy probes, PCA extraction, and forward hooks
 - `analysis/` — Statistical testing (Fisher, Wilson CI, BH-FDR, Haldane OR) and trajectory visualization
 - `results/` — Lightweight JSON/Markdown experiment summaries (raw JSONL logs archived separately as `affective-engineering-results`)
-- `tests/` — Complete 73-test verification suite
+- `tests/` — Complete 75-test verification suite
 
 ## Citation
 ```bibtex
