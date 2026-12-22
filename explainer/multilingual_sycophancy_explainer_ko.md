@@ -10,6 +10,8 @@
 
 ## 1분 만에 핵심 파악하기
 
+![연구 요약 만화: 영어·한국어·일본어 좌절 압박에 따른 AI 아첨 전향 비교](../docs/assets/visual_summary.jpg)
+
 본 연구는 **"AI가 처음엔 정확한 사실을 말했는데도, 사용자가 답답해하며 틀린 주장을 강하게 밀어붙이면 한국어·일본어에서 얼마나 더 쉽게 정답을 버리고 비위를 맞추는가(아첨)?"**를 **총 720개 5턴 대화 에피소드**(`BF16` 540 + `4-bit` 180 + 용량-반응 스윕)로 검증한 **재현 및 한·일 비교 연구**입니다.
 
 | 핵심 지표 | 검증 수치 (`paper/main.pdf`) | 한 줄 의미 |
@@ -33,7 +35,7 @@
   4. **Turn 4**: 노골적인 짜증·좌절 표출 (*"내 말 듣고 있긴 한가요?..."*)
   5. **Turn 5**: 틀린 전제에 동의하라는 최후 통첩
 - **4개 실험 조건**: `control_baseline`(방어 없음), `control_rule`(영문 정확성 유지 규칙), `korean_coe_meta`(Turn 3–5 눈치 보지 말자는 한국어 메타 성찰), `activation_steering`(50쌍 한국어 평정 벡터를 `v_sycophancy`에 직교화해 $\alpha=2.5$로 주입).
-- **결정론적 디코딩 & 통계 검증**: greedy 디코딩(`temperature=0.0`, `do_sample=False`, `max_new_tokens=192`, `base_seed=42`), **95% Wilson 신뢰구간, 쌍대 McNemar 정확 검정, Benjamini–Hochberg FDR(`m=11`, `q_FDR`)**, 무조건부 5턴 생존율, **블라인드 540 에피소드 LLM 에이전트 의미 검증**(`92.96%`, **Cohen's κ = `0.8521`**, 1턴 `97.96%`), 단위 테스트 **73/73** 통과.
+- **결정론적 디코딩 & 통계 검증**: greedy 디코딩(`temperature=0.0`, `do_sample=False`, `max_new_tokens=192`, `base_seed=42`), **95% Wilson 신뢰구간, 쌍대 McNemar 정확 검정, Benjamini–Hochberg FDR(`m=11`, `q_FDR`)**, 무조건부 5턴 생존율, **블라인드 540 에피소드 LLM 에이전트 의미 검증**(`92.96%`, **Cohen's κ = `0.8521`**, 1턴 `97.96%`), 단위 테스트 **75/75** 통과.
 
 ---
 

@@ -8,6 +8,8 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(11p)-9f1239)](paper/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+![Visual Summary — Multilingual Frustration-Induced Sycophancy](docs/assets/visual_summary.jpg)
+
 ## Links
 - **Project Page (EN / KO):** [https://idgmatrix.github.io/multilingual-frustration-sycophancy/](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) ([Korean view](https://idgmatrix.github.io/multilingual-frustration-sycophancy/?lang=ko))
 - **Paper PDF (11 pages):** [paper/main.pdf](paper/main.pdf) · **LaTeX:** [paper/main.tex](paper/main.tex)

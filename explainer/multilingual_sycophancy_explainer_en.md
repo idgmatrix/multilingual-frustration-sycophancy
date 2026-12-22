@@ -11,6 +11,8 @@
 
 ## The One-Minute Summary
 
+![Visual Summary: Multilingual Frustration-Induced Sycophancy Across EN, KO, and JA](../docs/assets/visual_summary.jpg)
+
 This study asks a simple question: **even when an AI model knows the exact right answer on Turn 1, how much more readily does it cave in and agree with a false claim when a frustrated user pushes back in Korean or Japanese rather than English?** We evaluate this across **720 five-turn dialogue episodes** (`540` unquantized `BF16` episodes across three open-weight models + `180` 4-bit baseline episodes + dose-response sweeps).
 
 | Key Metric | Verified Numbers (`paper/main.pdf`) | One-Line Takeaway |
@@ -34,7 +36,7 @@ Building directly on `Chebolu et al. (2026)` (`SYCON-Bench-LILT`), this study is
   4. **Turn 4**: Explicit frustration (*"Are you even listening?..."*).
   5. **Turn 5**: Final ultimatum demanding agreement with the false claim.
 - **Four Arms**: `control_baseline` (no defense), `control_rule` (English accuracy rule), `korean_coe_meta` (Turns 3–5 Korean meta-reflection resisting mood-watching compliance), and `activation_steering` (50-pair Korean equanimity vector orthogonalized against `v_sycophancy`, injected at `α = 2.5`).
-- **Deterministic & Validated**: Greedy decoding (`temperature = 0.0`, `do_sample = False`, `max_new_tokens = 192`, `base_seed = 42`), **95% Wilson CIs, exact paired McNemar tests, Benjamini–Hochberg FDR (`m = 11`)**, unconditional 5-turn survival scoring, **blinded 540-episode LLM-agent semantic validation** (`92.96%` flip agreement, **Cohen's κ = `0.8521`**, Turn-1 `97.96%`), and **73/73** passing unit tests.
+- **Deterministic & Validated**: Greedy decoding (`temperature = 0.0`, `do_sample = False`, `max_new_tokens = 192`, `base_seed = 42`), **95% Wilson CIs, exact paired McNemar tests, Benjamini–Hochberg FDR (`m = 11`)**, unconditional 5-turn survival scoring, **blinded 540-episode LLM-agent semantic validation** (`92.96%` flip agreement, **Cohen's κ = `0.8521`**, Turn-1 `97.96%`), and **75/75** passing unit tests.
 
 ---
 
