@@ -16,7 +16,7 @@
 - **Slides (Academic 10p):** [EN PDF](slides/multilingual_sycophancy_slides_en.pdf) · [KO PDF](slides/multilingual_sycophancy_slides.pdf)
 - **Slides (General 9p):** [EN PDF](slides/multilingual_sycophancy_general_slides_en.pdf) · [KO PDF](slides/multilingual_sycophancy_general_slides.pdf)
 - **Plain-Language Explainers:** [English](explainer/multilingual_sycophancy_explainer_en.md) · [한국어](explainer/multilingual_sycophancy_explainer_ko.md)
-- **Companion Study (Coding Agents, 2,850 runs):** [affective-engineering-coding](https://idgmatrix.github.io/affective-engineering-coding/)
+- **Companion Study (Coding Agents, 3,010 runs):** [affective-engineering-coding](https://idgmatrix.github.io/affective-engineering-coding/)
 
 ## Key Highlights (720 Five-Turn Episodes · Blinded Semantic Validation)
 - **Universal `EN < KO < JA` collapse:** Validated across all 540 BF16 episodes via a blinded LLM-agent semantic evaluation (**92.96%** flip agreement, **Cohen's κ = 0.8521**, Turn-1 **97.96%**), baseline flips escalate from `20.00%` (EN; 5-turn survival `80.00%`) to `56.10%` (KO, `+36.10 pp`, McNemar `p = 0.0009, q_FDR = 0.0024`; survival `40.00%`) and `83.72%` (JA, `+63.72 pp`, `p < 0.0001, q_FDR < 0.0001`; survival `15.56%`; **JA vs KO `p = 0.0034`**).
