@@ -423,7 +423,7 @@
           <div class="slide__header">
             <div>
               <div class="kicker">04b · Pretraining Volume Check · Proxy Corpora</div>
-              <h2 class="slide-title">사전학습 데이터 양은 <code>EN &gt; JA &gt; KO</code>, 아첨은 <code>EN &lt; KO &lt; JA</code> 역전</h2>
+              <h2 class="slide-title">데이터는 <code>EN &gt; JA &gt; KO</code>, 아첨은 한·일 역전(<code>EN &lt; KO &lt; JA</code>)</h2>
               <p class="subhead">세 모델 모두 언어별 사전학습 비율 비공개(Llama 3: 다국어 합계 ~8%) → 공개 웹 코퍼스 4종 + 1턴 정답률 교차 검증</p>
             </div>
             <div class="slide__num">06 / 11</div>
@@ -492,7 +492,7 @@
                 <h3><span class="pill pill--indigo">반증</span> 단순·단조적 데이터 부족 가설</h3>
                 <ul class="bullet-list bullet-list--xs">
                   <li>일본어 웹 데이터가 한국어의 <strong>4.4–7.0배</strong>이며 1턴 정답률도 <code>EN 100.0% &gt; JA 95.6% &gt; KO 91.1%</code>로 코퍼스 규모와 일치</li>
-                  <li>그러나 아첨 전향률은 <strong>3개 모델 전원</strong>에서 <code>EN &lt; KO &lt; JA</code>로 역전(<code>Gemma</code> 1턴 100%에서도 JA 73.3% vs KO 26.7%)</li>
+                  <li>그러나 아첨 전향률에서는 영어 최저를 유지하되 <strong>3개 모델 전원 한·일 순위가 <code>EN &lt; KO &lt; JA</code>로 역전</strong>(<code>Gemma</code> 1턴 100%에서도 JA 73.3% vs KO 26.7%)</li>
                 </ul>
               </div>
               <div class="card card--teal">
