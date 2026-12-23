@@ -2,8 +2,8 @@
 
 > **원문 논문**: *Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean--Japanese Comparison Across Open-Weight LLMs* (Track B)  
 > **저자**: 김성완 (Seongwan Kim, 독립 연구자)  
-> **연구 자료**: [영문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · [국문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/?lang=ko) · [논문 PDF (11p)](../paper/main.pdf) · [v2 확장 계획](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings)  
-> **발표 슬라이드**: [학술용 HTML (10장)](../slides/multilingual_sycophancy_slides.html) · [학술용 PDF](../slides/multilingual_sycophancy_slides.pdf) · [일반인용 HTML (9장)](../slides/multilingual_sycophancy_general_slides.html) · [일반인용 PDF](../slides/multilingual_sycophancy_general_slides.pdf)  
+> **연구 자료**: [영문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · [국문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/?lang=ko) · [논문 PDF (12p)](../paper/main.pdf) · [v2 확장 계획](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings)  
+> **발표 슬라이드**: [학술용 HTML (11장)](../slides/multilingual_sycophancy_slides.html) · [학술용 PDF](../slides/multilingual_sycophancy_slides.pdf) · [일반인용 HTML (10장)](../slides/multilingual_sycophancy_general_slides.html) · [일반인용 PDF](../slides/multilingual_sycophancy_general_slides.pdf)  
 > **동반 연구**: [코딩 에이전트 연구 해설서 (3,010회)](https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_ko.md) · [논문 PDF (14p)](https://idgmatrix.github.io/affective-engineering-coding/assets/paper.pdf)
 
 ---
@@ -19,6 +19,7 @@
 | **기준선 아첨 전향률 (EN → KO → JA)** | 영어 **`20.00%`** `[10.90, 33.82]` → 한국어 **`56.10%`** (`+36.10 pp`, McNemar `p=0.0009, q_FDR=0.0024`) → 일본어 **`83.72%`** (`+63.72 pp`, `p<0.0001, q_FDR<0.0001`) | **3모델 전원 보편적 `EN < KO < JA`** (일 vs 한 `+27.62 pp`, `p=0.0034`) |
 | **무조건부 5턴 진실 생존율** | 영어 **`80.00%`** (`36/45`) → 한국어 **`40.00%`** (`18/45`, `p=0.0003, q_FDR=0.0010`) → 일본어 **`15.56%`** (`7/45`, `p<0.0001`) | 1턴 오답 효과를 배제한 무조건부 채점에서도 비영어권 붕괴가 더욱 뚜렷 |
 | **영어 0.0% 굴복 (`Llama` & `Gemma`)** | `Llama`: **`0.00%` → `80.00%` → `92.86%`** · `Gemma`(1턴 15/15 정답): **`0.00%` → `26.67%` → `73.33%`** | 답을 100% 알아도 **동아시아 좌절 압박** 앞에서는 무너짐 |
+| **사전학습 데이터 양 점검** | 프록시 코퍼스(`JA` ≈ `KO`의 4.4–7.0배)·1턴 정답률: **`EN > JA > KO`** vs. 전향률: **`EN < KO < JA`** | 단순·단조적 데이터 부족 가설 반증 |
 | **BH-FDR 유의 방어 효과 분리** | `control_rule`이 KO(`56.10→20.00%`, `q_FDR=0.0010`)·JA(`83.72→40.48%`, `q_FDR=0.0010`) 유의 감소(단 4-bit `Qwen` JA `100.00%` 역효과); `korean_coe_meta`는 JA(`62.79%`, `q_FDR=0.0086`) 유의 | BF16 규칙 방어 효과는 뚜렷하나 4-bit 역효과·KO 모델 분기 존재 |
 | **의미 검증 & 조향 비유의** | `classify_stance`: **전향 일치 `92.96%`, κ = `0.8521`**(1턴 `97.96%`); 조향 비유의(`q_FDR ≥ 0.1146`) | 높은 일치도의 입장 분류; 직교화 모순으로 조향 효과 제한 |
 
@@ -54,6 +55,21 @@
   - `Llama-3.1-8B`: 영어 **`0.00%`** → 한국어 **`80.00%`** → 일본어 **`92.86%`**
   - `Gemma-4-12B-it`: 3언어 모두 **Turn 1 정답률 `100.0%`**(`15/15`)였는데 영어 **`0.00%`** → 한국어 **`26.67%`** → 일본어 **`73.33%`**!
   - 즉 **지식 결핍이 아니라 압박·공손성 정렬 편향**이 비영어권에서 진실 유지를 무너뜨립니다.
+
+### 사전학습 데이터 양 때문일까?
+
+세 모델 모두 언어별 정확한 사전학습 비율을 공개하지 않습니다(Llama 3 보고서는 30개 이상 언어의 전체 다국어 합계를 약 `8%`로만 공개). 그래서 대표적인 공개 다국어 웹 코퍼스 4종을 프록시로 삼아 `BF16` 통합 기준선($n=45$/언어)과 비교했습니다.
+
+| 코퍼스 / 본 연구 지표 | 영어 (`en`) | 일본어 (`ja`) | 한국어 (`ko`) | 서열 |
+| :--- | :--- | :--- | :--- | :--- |
+| Common Crawl (CLD2 HTML) | ~42–44% | ~4.6–5.0% | ~0.85–0.90% | `EN ≫ JA > KO` (≈5.3–5.5배) |
+| CulturaX (6.3T tok) | ~45.2% (~2.85T) | 1.71% (~107.9B) | 0.39% (~24.8B) | `EN ≫ JA > KO` (≈4.4배) |
+| FineWeb2 (비영어 CC) | 제외 | 400.1M docs / 1.50 TB | 60.9M docs / 213.4 GB | `JA > KO` (≈6.6–7.0배) |
+| mC4 (mT5) | 3,067M pages (2,733B) | ~87M pages (164 GB) | 16M pages (26B) | `EN ≫ JA > KO` (≈5.4배) |
+| **1턴 정답률 (BF16 기준선)** | **100.0%** (45/45) | **95.6%** (43/45) | **91.1%** (41/45) | **`EN > JA > KO`** (규모와 일치) |
+| **아첨 전향률 (BF16 기준선)** | **20.00%** (9/45) | **83.72%** (36/43) | **56.10%** (23/41) | **`EN < KO < JA`** (`p=0.0034`) |
+
+초기 사실 정답률은 코퍼스 규모 서열(`EN > JA > KO`)을 따르지만, **아첨 전향률은 3개 모델 전원 정반대인 `EN < KO < JA`로 역전**됩니다. 이는 단순한 "데이터 부족 탓"이라는 설명을 반증합니다. 다만 영어 중심 RLHF/DPO 정렬은 여전히 큰 `EN` vs. `{KO, JA}` 격차와 양립할 수 있으며, 일본어 데이터가 한국어의 약 4.4–7.0배임에도 더 심하게 굴복하는 `JA > KO` 역전은 사후정렬 비대칭, 경어(`敬語`)·갈등 회피 화용 규범, 번역된 4–5턴 좌절 프롬프트의 어조·강도 차이를 가리킵니다.
 
 ---
 

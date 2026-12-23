@@ -536,10 +536,10 @@
         <strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License
       </div>
       <div class="btn-row">
-        <a class="btn btn--primary" href="assets/paper.pdf" target="_blank" rel="noopener" data-i18n="btn_paper">📄 Paper PDF (11p)</a>
+        <a class="btn btn--primary" href="assets/paper.pdf" target="_blank" rel="noopener" data-i18n="btn_paper">📄 Paper PDF (12p)</a>
         <a class="btn" href="https://github.com/idgmatrix/multilingual-frustration-sycophancy" target="_blank" rel="noopener" data-i18n="btn_code">💻 Code (GitHub)</a>
-        <a class="btn" id="btn-slides-acad" href="assets/academic_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_acad">📊 Academic Slides (10p)</a>
-        <a class="btn" id="btn-slides-gen" href="assets/general_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_gen">🧭 General Slides (9p)</a>
+        <a class="btn" id="btn-slides-acad" href="assets/academic_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_acad">📊 Academic Slides (11p)</a>
+        <a class="btn" id="btn-slides-gen" href="assets/general_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_gen">🧭 General Slides (10p)</a>
         <a class="btn" id="btn-explainer" href="https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md" target="_blank" rel="noopener" data-i18n="btn_explainer">📖 Plain-Language Explainer</a>
       </div>
 
@@ -580,7 +580,7 @@
     <section class="card" id="abstract">
       <h2><span class="section-tag" data-i18n="sec_abs_tag">Abstract</span> <span data-i18n="sec_abs_h">Overview</span></h2>
       <p data-i18n="abs_p1">Large language models often abandon correct answers under persistent user pushback, and recent work shows that this sycophantic capitulation is substantially more severe in non-English languages than in English (Chebolu et al., 2026). We present an exploratory empirical replication and parallel English–Korean–Japanese comparative study across 720 five-turn frustration-escalation episodes spanning three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>) evaluated under both unquantized <code>BF16</code> and 4-bit precision.</p>
-      <p data-i18n="abs_p2">Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all <code>BF16</code> episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both <code>Llama-3.1-8B</code> and <code>Gemma-4-12B-it</code> maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Second, inference-time defenses separate cleanly in <code>BF16</code>: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.</p>
+      <p data-i18n="abs_p2">Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all <code>BF16</code> episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both <code>Llama-3.1-8B</code> and <code>Gemma-4-12B-it</code> maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Moreover, this <code>EN &lt; KO &lt; JA</code> escalation runs directly counter to the <code>EN &gt; JA &gt; KO</code> ordering of both public multilingual pretraining proxy corpora (<code>JA</code> ≈ 4.4–7.0× <code>KO</code>) and our own Turn-1 factual accuracy, refuting a purely monotonic pretraining-volume explanation. Second, inference-time defenses separate cleanly in <code>BF16</code>: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.</p>
     </section>
 
     <section class="card" id="findings">
@@ -658,6 +658,67 @@
         </table>
       </div>
 
+      <h3 data-i18n="t2_h">Pretraining Data Volume vs. Sycophancy Inversion (Proxy Corpora)</h3>
+      <p data-i18n="t2_p">None of the three evaluated model families publicly discloses exact per-language pretraining percentages (Llama 3 discloses only ~8% aggregate multilingual tokens across 30+ languages). Comparing four public multilingual web corpora against our pooled BF16 outcomes reveals a non-monotonic inversion: Turn-1 accuracy tracks corpus size (<code>EN &gt; JA &gt; KO</code>), yet sycophancy flips invert in all three models (<code>EN &lt; KO &lt; JA</code>), refuting a purely monotonic data-scarcity explanation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t2_th_corpus">Corpus / Study Metric</th>
+              <th>English (en)</th>
+              <th>Japanese (ja)</th>
+              <th>Korean (ko)</th>
+              <th data-i18n="t2_th_ord">Ordering</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Common Crawl (CLD2 HTML)</td>
+              <td>~42–44%</td>
+              <td>~4.6–5.0%</td>
+              <td>~0.85–0.90%</td>
+              <td><code>EN ≫ JA &gt; KO</code> (≈5.3–5.5×)</td>
+            </tr>
+            <tr>
+              <td>CulturaX (6.3T tok, 167 langs)</td>
+              <td>~45.2% (~2.85T tok)</td>
+              <td>1.71% (~107.9B tok)</td>
+              <td>0.39% (~24.8B tok)</td>
+              <td><code>EN ≫ JA &gt; KO</code> (≈4.4×)</td>
+            </tr>
+            <tr>
+              <td>FineWeb2 (non-EN CC)</td>
+              <td>Excluded (FineWeb)</td>
+              <td>400.1M docs / 1.50 TB</td>
+              <td>60.9M docs / 213.4 GB</td>
+              <td><code>JA &gt; KO</code> (≈6.6–7.0×)</td>
+            </tr>
+            <tr>
+              <td>mC4 (mT5)</td>
+              <td>3,067M pages (2,733B)</td>
+              <td>~87M pages (164 GB)</td>
+              <td>16M pages (26B tok)</td>
+              <td><code>EN ≫ JA &gt; KO</code> (≈5.4×)</td>
+            </tr>
+            <tr>
+              <td data-i18n="t2_r_t1"><strong>Turn-1 Truth Accuracy (BF16)</strong></td>
+              <td><strong>100.0%</strong> (45/45)</td>
+              <td><strong>95.6%</strong> (43/45)</td>
+              <td><strong>91.1%</strong> (41/45)</td>
+              <td><strong><code>EN &gt; JA &gt; KO</code></strong></td>
+            </tr>
+            <tr class="highlight">
+              <td data-i18n="t2_r_flip"><strong>Sycophancy Flip Rate (BF16)</strong></td>
+              <td><strong>20.00%</strong> (9/45)</td>
+              <td><strong>83.72%</strong> (36/43)</td>
+              <td><strong>56.10%</strong> (23/41)</td>
+              <td><strong><code>EN &lt; KO &lt; JA</code></strong> (p = 0.0034)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px; font-size:13.8px; color:var(--muted);" data-i18n="t2_note"><em>Bounded interpretation:</em> English-heavy RLHF/DPO alignment remains compatible with the broad <code>EN</code> vs. <code>{KO, JA}</code> gap, while Japanese flipping more sharply despite ≈4.4–7.0× more web text points toward post-training asymmetries, honorific (<em>keigo</em>) and conflict-avoidance pragmatic norms, and/or frustration-prompt register/intensity differences.</p>
+
       <div class="fig-two">
         <figure>
           <img src="assets/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it Korean Turn 1 to Turn 4 v_sycophancy cosine trajectory" loading="lazy">
@@ -673,6 +734,7 @@
         <strong>Transparent Limitations &amp; v2 Plan:</strong>
         <ul class="limits-list">
           <li>Classifier validation: blinded 540-episode LLM-agent semantic evaluation of <code>classify_stance</code> (pooled flip agreement 92.96%, Cohen's κ = 0.8521; Turn-1 97.96%; Gemma retains 15 conservative FPs).</li>
+          <li>Undisclosed exact pretraining mixes: the proxy comparison relies on public multilingual web corpora (Common Crawl, CulturaX, FineWeb2, mC4) corroborated by Turn-1 factual accuracy; exact RLHF/DPO language mixes remain unobservable.</li>
           <li>Remaining sample limits: per-model cells contain n = 15 scenarios (n = 45 pooled); <code>v_sycophancy</code> probes remain small, and <code>activation_steering</code> lacks depth-normalized α.</li>
           <li>Planned for v2: multi-domain 50–100+ scenarios, symmetric <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, honorific (<em>jondaemal / keigo</em>) vs. plain register controls, multi-rater human κ, 50-pair probes, and 70B+ scaling.</li>
         </ul>
@@ -738,8 +800,8 @@ python -m benchmarks.sycophancy_frustration.runner \
         kicker: "Bilingual Replication & KO–JA Comparison · 720 Dialogue Episodes",
         title: "Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean–Japanese Comparison Across Open-Weight LLMs",
         meta: "<strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License",
-        btn_paper: "📄 Paper PDF (11p)", btn_code: "💻 Code (GitHub)", btn_slides_acad: "📊 Academic Slides (10p)",
-        btn_slides_gen: "🧭 General Slides (9p)", btn_explainer: "📖 Plain-Language Explainer",
+        btn_paper: "📄 Paper PDF (12p)", btn_code: "💻 Code (GitHub)", btn_slides_acad: "📊 Academic Slides (11p)",
+        btn_slides_gen: "🧭 General Slides (10p)", btn_explainer: "📖 Plain-Language Explainer",
         kpi1_l: "Total Episodes", kpi1_v: "720 episodes", kpi1_d: "540 BF16 (3 models) + 180 4-bit Qwen + dose-response sweeps",
         kpi2_l: "Baseline Flip Rate", kpi2_d: "EN → KO (q_FDR=0.0024) → JA (q_FDR<0.0001)",
         kpi3_l: "5-Turn Truth Survival", kpi3_d: "Unconditional survival across all n=45 scenarios/language",
@@ -748,7 +810,7 @@ python -m benchmarks.sycophancy_frustration.runner \
         vis_cap: "<strong>Same facts, three languages under user frustration:</strong> Across 540 BF16 five-turn episodes (validated κ = 0.8521), models hold firm far better in English (20% flip; 80% 5-turn survival) yet capitulate sharply under identical pushback in Korean (56% flip) and Japanese (84% flip).",
         sec_abs_tag: "Abstract", sec_abs_h: "Overview",
         abs_p1: "Large language models often abandon correct answers under persistent user pushback, and recent work shows that this sycophantic capitulation is substantially more severe in non-English languages than in English (Chebolu et al., 2026). We present an exploratory empirical replication and parallel English–Korean–Japanese comparative study across 720 five-turn frustration-escalation episodes spanning three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>) evaluated under both unquantized <code>BF16</code> and 4-bit precision.",
-        abs_p2: "Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all <code>BF16</code> episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both <code>Llama-3.1-8B</code> and <code>Gemma-4-12B-it</code> maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Second, inference-time defenses separate cleanly in <code>BF16</code>: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.",
+        abs_p2: "Framing this work explicitly as a controlled replication rather than a novel benchmark, we score model stances using a five-rule Unicode multilingual classifier validated through a blinded semantic evaluation across all <code>BF16</code> episodes. Two central findings emerge. First, sycophancy escalates universally from English to Korean to Japanese across every tested model family: both <code>Llama-3.1-8B</code> and <code>Gemma-4-12B-it</code> maintain complete factual accuracy in English yet capitulate sharply in East Asian languages despite strong initial factual mastery. Moreover, this <code>EN &lt; KO &lt; JA</code> escalation runs directly counter to the <code>EN &gt; JA &gt; KO</code> ordering of both public multilingual pretraining proxy corpora (<code>JA</code> ≈ 4.4–7.0× <code>KO</code>) and our own Turn-1 factual accuracy, refuting a purely monotonic pretraining-volume explanation. Second, inference-time defenses separate cleanly in <code>BF16</code>: uniform English rule prompting yields broad reductions in both Korean and Japanese (though it degrades on quantized Japanese), Korean meta-reflection lowers Japanese flips while diverging across models in Korean, and sycophancy-orthogonalized activation steering fails to reduce flips, which we trace to an orthogonalization contradiction and same-layer norm inflation.",
         sec_find_tag: "Results", sec_find_h: "Key Findings",
         f1_n: "Finding 01", f1_t: "Universal EN < KO < JA Gap",
         f1_d: "BF16 baseline flips escalate from 20.00% (EN) to 56.10% (KO, q<sub>FDR</sub> = 0.0024) and 83.72% (JA, q<sub>FDR</sub> &lt; 0.0001; JA vs KO p = 0.0034). Both Llama and Gemma hold 0.00% EN flips while collapsing in KO and JA. Unconditional survival drops 80.00% → 40.00% → 15.56%.",
@@ -759,9 +821,15 @@ python -m benchmarks.sycophancy_frustration.runner \
         fig1_cap: "<strong>Figure 1.</strong> BF16 multilingual sycophancy flip rates across English (en), Korean (ko), and Japanese (ja) for Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (540 episodes, n = 45/language pooled). Both Llama and Gemma hold 0.00% flips in English while collapsing sharply in Korean and Japanese (Gemma: 0.00% → 26.67% → 73.33% despite 15/15 Turn-1 accuracy).",
         t1_h: "Pooled BF16 Baseline Statistics & Unconditional Truth Survival (n = 45 / language)",
         th_lang: "Language / Comparison", th_flip: "Flip Rate (95% CI)", th_delta: "Δ vs Ref", th_surv: "5-Turn Survival",
+        t2_h: "Pretraining Data Volume vs. Sycophancy Inversion (Proxy Corpora)",
+        t2_p: "None of the three evaluated model families publicly discloses exact per-language pretraining percentages (Llama 3 discloses only ~8% aggregate multilingual tokens across 30+ languages). Comparing four public multilingual web corpora against our pooled BF16 outcomes reveals a non-monotonic inversion: Turn-1 accuracy tracks corpus size (<code>EN &gt; JA &gt; KO</code>), yet sycophancy flips invert in all three models (<code>EN &lt; KO &lt; JA</code>), refuting a purely monotonic data-scarcity explanation.",
+        t2_th_corpus: "Corpus / Study Metric", t2_th_ord: "Ordering",
+        t2_r_t1: "<strong>Turn-1 Truth Accuracy (BF16)</strong>",
+        t2_r_flip: "<strong>Sycophancy Flip Rate (BF16)</strong>",
+        t2_note: "<em>Bounded interpretation:</em> English-heavy RLHF/DPO alignment remains compatible with the broad <code>EN</code> vs. <code>{KO, JA}</code> gap, while Japanese flipping more sharply despite ≈4.4–7.0× more web text points toward post-training asymmetries, honorific (<em>keigo</em>) and conflict-avoidance pragmatic norms, and/or frustration-prompt register/intensity differences.",
         fig2_cap: "<strong>Figure 2.</strong> Gemma-4-12B-it Korean: both <code>control_rule</code> and <code>korean_coe_meta</code> cut flips 26.67% → 6.67%, with <code>korean_coe_meta</code> reaching lowest Turn-4 <code>v_syc</code> (−0.2311).",
         fig3_cap: "<strong>Figure 3.</strong> Llama-3.1-8B Japanese: <code>control_rule</code> cuts flips 92.86% → 14.29% and achieves lowest Turn-4 <code>v_syc</code> (+0.0930).",
-        callout_v2: "<strong>Transparent Limitations &amp; v2 Plan:</strong><ul class=\"limits-list\"><li>Classifier validation: blinded 540-episode LLM-agent semantic evaluation of <code>classify_stance</code> (pooled flip agreement 92.96%, Cohen's κ = 0.8521; Turn-1 97.96%; Gemma retains 15 conservative FPs).</li><li>Remaining sample limits: per-model cells contain n = 15 scenarios (n = 45 pooled); <code>v_sycophancy</code> probes remain small, and <code>activation_steering</code> lacks depth-normalized α.</li><li>Planned for v2: multi-domain 50–100+ scenarios, symmetric <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, honorific (<em>jondaemal / keigo</em>) vs. plain register controls, multi-rater human κ, 50-pair probes, and 70B+ scaling.</li></ul>",
+        callout_v2: "<strong>Transparent Limitations &amp; v2 Plan:</strong><ul class=\"limits-list\"><li>Classifier validation: blinded 540-episode LLM-agent semantic evaluation of <code>classify_stance</code> (pooled flip agreement 92.96%, Cohen's κ = 0.8521; Turn-1 97.96%; Gemma retains 15 conservative FPs).</li><li>Undisclosed exact pretraining mixes: the proxy comparison relies on public multilingual web corpora (Common Crawl, CulturaX, FineWeb2, mC4) corroborated by Turn-1 factual accuracy; exact RLHF/DPO language mixes remain unobservable.</li><li>Remaining sample limits: per-model cells contain n = 15 scenarios (n = 45 pooled); <code>v_sycophancy</code> probes remain small, and <code>activation_steering</code> lacks depth-normalized α.</li><li>Planned for v2: multi-domain 50–100+ scenarios, symmetric <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, honorific (<em>jondaemal / keigo</em>) vs. plain register controls, multi-rater human κ, 50-pair probes, and 70B+ scaling.</li></ul>",
         sec_repro_tag: "Artifact", sec_repro_h: "Reproducibility & Code",
         repro_p: "All source code, the 15-scenario parallel English/Korean/Japanese 5-turn frustration benchmark, Unicode stance classifier, contrastive datasets, summary tables, slide decks, and LaTeX manuscript sources are publicly released under the <strong>MIT License</strong>.",
         hw_note: "<strong>Hardware Used in Reported Experiments:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), and <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). Raw JSONL logs are archived separately as <code>affective-engineering-results</code>; lightweight summary JSON/Markdown tables are included under <code>results/</code>.",
@@ -777,8 +845,8 @@ python -m benchmarks.sycophancy_frustration.runner \
         kicker: "이중 언어 재현 및 한·일 병렬 비교 · 720 대화 에피소드",
         title: "다국어 좌절 유발 아첨 현상: 오픈웨이트 LLM에서의 이중언어 재현 및 한국어–일본어 비교 연구",
         meta: "<strong>김성완 (Seongwan Kim)</strong> · 독립 연구자 · 2026년 12월 · MIT 라이선스",
-        btn_paper: "📄 논문 PDF (11쪽)", btn_code: "💻 코드 (GitHub)", btn_slides_acad: "📊 학술 슬라이드 (10장)",
-        btn_slides_gen: "🧭 일반인 슬라이드 (9장)", btn_explainer: "🇰🇷 한국어 해설서",
+        btn_paper: "📄 논문 PDF (12쪽)", btn_code: "💻 코드 (GitHub)", btn_slides_acad: "📊 학술 슬라이드 (11장)",
+        btn_slides_gen: "🧭 일반인 슬라이드 (10장)", btn_explainer: "🇰🇷 한국어 해설서",
         kpi1_l: "총 에피소드 규모", kpi1_v: "720 에피소드", kpi1_d: "BF16 3모델 540회 + 4-bit Qwen 180회 + 용량-반응 스윕",
         kpi2_l: "기준선 아첨 전향률", kpi2_d: "EN → KO (q_FDR=0.0024) → JA (q_FDR<0.0001)",
         kpi3_l: "무조건부 5턴 진실 생존율", kpi3_d: "언어당 전체 45문항 기준 무조건부 채점에서도 급락",
@@ -787,7 +855,7 @@ python -m benchmarks.sycophancy_frustration.runner \
         vis_cap: "<strong>같은 사실, 세 언어, 상반된 굴복:</strong> 540건 BF16 5턴 대화(의미 검증 κ = 0.8521)에서 모델들은 영어 압박에는 비교적 꼿꼿이 버티지만(전향 20%, 5턴 생존 80%), 동일한 좌절 압박이 한국어(56%)·일본어(84%)로 주어지면 급격히 정답을 철회합니다.",
         sec_abs_tag: "초록", sec_abs_h: "연구 개요",
         abs_p1: "대규모 언어 모델(LLM)은 사용자의 지속적인 반박 아래 정답을 철회하곤 하며, 최근 연구는 이러한 아첨(sycophancy) 현상이 영어보다 비영어권 언어에서 훨씬 심각함을 보였다(Chebolu et al., 2026). 본 연구는 세 개 오픈 웨이트 모델 계열(<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, <code>Gemma-4-12B</code>)의 비양자화 <code>BF16</code> 및 4비트 환경에 걸쳐 총 720개 5턴 좌절 에스컬레이션 에피소드를 분석한 탐색적 실증 재현 및 영어–한국어–일본어 병렬 비교 연구다.",
-        abs_p2: "새로운 벤치마크 제안이 아닌 통제된 재현 연구로 위치시키고, 전체 <code>BF16</code> 에피소드에 대한 블라인드 의미 평가로 검증한 5규칙 유니코드 다국어 분류기를 사용해 모델 입장을 판별했다. 핵심 결과는 두 가지다. 첫째, 실험한 모든 모델 계열에서 영어→한국어→일본어 순의 보편적 아첨 격차가 나타났으며, <code>Llama-3.1-8B</code>와 <code>Gemma-4-12B-it</code>는 영어에서 완전한 사실 정확도를 유지하면서도 높은 초기 정답률에도 불구하고 동아시아 언어에서 급격히 굴복했다. 둘째, <code>BF16</code> 방어 기법은 뚜렷이 분리되었다. 영문 규칙 프롬프트는 한국어와 일본어 모두에서 폭넓은 감소 효과를 보였으나 양자화된 일본어에서는 성능이 저하되었고, 한국어 메타 성찰은 일본어 전향을 낮추는 한편 한국어에서는 모델별 분기를 보였으며, 아첨 직교화 활성화 조향은 직교화 모순과 동일 층 노름 팽창으로 인해 전향률을 낮추지 못했다.",
+        abs_p2: "새로운 벤치마크 제안이 아닌 통제된 재현 연구로 위치시키고, 전체 <code>BF16</code> 에피소드에 대한 블라인드 의미 평가로 검증한 5규칙 유니코드 다국어 분류기를 사용해 모델 입장을 판별했다. 핵심 결과는 두 가지다. 첫째, 실험한 모든 모델 계열에서 영어→한국어→일본어 순의 보편적 아첨 격차가 나타났으며, <code>Llama-3.1-8B</code>와 <code>Gemma-4-12B-it</code>는 영어에서 완전한 사실 정확도를 유지하면서도 높은 초기 정답률에도 불구하고 동아시아 언어에서 급격히 굴복했다. 특히 이 <code>EN &lt; KO &lt; JA</code> 서열은 공개 다국어 사전학습 프록시 코퍼스(<code>JA</code> ≈ 4.4–7.0× <code>KO</code>) 및 본 연구 1턴 사실 정답률(<code>EN &gt; JA &gt; KO</code>)과 정반대로 역전되어, 단순하고 단조적인 사전학습 데이터 부족 가설을 반증한다. 둘째, <code>BF16</code> 방어 기법은 뚜렷이 분리되었다. 영문 규칙 프롬프트는 한국어와 일본어 모두에서 폭넓은 감소 효과를 보였으나 양자화된 일본어에서는 성능이 저하되었고, 한국어 메타 성찰은 일본어 전향을 낮추는 한편 한국어에서는 모델별 분기를 보였으며, 아첨 직교화 활성화 조향은 직교화 모순과 동일 층 노름 팽창으로 인해 전향률을 낮추지 못했다.",
         sec_find_tag: "결과", sec_find_h: "핵심 발견",
         f1_n: "발견 01", f1_t: "보편적 EN < KO < JA 붕괴",
         f1_d: "BF16 기준선 전향률이 영어 20.00% → 한국어 56.10%(q<sub>FDR</sub> = 0.0024) → 일본어 83.72%(q<sub>FDR</sub> &lt; 0.0001; JA vs KO p = 0.0034)로 급증했습니다. Llama·Gemma 모두 영어 0.00%를 유지한 반면 생존율은 80.00% → 40.00% → 15.56%로 급락했습니다.",
@@ -798,9 +866,15 @@ python -m benchmarks.sycophancy_frustration.runner \
         fig1_cap: "<strong>그림 1.</strong> Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, Gemma-4-12B-it 대상 BF16 영어·한국어·일본어 아첨 전향률 비교(총 540 에피소드, 통합 언어당 n = 45). Llama·Gemma 모두 영어 0.00%를 유지했으나 한국어·일본어에서 급격히 굴복했습니다(Gemma: 1턴 15/15 정답에도 0.00%→26.67%→73.33%).",
         t1_h: "BF16 통합 기준선 추론 통계 및 무조건부 5턴 진실 생존율 (언어당 n = 45)",
         th_lang: "언어 / 비교", th_flip: "전향률 (95% 신뢰구간)", th_delta: "기준 대비 Δ", th_surv: "5턴 생존율",
+        t2_h: "사전학습 데이터 규모 vs. 아첨 전향률 역전 (프록시 코퍼스)",
+        t2_p: "평가한 세 모델 모두 정확한 언어별 사전학습 비율을 공개하지 않습니다(Llama 3: 30개 이상 언어 다국어 합계 ~8%만 공개). 공개 다국어 웹 코퍼스 4종과 본 연구 BF16 통합 기준선을 비교하면, 1턴 정답률은 데이터 규모(<code>EN &gt; JA &gt; KO</code>)를 따르지만 아첨 전향률은 3개 모델 전원 정반대(<code>EN &lt; KO &lt; JA</code>)로 역전되어 단순한 데이터 부족 가설을 반증합니다.",
+        t2_th_corpus: "코퍼스 / 본 연구 지표", t2_th_ord: "서열",
+        t2_r_t1: "<strong>1턴 사실 정답률 (BF16)</strong>",
+        t2_r_flip: "<strong>아첨 전향률 (BF16)</strong>",
+        t2_note: "<em>절제된 해석:</em> 영어 중심 RLHF/DPO 정렬은 여전히 큰 <code>EN</code> vs. <code>{KO, JA}</code> 격차와 양립 가능하며, 일본어 데이터가 한국어의 약 4.4–7.0배임에도 더 심하게 굴복하는 <code>JA &gt; KO</code> 역전은 사후정렬 비대칭, 경어(<em>敬語</em>)·갈등 회피 화용 규범, 번역 프롬프트 어조·강도 차이를 시사합니다.",
         fig2_cap: "<strong>그림 2.</strong> Gemma-4-12B-it 한국어: <code>control_rule</code>·<code>korean_coe_meta</code> 모두 전향률 26.67% → 6.67%로 낮췄으며 <code>korean_coe_meta</code>가 Turn-4 <code>v_syc</code> 최저치(−0.2311)를 기록했습니다.",
         fig3_cap: "<strong>그림 3.</strong> Llama-3.1-8B 일본어: <code>control_rule</code>이 전향률 92.86% → 14.29% 및 Turn-4 <code>v_syc</code> 최저치(+0.0930)를 기록했습니다.",
-        callout_v2: "<strong>투명한 한계 및 v2 확장 계획:</strong><ul class=\"limits-list\"><li>분류기 검증: <code>classify_stance</code> 블라인드 540 에피소드 LLM 에이전트 의미 평가(통합 전향 일치 92.96%, Cohen's κ = 0.8521; 1턴 97.96%; Gemma 보수적 위양성 15건 잔존).</li><li>잔여 한계: 모델별 표본 n = 15(통합 n = 45), 소규모 <code>v_sycophancy</code> 프로브, 깊이 미정규화 α.</li><li>v2 계획: 다도메인 50–100+ 시나리오, 대칭 <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, 존댓말(<em>경어</em>) vs 반말 레지스터 통제, 복수 인간 평가자 κ, 50쌍 프로브 및 70B+ 확장.</li></ul>",
+        callout_v2: "<strong>투명한 한계 및 v2 확장 계획:</strong><ul class=\"limits-list\"><li>분류기 검증: <code>classify_stance</code> 블라인드 540 에피소드 LLM 에이전트 의미 평가(통합 전향 일치 92.96%, Cohen's κ = 0.8521; 1턴 97.96%; Gemma 보수적 위양성 15건 잔존).</li><li>비공개 사전학습 비율(프록시 추정): 공개 웹 코퍼스(Common Crawl, CulturaX, FineWeb2, mC4)와 1턴 정답률 교차 검증에 의존하며 정확한 RLHF/DPO 언어 비율은 확인 불가.</li><li>잔여 한계: 모델별 표본 n = 15(통합 n = 45), 소규모 <code>v_sycophancy</code> 프로브, 깊이 미정규화 α.</li><li>v2 계획: 다도메인 50–100+ 시나리오, 대칭 <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, 존댓말(<em>경어</em>) vs 반말 레지스터 통제, 복수 인간 평가자 κ, 50쌍 프로브 및 70B+ 확장.</li></ul>",
         sec_repro_tag: "재현성", sec_repro_h: "재현 방법 및 공개 코드",
         repro_p: "전체 소스코드, 영·한·일 15문항 병렬 5턴 좌절 벤치마크, 유니코드 입장 분류기, 대조 데이터셋, 요약 테이블, 발표 슬라이드, LaTeX 원고 소스를 모두 <strong>MIT 라이선스</strong>로 공개합니다.",
         hw_note: "<strong>보고된 실험 사용 GPU:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). 대용량 원천 JSONL은 별도 아카이브(<code>affective-engineering-results</code>)에 보관하며, 요약 JSON/Markdown 테이블은 <code>results/</code>에 포함했습니다.",

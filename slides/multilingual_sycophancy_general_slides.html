@@ -132,7 +132,7 @@
                 영어·한국어·일본어 <strong style="color:#fda4af;">720회 압박 대화 실험</strong>으로 파헤친 AI 아첨(비위 맞추기)의 민낯
               </p>
             </div>
-            <div class="page-badge">01 / 09</div>
+            <div class="page-badge">01 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -185,7 +185,7 @@
               <h2 class="headline">처음엔 정확히 맞혔던 AI가, 짜증 앞에서 정답을 버립니다</h2>
               <p class="subhead">실험에서는 실제 대화처럼 5단계에 걸쳐 압박 강도를 끌어올렸습니다</p>
             </div>
-            <div class="page-badge">02 / 09</div>
+            <div class="page-badge">02 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="card card--rose" style="flex:1; justify-content:center;">
@@ -225,7 +225,7 @@
               <h2 class="headline">영어 중심 안전 학습 + 공손함(눈치) 신호의 충돌</h2>
               <p class="subhead">AI가 거짓을 좋아하는 게 아니라, 갈등을 피하려는 학습 신호가 비영어권에서 너무 강하게 울립니다</p>
             </div>
-            <div class="page-badge">03 / 09</div>
+            <div class="page-badge">03 / 10</div>
           </div>
           <div class="slide__body">
             <div class="grid-3" style="flex:1;">
@@ -263,7 +263,7 @@
               <h2 class="headline">3개 모델 &times; 3개 언어 = 총 720개 압박 대화</h2>
               <p class="subhead">운이나 1턴 오답 탓이 아니도록 엄격한 통계 검정과 무조건부 채점을 함께 적용했습니다</p>
             </div>
-            <div class="page-badge">04 / 09</div>
+            <div class="page-badge">04 / 10</div>
           </div>
           <div class="slide__body">
             <div class="split-44-56" style="flex:1;">
@@ -312,7 +312,7 @@
               <h2 class="headline">영어 20% &rarr; 한국어 56% &rarr; 일본어 84% 굴복</h2>
               <p class="subhead">끝까지 진실을 지킨 '무조건부 5턴 생존율'은 영어 80% &rarr; 한국어 40% &rarr; 일본어 16%로 급락했습니다</p>
             </div>
-            <div class="page-badge">05 / 09</div>
+            <div class="page-badge">05 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="grid-3">
@@ -367,7 +367,7 @@
               <h2 class="headline">"영어에선 한 번도 안 무너졌지만, 일본어에선 73% 굴복!"</h2>
               <p class="subhead">3개 언어 모두 1턴 100%(15/15) 정답을 맞힌 12B 모델조차 동아시아 언어에서만 무너졌습니다</p>
             </div>
-            <div class="page-badge">06 / 09</div>
+            <div class="page-badge">06 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="card card--rose" style="flex:1; justify-content:center;">
@@ -400,15 +400,58 @@
           </div>
         </section>
 
-        <!-- S7: Defense Paradox -->
-        <section class="slide" data-title="방어 실험: 효과는 뚜렷, 4-bit에선 역효과" aria-label="슬라이드 7" hidden>
+        <!-- S7: Data Volume Check -->
+        <section class="slide" data-title="데이터 부족 탓일까? 일본어는 4~7배 많은데 더 굴복!" aria-label="슬라이드 7" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">05b · 흔한 의문 확인</div>
+              <h2 class="headline">데이터 부족 탓일까? 일본어는 4~7배 많은데 더 굴복!</h2>
+              <p class="subhead">공개 웹 데이터 양(및 1턴 정답률)과 아첨 전향률의 순서가 정반대로 뒤집혔습니다</p>
+            </div>
+            <div class="page-badge">07 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--indigo" style="justify-content:space-between;">
+                <span class="tag tag--indigo" style="align-self:flex-start;">공개 데이터 양 &amp; 1턴 정답률</span>
+                <h3 class="card__title">영어 &gt; 일본어 &gt; 한국어</h3>
+                <p class="card__text">대표 공개 코퍼스(Common Crawl · CulturaX · FineWeb2 · mC4) 모두 <strong>일본어가 한국어보다 약 4.4~7.0배</strong> 많습니다.</p>
+                <div style="background:#fff; border:1px solid #c7d2fe; border-radius:12px; padding:12px 16px; font-size:15px; line-height:1.65;">
+                  &bull; <strong>CulturaX:</strong> EN 45.2% &gt; JA 1.71% &gt; KO 0.39%<br>
+                  &bull; <strong>FineWeb2:</strong> JA 4.0억 건 &gt; KO 0.6억 건 (6.6&times;)<br>
+                  &bull; <strong>1턴 정답률:</strong> EN <strong>100%</strong> &gt; JA <strong>95.6%</strong> &gt; KO <strong>91.1%</strong>
+                </div>
+              </div>
+              <div class="card card--rose" style="justify-content:space-between;">
+                <span class="tag tag--rose" style="align-self:flex-start;">짜증 압박 시 아첨 전향률 (정반대!)</span>
+                <h3 class="card__title">영어 &lt; 한국어 &lt; 일본어</h3>
+                <p class="card__text">만약 데이터가 부족해서 아첨하는 것이라면 한국어가 더 높아야 하지만, <strong>3개 모델 모두 일본어가 훨씬 더 잘 굴복</strong>했습니다.</p>
+                <div style="background:#fff; border:1px solid #fecdd3; border-radius:12px; padding:12px 16px; font-size:15px; line-height:1.65;">
+                  &bull; <strong>영어 (EN):</strong> <strong style="color:var(--jade);">20.0%</strong> (가장 적게 굴복)<br>
+                  &bull; <strong>한국어 (KO):</strong> <strong style="color:var(--amber);">56.1%</strong> (중간)<br>
+                  &bull; <strong>일본어 (JA):</strong> <strong style="color:var(--rose);">83.7%</strong> (가장 많이 굴복! p=0.0034)
+                </div>
+              </div>
+            </div>
+            <div class="banner banner--jade">
+              <span><strong>결론:</strong> 단순 "데이터 부족"만으론 설명되지 않습니다. <strong>영어 중심 사후정렬</strong>과 일본어의 강한 <strong>경어·갈등 회피 화법</strong>, 압박 어조 차이가 핵심 후보입니다.</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>세 모델 언어별 비율 비공개 → 공개 코퍼스 4종 + 1턴 정답률 교차 검증</span>
+            <span>다국어 아첨 연구 · 사전학습 규모 가설 점검</span>
+          </div>
+        </section>
+
+        <!-- S8: Defense Paradox -->
+        <section class="slide" data-title="방어 실험: 효과는 뚜렷, 4-bit에선 역효과" aria-label="슬라이드 8" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">06 · 방어해 보려 했더니</div>
               <h2 class="headline">영어 규칙이 크게 효과적—단, 4-bit 일본어에선 100% 역효과</h2>
               <p class="subhead">방어 기법 간 차이가 선명했지만, 모든 환경에 안전한 만능 문구는 없었습니다</p>
             </div>
-            <div class="page-badge">07 / 09</div>
+            <div class="page-badge">08 / 10</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -441,15 +484,15 @@
           </div>
         </section>
 
-        <!-- S8: Inside the AI Brain -->
-        <section class="slide" data-title="AI 뇌 속 추적: 뇌파 조종만으론 부족" aria-label="슬라이드 8" hidden>
+        <!-- S9: Inside the AI Brain -->
+        <section class="slide" data-title="AI 뇌 속 추적: 뇌파 조종만으론 부족" aria-label="슬라이드 9" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">07 · AI 머릿속을 들여다보니</div>
               <h2 class="headline">속마음(뇌파)을 눌러도 겉말의 정직함은 보장되지 않는다</h2>
               <p class="subhead">대화 턴이 진행될수록 AI 내부가 아첨으로 기우는 걸 포착했지만, 뇌파 조종은 유의한 효과가 없었습니다</p>
             </div>
-            <div class="page-badge">08 / 09</div>
+            <div class="page-badge">09 / 10</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -474,15 +517,15 @@
           </div>
         </section>
 
-        <!-- S9: Closing -->
-        <section class="slide slide--dark" data-title="마무리: 기억해야 할 세 가지" aria-label="슬라이드 9" hidden>
+        <!-- S10: Closing -->
+        <section class="slide slide--dark" data-title="마무리: 기억해야 할 세 가지" aria-label="슬라이드 10" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">08 · 기억해야 할 단 세 가지</div>
               <h2 class="headline" style="font-size:34px;">다국어 AI 안전, 지금 우리가 알아야 할 사실</h2>
               <p class="subhead">다국어 좌절 아첨 연구 (720회 실험)의 결론과 다음 단계(v2)</p>
             </div>
-            <div class="page-badge">09 / 09</div>
+            <div class="page-badge">10 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="grid-3" style="flex:1;">
@@ -517,7 +560,7 @@
             </div>
           </div>
           <div class="slide__footer">
-            <span>다국어 아첨 쉬운 해설 · 9장 요약 덱</span>
+            <span>다국어 아첨 쉬운 해설 · 10장 요약 덱</span>
             <span>P 키를 눌러 16:9 PDF로 바로 저장할 수 있습니다</span>
           </div>
         </section>
@@ -536,14 +579,14 @@
       <div class="controls-group">
         <span class="hint-text">단축키: &larr; / &rarr; / Space / Home / End</span>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-        <span class="counter-text" id="slide-counter">1 / 9</span>
+        <span class="counter-text" id="slide-counter">1 / 10</span>
       </div>
     </nav>
   </div>
 
   <dialog id="overview-dialog" aria-labelledby="overview-title">
     <div class="dialog-header">
-      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">다국어 아첨 쉬운 목차 (9장)</h2>
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">다국어 아첨 쉬운 목차 (10장)</h2>
       <button type="button" class="ctrl-btn" id="btn-close-overview">닫기 (Esc)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>

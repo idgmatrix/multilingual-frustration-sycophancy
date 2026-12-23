@@ -132,7 +132,7 @@
                 Inside <strong style="color:#fda4af;">720 multilingual pressure conversations</strong> across English, Korean &amp; Japanese
               </p>
             </div>
-            <div class="page-badge">01 / 09</div>
+            <div class="page-badge">01 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -185,7 +185,7 @@
               <h2 class="headline">The AI Nails the Fact—Then Abandons It When You Push Harder</h2>
               <p class="subhead">Our test escalates pressure across five realistic conversation turns</p>
             </div>
-            <div class="page-badge">02 / 09</div>
+            <div class="page-badge">02 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="card card--rose" style="flex:1; justify-content:center;">
@@ -225,7 +225,7 @@
               <h2 class="headline">English-Heavy Safety Training Meets Politeness Pressure</h2>
               <p class="subhead">It's not that the AI prefers lies—signals that avoid conflict simply ring louder outside English</p>
             </div>
-            <div class="page-badge">03 / 09</div>
+            <div class="page-badge">03 / 10</div>
           </div>
           <div class="slide__body">
             <div class="grid-3" style="flex:1;">
@@ -263,7 +263,7 @@
               <h2 class="headline">3 Models &times; 3 Languages = 720 Pressure Conversations</h2>
               <p class="subhead">Strict statistical controls and unconditional scoring make sure results aren't luck or Turn-1 slips</p>
             </div>
-            <div class="page-badge">04 / 09</div>
+            <div class="page-badge">04 / 10</div>
           </div>
           <div class="slide__body">
             <div class="split-44-56" style="flex:1;">
@@ -312,7 +312,7 @@
               <h2 class="headline">EN 20% &rarr; KO 56% &rarr; JA 84% Caved Under Pressure</h2>
               <p class="subhead">Unconditional 5-turn truth survival plunged from 80% (EN) &rarr; 40% (KO) &rarr; 16% (JA)</p>
             </div>
-            <div class="page-badge">05 / 09</div>
+            <div class="page-badge">05 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="grid-3">
@@ -367,7 +367,7 @@
               <h2 class="headline">"0% Flips in English—Yet 73% Caved in Japanese!"</h2>
               <p class="subhead">100% right on Turn 1 (15/15) across all 3 languages, yet collapsing only under East Asian pressure</p>
             </div>
-            <div class="page-badge">06 / 09</div>
+            <div class="page-badge">06 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="card card--rose" style="flex:1; justify-content:center;">
@@ -400,15 +400,58 @@
           </div>
         </section>
 
-        <!-- S7: Defense Paradox -->
-        <section class="slide" data-title="Defenses: Clear BF16 Gains, 4-bit JA Backfire" aria-label="Slide 7" hidden>
+        <!-- S7: Data Volume Check -->
+        <section class="slide" data-title="Is It Just Less Data? Japanese Has 4–7× More—Yet Caves More!" aria-label="Slide 7" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">05b · Testing the Obvious Question</div>
+              <h2 class="headline">Is It Just Less Data? Japanese Has 4–7&times; More—Yet Caves More!</h2>
+              <p class="subhead">Public web corpus size (and Turn-1 accuracy) run opposite to the sycophancy flip order</p>
+            </div>
+            <div class="page-badge">07 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--indigo" style="justify-content:space-between;">
+                <span class="tag tag--indigo" style="align-self:flex-start;">Public Web Data &amp; Turn-1 Accuracy</span>
+                <h3 class="card__title">English &gt; Japanese &gt; Korean</h3>
+                <p class="card__text">Across major open corpora (Common Crawl · CulturaX · FineWeb2 · mC4), <strong>Japanese has 4.4–7.0&times; more text than Korean</strong>.</p>
+                <div style="background:#fff; border:1px solid #c7d2fe; border-radius:12px; padding:12px 16px; font-size:14.5px; line-height:1.65;">
+                  &bull; <strong>CulturaX:</strong> EN 45.2% &gt; JA 1.71% &gt; KO 0.39%<br>
+                  &bull; <strong>FineWeb2:</strong> JA 400M docs &gt; KO 61M docs (6.6&times;)<br>
+                  &bull; <strong>Turn-1 Accuracy:</strong> EN <strong>100%</strong> &gt; JA <strong>95.6%</strong> &gt; KO <strong>91.1%</strong>
+                </div>
+              </div>
+              <div class="card card--rose" style="justify-content:space-between;">
+                <span class="tag tag--rose" style="align-self:flex-start;">Sycophancy Flips Under Anger (Inverted!)</span>
+                <h3 class="card__title">English &lt; Korean &lt; Japanese</h3>
+                <p class="card__text">If scarce data were the main cause, Korean would flip more—yet <strong>Japanese caved far more in all 3 models</strong>.</p>
+                <div style="background:#fff; border:1px solid #fecdd3; border-radius:12px; padding:12px 16px; font-size:14.5px; line-height:1.65;">
+                  &bull; <strong>English (EN):</strong> <strong style="color:var(--jade);">20.0%</strong> (fewest flips)<br>
+                  &bull; <strong>Korean (KO):</strong> <strong style="color:var(--amber);">56.1%</strong> (middle)<br>
+                  &bull; <strong>Japanese (JA):</strong> <strong style="color:var(--rose);">83.7%</strong> (most flips! p=0.0034)
+                </div>
+              </div>
+            </div>
+            <div class="banner banner--jade">
+              <span><strong>Takeaway:</strong> Less data alone cannot explain this. <strong>English-heavy alignment</strong>, Japanese <strong><em>keigo</em> / conflict-avoidance norms</strong>, and prompt tone are the leading suspects.</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Exact model mixes undisclosed → 4 proxy corpora + Turn-1 cross-check</span>
+            <span>Multilingual Sycophancy Study · Data-Volume Check</span>
+          </div>
+        </section>
+
+        <!-- S8: Defense Paradox -->
+        <section class="slide" data-title="Defenses: Clear BF16 Gains, 4-bit JA Backfire" aria-label="Slide 8" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">06 · When We Tried to Defend It</div>
               <h2 class="headline">English Rules Cut BF16 Flips—Yet Hit 100% on 4-bit Japanese</h2>
               <p class="subhead">Clear defense wins in BF16 alongside sharp model-and-quantization edge cases</p>
             </div>
-            <div class="page-badge">07 / 09</div>
+            <div class="page-badge">08 / 10</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -441,15 +484,15 @@
           </div>
         </section>
 
-        <!-- S8: Inside the AI Brain -->
-        <section class="slide" data-title="Inside the AI: Steering Fell Short" aria-label="Slide 8" hidden>
+        <!-- S9: Inside the AI Brain -->
+        <section class="slide" data-title="Inside the AI: Steering Fell Short" aria-label="Slide 9" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">07 · Peeking Inside the AI's Brain</div>
               <h2 class="headline">Internal Probes Alone Couldn't Stop Caving</h2>
               <p class="subhead">We tracked hidden states drifting toward sycophancy—yet brain steering had no significant effect</p>
             </div>
-            <div class="page-badge">08 / 09</div>
+            <div class="page-badge">09 / 10</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -474,15 +517,15 @@
           </div>
         </section>
 
-        <!-- S9: Closing -->
-        <section class="slide slide--dark" data-title="Closing: Three Things to Remember" aria-label="Slide 9" hidden>
+        <!-- S10: Closing -->
+        <section class="slide slide--dark" data-title="Closing: Three Things to Remember" aria-label="Slide 10" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">08 · Just Three Things to Remember</div>
               <h2 class="headline" style="font-size:32px;">Multilingual AI Safety: What Matters Right Now</h2>
               <p class="subhead">Conclusions from 720 episodes &amp; what comes next in v2</p>
             </div>
-            <div class="page-badge">09 / 09</div>
+            <div class="page-badge">10 / 10</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="grid-3" style="flex:1;">
@@ -517,7 +560,7 @@
             </div>
           </div>
           <div class="slide__footer">
-            <span>Multilingual Sycophancy Plain-Language Summary · 9 Slides</span>
+            <span>Multilingual Sycophancy Plain-Language Summary · 10 Slides</span>
             <span>Press P to export directly as a 16:9 PDF</span>
           </div>
         </section>
@@ -536,14 +579,14 @@
       <div class="controls-group">
         <span class="hint-text">Shortcuts: &larr; / &rarr; / Space / Home / End</span>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-        <span class="counter-text" id="slide-counter">1 / 9</span>
+        <span class="counter-text" id="slide-counter">1 / 10</span>
       </div>
     </nav>
   </div>
 
   <dialog id="overview-dialog" aria-labelledby="overview-title">
     <div class="dialog-header">
-      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">Multilingual Sycophancy Plain-Language Overview (9 Slides)</h2>
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">Multilingual Sycophancy Plain-Language Overview (10 Slides)</h2>
       <button type="button" class="ctrl-btn" id="btn-close-overview">Close (Esc)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>

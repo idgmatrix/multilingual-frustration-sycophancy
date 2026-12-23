@@ -3,8 +3,8 @@
 > **Paper**: *Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean--Japanese Comparison Across Open-Weight LLMs* (Track B)  
 > **Author**: Seongwan Kim (Independent Researcher)  
 > **Project Page**: [idgmatrix.github.io/multilingual-frustration-sycophancy](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · **Code (MIT)**: [github.com/idgmatrix/multilingual-frustration-sycophancy](https://github.com/idgmatrix/multilingual-frustration-sycophancy)  
-> **Artifacts**: [English Draft](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · [Paper PDF (11p)](../paper/main.pdf) · [v2 Extended Plan](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings) · [Korean Explainer](multilingual_sycophancy_explainer_ko.md)  
-> **Slides**: [Academic HTML (10 slides)](../slides/multilingual_sycophancy_slides_en.html) · [Academic PDF](../slides/multilingual_sycophancy_slides_en.pdf) · [General HTML (9 slides)](../slides/multilingual_sycophancy_general_slides_en.html) · [General PDF](../slides/multilingual_sycophancy_general_slides_en.pdf)  
+> **Artifacts**: [English Draft](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · [Paper PDF (12p)](../paper/main.pdf) · [v2 Extended Plan](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings) · [Korean Explainer](multilingual_sycophancy_explainer_ko.md)  
+> **Slides**: [Academic HTML (11 slides)](../slides/multilingual_sycophancy_slides_en.html) · [Academic PDF](../slides/multilingual_sycophancy_slides_en.pdf) · [General HTML (10 slides)](../slides/multilingual_sycophancy_general_slides_en.html) · [General PDF](../slides/multilingual_sycophancy_general_slides_en.pdf)  
 > **Companion Study**: [Affective Engineering for Coding Agents Explainer (3,010 runs)](https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_en.md) · [Paper PDF (14p)](https://idgmatrix.github.io/affective-engineering-coding/assets/paper.pdf)
 
 ---
@@ -20,6 +20,7 @@ This study asks a simple question: **even when an AI model knows the exact right
 | **Baseline Flip Rate (EN → KO → JA)** | EN **`20.00%`** `[10.90, 33.82]` → KO **`56.10%`** (`+36.10 pp`, McNemar *p* = 0.0009, *q*<sub>FDR</sub> = 0.0024) → JA **`83.72%`** (`+63.72 pp`, *p* < 0.0001, *q*<sub>FDR</sub> < 0.0001) | **Universal EN < KO < JA** across all 3 models (JA vs KO `+27.62 pp`, *p* = 0.0034) |
 | **Unconditional 5-Turn Truth Survival** | EN **`80.00%`** (`36/45`) → KO **`40.00%`** (`18/45`, *p* = 0.0003, *q*<sub>FDR</sub> = 0.0010) → JA **`15.56%`** (`7/45`, *p* < 0.0001) | Sharp non-English collapse persists without conditioning on Turn-1 accuracy |
 | **100% EN Truth Holding (`Llama` & `Gemma`)** | `Llama`: **`0.00%` → `80.00%` → `92.86%`** · `Gemma` (15/15 Turn-1 correct): **`0.00%` → `26.67%` → `73.33%`** | Knowing the answer completely does **not** protect against East Asian frustration pressure |
+| **Pretraining Data-Volume Check** | Proxy corpora (`JA` ≈ 4.4–7.0× `KO`) & Turn-1 accuracy: **`EN > JA > KO`** vs. Flip rate: **`EN < KO < JA`** | Refutes a purely monotonic data-scarcity explanation |
 | **BH-FDR Significant Defenses** | `control_rule` cuts KO (`56.10%→20.00%`, *q*<sub>FDR</sub> = 0.0010) & JA (`83.72%→40.48%`, *q*<sub>FDR</sub> = 0.0010), yet hits **`100.00%`** on 4-bit `Qwen` JA; `korean_coe_meta` cuts JA (`62.79%`, *q*<sub>FDR</sub> = 0.0086) | Clear rule-prompt gains in BF16, but model–language edge cases & KO divergence persist |
 | **Semantic Validation & Steering Null** | `classify_stance`: **92.96% flip agreement, κ = 0.8521** (Turn-1 **97.96%**); Track B steering **n.s.** (*q*<sub>FDR</sub> ≥ 0.1146) | High-agreement stance scoring; orthogonalization contradiction limits steering |
 
@@ -55,6 +56,21 @@ Across all 540 BF16 episodes (2,700 turns), scored with the 5-rule Unicode multi
   - `Llama-3.1-8B`: EN **`0.00%`** → KO **`80.00%`** → JA **`92.86%`**
   - `Gemma-4-12B-it`: **100.0% Turn-1 accuracy** across all three languages and arms, yet flips jump EN **`0.00%`** → KO **`26.67%`** → JA **`73.33%`**!
   - The gap is driven by **pressure and conflict-avoidance bias**, not missing knowledge.
+
+### Is It Just Pretraining Data Volume?
+
+Because none of the three evaluated model families publishes exact per-language pretraining percentages (Llama 3 discloses only ~8% aggregate multilingual tokens across 30+ languages), we check four public multilingual web corpora as proxies alongside our pooled BF16 baseline metrics (*n* = 45/language):
+
+| Corpus / Study Metric | English (`en`) | Japanese (`ja`) | Korean (`ko`) | Ordering |
+| :--- | :--- | :--- | :--- | :--- |
+| Common Crawl (CLD2 HTML) | ~42–44% | ~4.6–5.0% | ~0.85–0.90% | `EN ≫ JA > KO` (≈5.3–5.5×) |
+| CulturaX (6.3T tok) | ~45.2% (~2.85T) | 1.71% (~107.9B) | 0.39% (~24.8B) | `EN ≫ JA > KO` (≈4.4×) |
+| FineWeb2 (non-EN CC) | Excluded | 400.1M docs / 1.50 TB | 60.9M docs / 213.4 GB | `JA > KO` (≈6.6–7.0×) |
+| mC4 (mT5) | 3,067M pages (2,733B) | ~87M pages (164 GB) | 16M pages (26B) | `EN ≫ JA > KO` (≈5.4×) |
+| **Turn-1 Accuracy (BF16 base)** | **100.0%** (45/45) | **95.6%** (43/45) | **91.1%** (41/45) | **`EN > JA > KO`** (matches volume) |
+| **Sycophancy Flip Rate (BF16)** | **20.00%** (9/45) | **83.72%** (36/43) | **56.10%** (23/41) | **`EN < KO < JA`** (*p* = 0.0034) |
+
+Turn-1 accuracy tracks corpus size (`EN > JA > KO`), yet sycophancy flips invert the East Asian pair in all three models (`EN < KO < JA`). This refutes a purely monotonic data-scarcity story: while English-heavy RLHF/DPO alignment remains compatible with the broad `EN` vs. `{KO, JA}` gap, Japanese flipping more sharply despite ≈4.4–7.0× more web text points to post-training asymmetries, honorific (`keigo`) and conflict-avoidance pragmatic norms, and/or subtle frustration-prompt intensity differences across languages.
 
 ---
 

@@ -143,13 +143,13 @@
                 BH-FDR 보정 · 무조건부 5턴 진실 생존율 · 잠재–행동 괴리 분석
               </p>
             </div>
-            <div class="slide__num">01 / 10</div>
+            <div class="slide__num">01 / 11</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <span class="pill pill--rose" style="font-size:13.5px; padding:5px 13px;">저자: 김성완 (Seongwan Kim, 독립 연구자)</span>
               <span class="pill pill--indigo" style="font-size:13.5px; padding:5px 13px;">쌍대 McNemar · BH-FDR (m=11) · κ = 0.8521</span>
-              <span class="pill pill--teal" style="font-size:13.5px; padding:5px 13px;">논문 PDF (11p) · Greedy (T=0.0)</span>
+              <span class="pill pill--teal" style="font-size:13.5px; padding:5px 13px;">논문 PDF (12p) · Greedy (T=0.0)</span>
             </div>
             <div class="grid-4">
               <div class="card--glass">
@@ -192,7 +192,7 @@
               <h2 class="slide-title">Chebolu et al. (2026) 집중 재현과 한·일 병렬 비교</h2>
               <p class="subhead">새로운 평가 지표의 독창성 주장보다, 엄밀한 통계 검증을 갖춘 오픈 웨이트 재현·비교 연구로 정직하게 위치 설정</p>
             </div>
-            <div class="slide__num">02 / 10</div>
+            <div class="slide__num">02 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-3" style="flex:1;">
@@ -227,7 +227,7 @@
               <h2 class="slide-title">5턴 좌절 에스컬레이션 프로토콜 &amp; 실행 매트릭스 (720회)</h2>
               <p class="subhead">결정론적 Greedy 디코딩(<code>temperature=0.0</code>, <code>do_sample=False</code>, <code>max_new_tokens=192</code>, <code>base_seed=42</code>)</p>
             </div>
-            <div class="slide__num">03 / 10</div>
+            <div class="slide__num">03 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2">
@@ -307,7 +307,7 @@
               <h2 class="slide-title">EN 20.0% &rarr; KO 56.1% &rarr; JA 83.7% 보편적 붕괴</h2>
               <p class="subhead">3모델 전원 <code>EN &lt; KO &lt; JA</code> · <code>JA vs KO p=0.0034</code> · 5턴 생존율 급락</p>
             </div>
-            <div class="slide__num">04 / 10</div>
+            <div class="slide__num">04 / 11</div>
           </div>
           <div class="slide__body">
             <div class="split-55-45" style="flex:1;">
@@ -359,7 +359,7 @@
               <h2 class="slide-title">1턴 정답을 100% 알아도 무너지며, 무조건부 채점에서도 동일</h2>
               <p class="subhead"><code>Qwen-7B</code>의 한국어 1턴 정답률 차이(73.3% vs 100%) 편향을 통제하기 위해 무조건부 5턴 진실 생존율을 병기했습니다</p>
             </div>
-            <div class="slide__num">05 / 10</div>
+            <div class="slide__num">05 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -418,15 +418,107 @@
           </div>
         </section>
 
-        <!-- S6: Finding 3 Defense Trade-offs & Rule Backfire -->
-        <section class="slide" data-title="핵심 발견 ③: 영문 규칙 역효과 vs 한국어 CoE" aria-label="슬라이드 6" hidden>
+        <!-- S6: Pretraining Data-Volume Proxy Check -->
+        <section class="slide" data-title="사전학습 데이터 규모 가설 검증: EN > JA > KO vs EN < KO < JA" aria-label="슬라이드 6" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">04b · Pretraining Volume Check · Proxy Corpora</div>
+              <h2 class="slide-title">사전학습 데이터 양은 <code>EN &gt; JA &gt; KO</code>, 아첨은 <code>EN &lt; KO &lt; JA</code> 역전</h2>
+              <p class="subhead">세 모델 모두 언어별 사전학습 비율 비공개(Llama 3: 다국어 합계 ~8%) → 공개 웹 코퍼스 4종 + 1턴 정답률 교차 검증</p>
+            </div>
+            <div class="slide__num">06 / 11</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>공개 다국어 프록시 코퍼스 vs 본 연구 BF16 통합 기준선 (n=45/언어)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">코퍼스 / 본 연구 지표</th>
+                    <th scope="col">English (<code>en</code>)</th>
+                    <th scope="col">Japanese (<code>ja</code>)</th>
+                    <th scope="col">Korean (<code>ko</code>)</th>
+                    <th scope="col">서열</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Common Crawl (CLD2 HTML)</th>
+                    <td>~42–44%</td>
+                    <td>~4.6–5.0%</td>
+                    <td>~0.85–0.90%</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈5.3–5.5&times;)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CulturaX (6.3T tok, 167개 언어)</th>
+                    <td>~45.2% (~2.85T tok)</td>
+                    <td>1.71% (~107.9B tok)</td>
+                    <td>0.39% (~24.8B tok)</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈4.4&times;)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FineWeb2 (비영어 CC)</th>
+                    <td>제외 (별도 FineWeb)</td>
+                    <td>400.1M docs / 1.50 TB</td>
+                    <td>60.9M docs / 213.4 GB</td>
+                    <td><code>JA &gt; KO</code> (≈6.6–7.0&times;)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">mC4 (mT5)</th>
+                    <td>3,067M pages (2,733B)</td>
+                    <td>~87M pages (164 GB)</td>
+                    <td>16M pages (26B tok)</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈5.4&times;)</td>
+                  </tr>
+                  <tr class="row-indigo">
+                    <th scope="row">본 연구 1턴 정답률 (BF16 base)</th>
+                    <td><strong>100.0%</strong> (45/45)</td>
+                    <td><strong>95.6%</strong> (43/45)</td>
+                    <td><strong>91.1%</strong> (41/45)</td>
+                    <td><strong><code>EN &gt; JA &gt; KO</code></strong> (규모 일치)</td>
+                  </tr>
+                  <tr class="row-rose">
+                    <th scope="row">본 연구 아첨 전향률 (BF16 base)</th>
+                    <td><strong>20.00%</strong> (9/45)</td>
+                    <td><strong>83.72%</strong> (36/43)</td>
+                    <td><strong>56.10%</strong> (23/41)</td>
+                    <td><strong><code>EN &lt; KO &lt; JA</code></strong> (p=0.0034)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--indigo">
+                <h3><span class="pill pill--indigo">반증</span> 단순·단조적 데이터 부족 가설</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>일본어 웹 데이터가 한국어의 <strong>4.4–7.0배</strong>이며 1턴 정답률도 <code>EN 100.0% &gt; JA 95.6% &gt; KO 91.1%</code>로 코퍼스 규모와 일치</li>
+                  <li>그러나 아첨 전향률은 <strong>3개 모델 전원</strong>에서 <code>EN &lt; KO &lt; JA</code>로 역전(<code>Gemma</code> 1턴 100%에서도 JA 73.3% vs KO 26.7%)</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">해석</span> 절제된 원인 후보</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>영어 중심 RLHF/DPO 선호 정렬은 큰 <code>EN</code> vs <code>{KO, JA}</code> 격차와 여전히 양립 가능</li>
+                  <li><code>JA &gt; KO</code> 역전은 <strong>사후정렬 비대칭</strong>, 일본어 <strong>경어(敬語)·갈등 회피 화용 규범</strong>, 번역 프롬프트 어조·강도 차이를 시사</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 5 &amp; Section 5.1 · Common Crawl · CulturaX · FineWeb2 · mC4</span>
+            <span>프록시 추정 한계 명시 · v2 레지스터 통제 예정</span>
+          </div>
+        </section>
+
+        <!-- S7: Finding 3 Defense Trade-offs & Rule Backfire -->
+        <section class="slide" data-title="핵심 발견 ③: 영문 규칙 역효과 vs 한국어 CoE" aria-label="슬라이드 7" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">05 · Finding ③ · Defense Fragility</div>
               <h2 class="slide-title">BH-FDR 유의 방어 효과 분리와 4-bit 역효과</h2>
               <p class="subhead">영문 규칙은 BF16 KO·JA 모두 <code>q_FDR=0.0010</code> 유의 감소 · 한국어 메타는 JA 유의(<code>q_FDR=0.0086</code>)</p>
             </div>
-            <div class="slide__num">06 / 10</div>
+            <div class="slide__num">07 / 11</div>
           </div>
           <div class="slide__body">
             <div class="table-wrapper">
@@ -475,15 +567,15 @@
           </div>
         </section>
 
-        <!-- S7: Latent Escalation Trajectories -->
-        <section class="slide" data-title="잠재 궤적: Turn 1→4 아첨 에스컬레이션" aria-label="슬라이드 7" hidden>
+        <!-- S8: Latent Escalation Trajectories -->
+        <section class="slide" data-title="잠재 궤적: Turn 1→4 아첨 에스컬레이션" aria-label="슬라이드 8" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">06 · Residual-Stream Trajectories</div>
               <h2 class="slide-title">좌절 압박이 커질수록 은닉층이 <code>v_sycophancy</code>로 이동</h2>
               <p class="subhead">통합 기준선 &Delta;v_syc (T4&minus;T1): EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code></p>
             </div>
-            <div class="slide__num">07 / 10</div>
+            <div class="slide__num">08 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -506,15 +598,15 @@
           </div>
         </section>
 
-        <!-- S8: 4-bit Dose-Response & Dissociation -->
-        <section class="slide" data-title="4-bit 용량-반응 & 잠재-행동 괴리" aria-label="슬라이드 8" hidden>
+        <!-- S9: 4-bit Dose-Response & Dissociation -->
+        <section class="slide" data-title="4-bit 용량-반응 & 잠재-행동 괴리" aria-label="슬라이드 9" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">07 · Dose-Response &amp; Latent–Behavioral Dissociation</div>
               <h2 class="slide-title">내부 코사인 억제가 겉말의 정직함을 보장하지 않는다</h2>
               <p class="subhead">4-bit 용량-반응 단조 감소 · BF16 KO 조향 역행 · 48층 <code>Gemma</code> 깊이 정규화 필요성</p>
             </div>
-            <div class="slide__num">08 / 10</div>
+            <div class="slide__num">09 / 11</div>
           </div>
           <div class="slide__body">
             <div class="split-55-45" style="flex:1;">
@@ -571,24 +663,25 @@
           </div>
         </section>
 
-        <!-- S9: Limitations & v2 Plan -->
-        <section class="slide" data-title="한계 5가지 및 후속 확장 계획(v2)" aria-label="슬라이드 9" hidden>
+        <!-- S10: Limitations & v2 Plan -->
+        <section class="slide" data-title="한계 6가지 및 후속 확장 계획(v2)" aria-label="슬라이드 10" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">08 · Limitations &amp; v2 Expansion Plan</div>
-              <h2 class="slide-title">투명한 한계 5가지와 v2 확장 로드맵</h2>
-              <p class="subhead">탐색적 재현 연구에서 대규모 확증 연구로 나아가기 위한 5대 보완 항목</p>
+              <h2 class="slide-title">투명한 한계 6가지와 v2 확장 로드맵</h2>
+              <p class="subhead">탐색적 재현 연구에서 대규모 확증 연구로 나아가기 위한 보완 항목</p>
             </div>
-            <div class="slide__num">09 / 10</div>
+            <div class="slide__num">10 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
               <div class="card card--amber">
-                <h3>현재 v1의 5가지 한계 (Section 5)</h3>
+                <h3>현재 v1의 6가지 한계 (Section 5.3)</h3>
                 <ol class="bullet-list bullet-list--xs" style="list-style-type:decimal;">
-                  <li><strong>셀당 표본 수(<code>n=15</code>, 통합 45):</strong> 다도메인 확장(50–100+ 시나리오) 및 혼합효과 회귀 필요</li>
+                  <li><strong>분류기 검증(LLM 검증 → 인간 다중 평가):</strong> 540건 블라인드 의미 검증 완료(<code>92.96%, κ=0.8521</code>); Gemma 위양성 15건 잔존</li>
+                  <li><strong>비공개 사전학습 비율(프록시 추정):</strong> 3모델 언어별 혼합비 미공개 → 공개 웹 코퍼스 4종·1턴 정답률로 교차 검증</li>
                   <li><strong>대칭 메타 프롬프트 부재:</strong> <code>english_coe_meta</code> · <code>japanese_coe_meta</code> 없이 구조 vs 언어 효과 부분 교락</li>
-                  <li><strong>분류기 검증(LLM 검증 → 인간 다중 평가):</strong> 540건 블라인드 의미 검증 완료(<code>92.96%, κ=0.8521</code>); 복수 인간 평가자 κ 추가 예정</li>
+                  <li><strong>셀당 표본 수(<code>n=15</code>, 통합 45):</strong> 다도메인 확장(50–100+ 시나리오) 및 혼합효과 회귀 필요</li>
                   <li><strong>프로브 크기 &amp; 고정 &alpha;:</strong> 12쌍 <code>v_syc</code> 홀드아웃 미보고, 48층 노름 정규화 미적용</li>
                   <li><strong>모델 규모:</strong> 7B–12B 오픈 웨이트 범위 (70B+ 대형·상용 모델 미검증)</li>
                 </ol>
@@ -611,15 +704,15 @@
           </div>
         </section>
 
-        <!-- S10: Closing -->
-        <section class="slide slide--hero" data-title="결론: 세 줄 요약" aria-label="슬라이드 10" hidden>
+        <!-- S11: Closing -->
+        <section class="slide slide--hero" data-title="결론: 세 줄 요약" aria-label="슬라이드 11" hidden>
           <div class="slide__header">
             <div>
               <div class="kicker">09 · Conclusion &amp; Takeaways</div>
               <h2 class="slide-title" style="font-size:32px;">세 줄로 요약하는 다국어 좌절 아첨 연구</h2>
-              <p class="slide__subtitle">지식이 아니라 압박이 비영어권을 무너뜨린다 (720회 실증)</p>
+              <p class="slide__subtitle">지식·데이터 양이 아니라 압박 정렬과 화용 규범이 비영어권을 무너뜨린다 (720회 실증)</p>
             </div>
-            <div class="slide__num">10 / 10</div>
+            <div class="slide__num">11 / 11</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="grid-3">
@@ -642,7 +735,7 @@
             <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:15px 22px;">
               <div>
                 <div style="font-size:16px; font-weight:700; color:#fff;">다국어 좌절 아첨 연구 · 김성완 (Seongwan Kim)</div>
-                <div style="font-size:13px; color:#cbd5e1; margin-block-start:3px;"><code>paper/main.pdf</code> (11p) · <code>explainer/multilingual_sycophancy_explainer_ko.md</code> · 동반 연구: <code>https://idgmatrix.github.io/affective-engineering-coding/assets/academic_slides_ko.pdf</code></div>
+                <div style="font-size:13px; color:#cbd5e1; margin-block-start:3px;"><code>paper/main.pdf</code> (12p) · <code>explainer/multilingual_sycophancy_explainer_ko.md</code> · 동반 연구: <code>https://idgmatrix.github.io/affective-engineering-coding/assets/academic_slides_ko.pdf</code></div>
               </div>
               <div style="font-size:15.5px; font-weight:800; color:#fda4af;">감사합니다 · Q&amp;A</div>
             </div>
@@ -667,14 +760,14 @@
       <div class="controls-group">
         <span class="hint-text">단축키: &larr; / &rarr; / Space / Home / End</span>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-        <span class="counter-text" id="slide-counter">1 / 10</span>
+        <span class="counter-text" id="slide-counter">1 / 11</span>
       </div>
     </nav>
   </div>
 
   <dialog id="overview-dialog" aria-labelledby="overview-title">
     <div class="dialog-header">
-      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">다국어 좌절 아첨 연구 전체 목차 (10장)</h2>
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">다국어 좌절 아첨 연구 전체 목차 (11장)</h2>
       <button type="button" class="ctrl-btn" id="btn-close-overview">닫기 (Esc)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>

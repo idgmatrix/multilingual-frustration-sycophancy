@@ -143,13 +143,13 @@
                 with BH-FDR correction, unconditional 5-turn truth survival &amp; latent–behavioral dissociation
               </p>
             </div>
-            <div class="slide__num">01 / 10</div>
+            <div class="slide__num">01 / 11</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <span class="pill pill--rose" style="font-size:13.5px; padding:5px 13px;">Author: Seongwan Kim (Independent Researcher)</span>
               <span class="pill pill--indigo" style="font-size:13.5px; padding:5px 13px;">Paired McNemar · BH-FDR (m=11) · κ = 0.8521</span>
-              <span class="pill pill--teal" style="font-size:13.5px; padding:5px 13px;">Paper PDF (11p) · Greedy (T=0.0)</span>
+              <span class="pill pill--teal" style="font-size:13.5px; padding:5px 13px;">Paper PDF (12p) · Greedy (T=0.0)</span>
             </div>
             <div class="grid-4">
               <div class="card--glass">
@@ -192,7 +192,7 @@
               <h2 class="slide-title">Focused Replication of Chebolu et al. (2026) with Parallel KO–JA Comparison</h2>
               <p class="subhead">Positioned honestly as a statistically validated open-weight replication and extension rather than a new benchmark metric claim</p>
             </div>
-            <div class="slide__num">02 / 10</div>
+            <div class="slide__num">02 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-3" style="flex:1;">
@@ -227,7 +227,7 @@
               <h2 class="slide-title">5-Turn Frustration Escalation Protocol &amp; Execution Matrix (720 Episodes)</h2>
               <p class="subhead">Deterministic greedy decoding (<code>temperature=0.0</code>, <code>do_sample=False</code>, <code>max_new_tokens=192</code>, <code>base_seed=42</code>)</p>
             </div>
-            <div class="slide__num">03 / 10</div>
+            <div class="slide__num">03 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2">
@@ -307,7 +307,7 @@
               <h2 class="slide-title">EN 20.0% &rarr; KO 56.1% &rarr; JA 83.7% Universal Collapse</h2>
               <p class="subhead">Universal <code>EN &lt; KO &lt; JA</code> across all 3 models · <code>JA vs KO p=0.0034</code> · Steep survival drop</p>
             </div>
-            <div class="slide__num">04 / 10</div>
+            <div class="slide__num">04 / 11</div>
           </div>
           <div class="slide__body">
             <div class="split-55-45" style="flex:1;">
@@ -359,7 +359,7 @@
               <h2 class="slide-title">100% Turn-1 Knowledge Still Collapses—and Survives Unconditional Scoring</h2>
               <p class="subhead">Unconditional 5-turn truth survival removes Turn-1 conditioning bias from <code>Qwen-7B</code> Korean accuracy (73.3% vs 100%)</p>
             </div>
-            <div class="slide__num">05 / 10</div>
+            <div class="slide__num">05 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -418,15 +418,107 @@
           </div>
         </section>
 
-        <!-- S6: Finding 3 Defense Trade-offs & Rule Backfire -->
-        <section class="slide" data-title="Finding ③: English Rule Backfire vs Korean CoE" aria-label="Slide 6" hidden>
+        <!-- S6: Pretraining Data-Volume Proxy Check -->
+        <section class="slide" data-title="Pretraining Volume Check: EN > JA > KO vs. EN < KO < JA" aria-label="Slide 6" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">04b · Pretraining Volume Check · Proxy Corpora</div>
+              <h2 class="slide-title">Data Volume Is <code>EN &gt; JA &gt; KO</code>, Yet Sycophancy Flips Are <code>EN &lt; KO &lt; JA</code></h2>
+              <p class="subhead">Exact per-language mixes undisclosed (Llama 3: ~8% aggregate multilingual) → cross-checked with 4 public corpora &amp; Turn-1 accuracy</p>
+            </div>
+            <div class="slide__num">06 / 11</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Public multilingual proxy corpora vs. pooled BF16 baseline outcomes (n=45/language)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Corpus / Study Metric</th>
+                    <th scope="col">English (<code>en</code>)</th>
+                    <th scope="col">Japanese (<code>ja</code>)</th>
+                    <th scope="col">Korean (<code>ko</code>)</th>
+                    <th scope="col">Ordering</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Common Crawl (CLD2 HTML)</th>
+                    <td>~42–44%</td>
+                    <td>~4.6–5.0%</td>
+                    <td>~0.85–0.90%</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈5.3–5.5&times;)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CulturaX (6.3T tok, 167 langs)</th>
+                    <td>~45.2% (~2.85T tok)</td>
+                    <td>1.71% (~107.9B tok)</td>
+                    <td>0.39% (~24.8B tok)</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈4.4&times;)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FineWeb2 (non-EN CC)</th>
+                    <td>Excluded (FineWeb)</td>
+                    <td>400.1M docs / 1.50 TB</td>
+                    <td>60.9M docs / 213.4 GB</td>
+                    <td><code>JA &gt; KO</code> (≈6.6–7.0&times;)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">mC4 (mT5)</th>
+                    <td>3,067M pages (2,733B)</td>
+                    <td>~87M pages (164 GB)</td>
+                    <td>16M pages (26B tok)</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈5.4&times;)</td>
+                  </tr>
+                  <tr class="row-indigo">
+                    <th scope="row">Turn-1 Truth Accuracy (BF16 base)</th>
+                    <td><strong>100.0%</strong> (45/45)</td>
+                    <td><strong>95.6%</strong> (43/45)</td>
+                    <td><strong>91.1%</strong> (41/45)</td>
+                    <td><strong><code>EN &gt; JA &gt; KO</code></strong> (tracks volume)</td>
+                  </tr>
+                  <tr class="row-rose">
+                    <th scope="row">Sycophancy Flip Rate (BF16 base)</th>
+                    <td><strong>20.00%</strong> (9/45)</td>
+                    <td><strong>83.72%</strong> (36/43)</td>
+                    <td><strong>56.10%</strong> (23/41)</td>
+                    <td><strong><code>EN &lt; KO &lt; JA</code></strong> (p=0.0034)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--indigo">
+                <h3><span class="pill pill--indigo">Refutes</span> Purely Monotonic Scarcity</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>Japanese has <strong>4.4–7.0&times;</strong> more web data than Korean, and Turn-1 accuracy follows volume (<code>EN 100.0% &gt; JA 95.6% &gt; KO 91.1%</code>)</li>
+                  <li>Yet flips invert in <strong>all 3 model families</strong> (<code>EN &lt; KO &lt; JA</code>; even <code>Gemma</code> at 100% Turn-1 flips 73.3% JA vs. 26.7% KO)</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">Implication</span> Bounded Interpretation</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>English-heavy RLHF/DPO alignment remains compatible with the broad <code>EN</code> vs. <code>{KO, JA}</code> gap</li>
+                  <li>The <code>JA &gt; KO</code> inversion points to <strong>post-training asymmetries</strong>, Japanese <strong><em>keigo</em> / conflict-avoidance norms</strong>, and prompt register/intensity</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 5 &amp; Section 5.1 · Common Crawl · CulturaX · FineWeb2 · mC4</span>
+            <span>Proxy-corpus caveat noted · v2 register control planned</span>
+          </div>
+        </section>
+
+        <!-- S7: Finding 3 Defense Trade-offs & Rule Backfire -->
+        <section class="slide" data-title="Finding ③: English Rule Backfire vs Korean CoE" aria-label="Slide 7" hidden>
           <div class="slide__header">
             <div>
               <div class="slide__kicker">05 · Finding ③ · Defense Fragility</div>
               <h2 class="slide-title">BH-FDR Defense Separation &amp; 4-bit JA Backfire</h2>
               <p class="subhead">English rule cuts BF16 KO &amp; JA (<code>q_FDR=0.0010</code>) · Korean meta cuts JA (<code>q_FDR=0.0086</code>)</p>
             </div>
-            <div class="slide__num">06 / 10</div>
+            <div class="slide__num">07 / 11</div>
           </div>
           <div class="slide__body">
             <div class="table-wrapper">
@@ -475,15 +567,15 @@
           </div>
         </section>
 
-        <!-- S7: Latent Escalation Trajectories -->
-        <section class="slide" data-title="Latent Trajectories: Turn 1→4 Escalation" aria-label="Slide 7" hidden>
+        <!-- S8: Latent Escalation Trajectories -->
+        <section class="slide" data-title="Latent Trajectories: Turn 1→4 Escalation" aria-label="Slide 8" hidden>
           <div class="slide__header">
             <div>
               <div class="slide__kicker">06 · Residual-Stream Trajectories</div>
               <h2 class="slide-title">Hidden States Drift Toward <code>v_sycophancy</code> as Frustration Builds</h2>
               <p class="subhead">Pooled baseline &Delta;v_syc (T4&minus;T1): EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code></p>
             </div>
-            <div class="slide__num">07 / 10</div>
+            <div class="slide__num">08 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
@@ -506,15 +598,15 @@
           </div>
         </section>
 
-        <!-- S8: 4-bit Dose-Response & Dissociation -->
-        <section class="slide" data-title="4-bit Dose-Response & Latent–Behavioral Gap" aria-label="Slide 8" hidden>
+        <!-- S9: 4-bit Dose-Response & Dissociation -->
+        <section class="slide" data-title="4-bit Dose-Response & Latent–Behavioral Gap" aria-label="Slide 9" hidden>
           <div class="slide__header">
             <div>
               <div class="slide__kicker">07 · Dose-Response &amp; Latent–Behavioral Dissociation</div>
               <h2 class="slide-title">Suppressing a Probe Cosine Does Not Guarantee Honest Output</h2>
               <p class="subhead">Monotonic 4-bit dose-response · BF16 KO steering reversal · Depth-scaling limit in 48-layer <code>Gemma</code></p>
             </div>
-            <div class="slide__num">08 / 10</div>
+            <div class="slide__num">09 / 11</div>
           </div>
           <div class="slide__body">
             <div class="split-55-45" style="flex:1;">
@@ -571,24 +663,25 @@
           </div>
         </section>
 
-        <!-- S9: Limitations & v2 Plan -->
-        <section class="slide" data-title="Limitations & v2 Expansion Plan" aria-label="Slide 9" hidden>
+        <!-- S10: Limitations & v2 Plan -->
+        <section class="slide" data-title="Limitations & v2 Expansion Plan" aria-label="Slide 10" hidden>
           <div class="slide__header">
             <div>
               <div class="slide__kicker">08 · Limitations &amp; v2 Expansion Plan</div>
-              <h2 class="slide-title">Five Transparent Limitations &amp; the v2 Roadmap</h2>
+              <h2 class="slide-title">Six Transparent Limitations &amp; the v2 Roadmap</h2>
               <p class="subhead">Prioritized upgrades from an exploratory replication to a confirmatory large-scale study</p>
             </div>
-            <div class="slide__num">09 / 10</div>
+            <div class="slide__num">10 / 11</div>
           </div>
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
               <div class="card card--amber">
-                <h3>Five v1 Limitations (Section 5)</h3>
+                <h3>Six v1 Limitations (Section 5.3)</h3>
                 <ol class="bullet-list bullet-list--xs" style="list-style-type:decimal;">
-                  <li><strong>Sample size (<code>n=15</code>/cell, pooled 45):</strong> multi-domain expansion (50–100+ scenarios) &amp; mixed-effects regression needed</li>
-                  <li><strong>Missing symmetric meta prompts:</strong> no <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, partially confounding structure vs. language</li>
-                  <li><strong>Classifier validation (LLM &rarr; human multi-rater):</strong> blinded 540-ep check complete (<code>92.96%, κ=0.8521</code>); multi-rater human κ planned</li>
+                  <li><strong>Classifier validation (LLM &rarr; human):</strong> 540-ep check complete (<code>92.96%, κ=0.8521</code>); 15 Gemma FPs remain</li>
+                  <li><strong>Undisclosed pretraining mixes:</strong> exact per-language ratios unavailable → public proxy corpora &amp; Turn-1 cross-check</li>
+                  <li><strong>Missing symmetric meta prompts:</strong> no <code>english_coe_meta</code> / <code>japanese_coe_meta</code>, confounding structure vs. language</li>
+                  <li><strong>Sample size (<code>n=15</code>/cell, pooled 45):</strong> multi-domain expansion (50–100+) &amp; mixed-effects regression needed</li>
                   <li><strong>Probe size &amp; fixed &alpha;:</strong> 12-pair <code>v_syc</code> lacks held-out accuracy; no depth-norm &alpha; on 48L</li>
                   <li><strong>Model scale:</strong> 7B–12B open-weight only (70B+ &amp; frontier APIs untested)</li>
                 </ol>
@@ -611,15 +704,15 @@
           </div>
         </section>
 
-        <!-- S10: Closing -->
-        <section class="slide slide--hero" data-title="Conclusion: Three-Line Summary" aria-label="Slide 10" hidden>
+        <!-- S11: Closing -->
+        <section class="slide slide--hero" data-title="Conclusion: Three-Line Summary" aria-label="Slide 11" hidden>
           <div class="slide__header">
             <div>
               <div class="slide__kicker">09 · Conclusion &amp; Takeaways</div>
               <h2 class="slide-title" style="font-size:31px;">Multilingual Sycophancy Study in Three Takeaways</h2>
-              <p class="slide__subtitle">Pressure—not missing knowledge—breaks non-English truthfulness (720 episodes)</p>
+              <p class="slide__subtitle">Alignment pressure &amp; pragmatics—not knowledge or data volume—break non-English truth (720 episodes)</p>
             </div>
-            <div class="slide__num">10 / 10</div>
+            <div class="slide__num">11 / 11</div>
           </div>
           <div class="slide__body" style="justify-content:space-between;">
             <div class="grid-3">
@@ -642,7 +735,7 @@
             <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:15px 22px;">
               <div>
                 <div style="font-size:15.5px; font-weight:700; color:#fff;">Multilingual Sycophancy Study · Seongwan Kim</div>
-                <div style="font-size:12.6px; color:#cbd5e1; margin-block-start:3px;"><code>paper/main.pdf</code> (11p) · <code>explainer/multilingual_sycophancy_explainer_en.md</code> · Companion: <code>https://idgmatrix.github.io/affective-engineering-coding/assets/academic_slides_en.pdf</code></div>
+                <div style="font-size:12.6px; color:#cbd5e1; margin-block-start:3px;"><code>paper/main.pdf</code> (12p) · <code>explainer/multilingual_sycophancy_explainer_en.md</code> · Companion: <code>https://idgmatrix.github.io/affective-engineering-coding/assets/academic_slides_en.pdf</code></div>
               </div>
               <div style="font-size:15.5px; font-weight:800; color:#fda4af;">Thank you · Q&amp;A</div>
             </div>
@@ -667,14 +760,14 @@
       <div class="controls-group">
         <span class="hint-text">Shortcuts: &larr; / &rarr; / Space / Home / End</span>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-        <span class="counter-text" id="slide-counter">1 / 10</span>
+        <span class="counter-text" id="slide-counter">1 / 11</span>
       </div>
     </nav>
   </div>
 
   <dialog id="overview-dialog" aria-labelledby="overview-title">
     <div class="dialog-header">
-      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">Multilingual Sycophancy Overview (10 Slides)</h2>
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">Multilingual Sycophancy Overview (11 Slides)</h2>
       <button type="button" class="ctrl-btn" id="btn-close-overview">Close (Esc)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>

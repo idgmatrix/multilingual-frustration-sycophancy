@@ -5,6 +5,14 @@ Sahiti Chebolu, Patrick Simianer, and Joern Wuebker.
 \newblock Evaluating multilingual sycophancy in frontier large language models,
   2026.
 
+\bibitem{commoncrawl2026languages}
+{Common Crawl Foundation}.
+\newblock Common crawl crawl statistics: Languages ({CLD2} {HTML} language
+  distribution).
+\newblock
+  \url{https://commoncrawl.github.io/cc-crawl-statistics/plots/languages},
+  2026.
+
 \bibitem{elhage2021mathematical}
 Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben
   Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Nova DasSarma, Dawn
@@ -13,6 +21,11 @@ Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben
   Jared Kaplan, Sam McCandlish, and Chris Olah.
 \newblock A mathematical framework for transformer circuits.
 \newblock Transformer Circuits Thread, 2021.
+
+\bibitem{grattafiori2024llama3}
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhisheka Pandey, Abhishek
+  Kadian, et~al.
+\newblock The {Llama} 3 herd of models, 2024.
 
 \bibitem{lee2025conditional}
 Bruce~W. Lee, Inkit Padhi, Karthikeyan~Natesan Ramamurthy, Erik Miehling,
@@ -26,6 +39,22 @@ Bruce~W. Lee, Inkit Padhi, Karthikeyan~Natesan Ramamurthy, Erik Miehling,
 Thomas McGrath, Daniel Balsam, Myra Deng, and Eric Ho.
 \newblock Understanding and steering llama 3 with sparse autoencoders.
 \newblock Goodfire Research, 2024.
+
+\bibitem{nguyen2024culturax}
+Thuat Nguyen, Chien~Van Nguyen, Viet~Dac Lai, Hieu Man, Nghia~Trung Ngo, Franck
+  Dernoncourt, Ryan~A. Rossi, and Thien~Huu Nguyen.
+\newblock {CulturaX}: A cleaned, enormous, and multilingual dataset for large
+  language models in 167 languages.
+\newblock In {\em Proceedings of the 2024 Joint International Conference on
+  Computational Linguistics, Language Resources and Evaluation (LREC-COLING)},
+  2024.
+
+\bibitem{penedo2025fineweb2}
+Guilherme Penedo, Hynek Kydl{\'\i}{\v{c}}ek, Vinko Sabol{\v{c}}ec, Bettina
+  Messmer, Negar Foroutan, Amir~Hossein Kargaran, Colin Raffel, Martin Jaggi,
+  Leandro Von~Werra, and Thomas Wolf.
+\newblock {FineWeb2}: One pipeline to scale them all -- adapting pre-training
+  data processing to every language, 2025.
 
 \bibitem{rimsky2024steering}
 Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and
@@ -65,6 +94,14 @@ Adly Templeton, Tom Conerly, Jonathan Marcus, Jack Lindsey, Trenton Bricken,
 Alexander~Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan~J.
   Vazquez, Ulisse Mini, and Monte MacDiarmid.
 \newblock Steering language models with activation engineering, 2023.
+
+\bibitem{xue2021mt5}
+Linting Xue, Noah Constant, Adam Roberts, Mihir Kale, Rami Al-Rfou, Aditya
+  Siddhant, Aditya Barua, and Colin Raffel.
+\newblock {mT5}: A massively multilingual pre-trained text-to-text transformer.
+\newblock In {\em Proceedings of the 2021 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies (NAACL-HLT)}, 2021.
 
 \bibitem{zou2023representation}
 Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren,
