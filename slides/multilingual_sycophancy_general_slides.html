@@ -498,13 +498,13 @@
             <div class="grid-2" style="flex:1;">
               <div class="card card--indigo">
                 <span class="tag tag--indigo" style="align-self:flex-start;">관찰 1 · 뇌 속 경보음</span>
-                <h3 class="card__title">턴이 지날수록 아첨 신호 상승</h3>
-                <p class="card__text">사용자가 답답함을 쏟는 Turn 4로 갈수록, AI 머릿속 신호가 <strong>아첨 방향</strong>으로 꾸준히 기울어지는 것을 수치로 포착했습니다(EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code>).</p>
+                <h3 class="card__title">턴 4에서 아첨 신호 상승</h3>
+                <p class="card__text">사용자가 답답함을 쏟는 Turn 4 종단에서, AI 머릿속 신호가 <strong>아첨 방향</strong>으로 기울어지는 것을 포착했습니다(EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code>; <code>Gemma</code>는 Turn 3 이후 비단조).</p>
               </div>
               <div class="card card--amber">
                 <span class="tag tag--amber" style="align-self:flex-start;">관찰 2 · 뇌파 조종의 한계</span>
                 <h3 class="card__title">통계적으로 유의한 개선 없음</h3>
-                <p class="card__text">한국어 평정 신호를 직접 주입한 결과 어떤 언어에서도 유의한 아첨 감소가 없었습니다(<code>q_FDR &ge; 0.1146</code>, KO <strong>56% &rarr; 59%</strong>). 깊은 모델(48층 <code>Gemma</code>)엔 세기 보정도 필요합니다.</p>
+                <p class="card__text">아첨 성분을 직교 제거한 벡터를 동일 층에 넣은 결과 어떤 언어에서도 유의한 감소가 없었습니다(<code>q_FDR &ge; 0.1146</code>, KO <strong>56% &rarr; 59%</strong>). 비직교화·하류 프로빙·노름 보정이 필요합니다.</p>
               </div>
             </div>
             <div class="banner banner--rose">

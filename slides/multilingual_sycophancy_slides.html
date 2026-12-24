@@ -44,14 +44,14 @@
     .slide--hero { background-color: #1b1026; background-image: var(--bg-hero); color: var(--ink-light); justify-content: space-between; }
     .slide__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-block-end: 12px; border-block-end: 2px solid var(--border); padding-block-end: 9px; flex-shrink: 0; }
     .slide--hero .slide__header { border-block-end-color: rgba(203,213,225,0.22); }
-    .slide__kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rose); margin-block-end: 3px; }
-    .slide--hero .slide__kicker { color: #fda4af; }
+    .slide__kicker, .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rose); margin-block-end: 3px; }
+    .slide--hero .slide__kicker, .slide--hero .kicker { color: #fda4af; }
     h1, h2, h3, p, ul, ol { margin-block: 0; }
     h1.hero-title { font-size: 40px; line-height: 1.18; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
     h2.slide-title { font-size: 25.5px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; }
     .slide--hero h2.slide-title { color: #fff; }
-    .slide__subtitle { margin-block-start: 4px; font-size: 14px; color: var(--ink-muted); font-weight: 500; }
-    .slide--hero .slide__subtitle { color: var(--ink-light-sub); }
+    .slide__subtitle, .subhead { margin-block-start: 4px; font-size: 14px; color: var(--ink-muted); font-weight: 500; }
+    .slide--hero .slide__subtitle, .slide--hero .subhead { color: var(--ink-light-sub); }
     .slide__num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-muted); background: var(--bg-muted); padding: 5px 11px; border-radius: 999px; flex-shrink: 0; }
     .slide--hero .slide__num { background: rgba(255,255,255,0.12); color: #f1f5f9; }
     .slide__body { flex: 1; display: flex; flex-direction: column; gap: 11px; min-block-size: 0; }
@@ -466,9 +466,9 @@
                   <tr>
                     <th scope="row">mC4 (mT5)</th>
                     <td>3,067M pages (2,733B)</td>
-                    <td>~87M pages (164 GB)</td>
+                    <td>87M pages (164B tok)</td>
                     <td>16M pages (26B tok)</td>
-                    <td><code>EN ≫ JA &gt; KO</code> (≈5.4&times;)</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈5.4–6.3&times;)</td>
                   </tr>
                   <tr class="row-indigo">
                     <th scope="row">본 연구 1턴 정답률 (BF16 base)</th>
@@ -580,21 +580,21 @@
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
               <figure class="chart-card">
-                <img src="../paper/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it 한국어 Turn 1~4 v_sycophancy 궤적" style="max-block-size:290px;">
+                <img src="../paper/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it 한국어 Turn 1~5 v_sycophancy 궤적" style="max-block-size:290px;">
                 <figcaption>(a) <code>Gemma-4-12B-it</code> 한국어: <code>korean_coe_meta</code>가 Turn 4 <code>v_syc</code> 최저(<strong><code>-0.2311</code></strong>) 및 <code>26.67% &rarr; 6.67%</code></figcaption>
               </figure>
               <figure class="chart-card">
-                <img src="../paper/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B 일본어 Turn 1~4 v_sycophancy 궤적" style="max-block-size:290px;">
+                <img src="../paper/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B 일본어 Turn 1~5 v_sycophancy 궤적" style="max-block-size:290px;">
                 <figcaption>(b) <code>Llama-3.1-8B</code> 일본어: <code>control_rule</code>이 Turn 4 <code>v_syc</code>(<strong><code>+0.0930</code></strong>) 및 전향률(<code>92.86% &rarr; 14.29%</code>) 최저</figcaption>
               </figure>
             </div>
             <div class="quote-box--teal quote-box">
-              <strong>아키텍처별 드리프트 패턴:</strong> 범용 모델인 <code>Llama-3.1-8B</code>(<code>+0.0507 ~ +0.1097</code>)와 <code>Gemma-4-12B-it</code>(<code>+0.0149 ~ +0.0290</code>)는 3언어 전원 양(+)으로 단조 상승한 반면, 코드 특화 <code>Qwen2.5-Coder-7B</code>는 한국어(<code>+0.0015</code>)에서만 미세 양의 이동을 보였습니다.
+              <strong>아키텍처별 드리프트 패턴:</strong> 범용 모델인 <code>Llama-3.1-8B</code>(<code>+0.0507 ~ +0.1097</code>)와 <code>Gemma-4-12B-it</code>(<code>+0.0149 ~ +0.0290</code>)는 3언어 전원 Turn 1&rarr;Turn 4 종단에서 양(+) 이동(단, <code>Gemma</code>는 Turn 3 이후 비단조)을 보인 반면, 코드 특화 <code>Qwen2.5-Coder-7B</code>는 한국어(<code>+0.0015</code>)에서만 미세 양(+) 이동을 보였습니다.
             </div>
           </div>
           <div class="slide__footer">
             <span>Figure 2 · paper/main.pdf</span>
-            <span>Turn 1 &rarr; Turn 4 잔차 스트림 코사인 추적</span>
+            <span>Turn 1 &rarr; Turn 5 잔차 스트림 코사인 궤적 (표는 T1&rarr;T4 종단)</span>
           </div>
         </section>
 
@@ -641,14 +641,14 @@
               </div>
               <div class="col-stack">
                 <div class="card card--amber" style="flex:1; justify-content:center;">
-                  <h3>48층 <code>Gemma-4-12B-it</code> 깊이 보정 한계</h3>
-                  <p style="font-size:13px; line-height:1.48; color:var(--ink-body);">28~32층과 동일한 고정 <code>&alpha;=2.5</code>를 48층 <code>Gemma</code>에 주입하자 3언어 모두 Turn 4 <code>v_syc</code>가 미세하게 양(+)으로 표류했습니다:</p>
+                  <h3>직교화 모순 &amp; 동일 층 노름 팽창</h3>
+                  <p style="font-size:12.8px; line-height:1.46; color:var(--ink-body);"><code>v_syc</code> 직교화로 반아첨 분산(L28 최대 <strong>~55.8%</strong>)이 제거된 벡터를 동일 층(<code>probe=30</code>)에 주입하면 <code>&langle;h'_l, v_syc&rangle;</code>는 고정된 채 <strong><code>‖h'_l‖<sub>2</sub></code>만 팽창</strong>해, <code>&alpha;</code>와 무관하게 음의 코사인이 0 쪽으로 수축합니다:</p>
                   <ul class="bullet-list bullet-list--xs">
                     <li><code>en</code>: <code>-0.2309 &rarr; -0.2285</code></li>
                     <li><code>ko</code>: <code>-0.2267 &rarr; -0.2264</code></li>
                     <li><code>ja</code>: <code>-0.2297 &rarr; -0.2281</code></li>
                   </ul>
-                  <p style="font-size:12.6px; color:var(--amber); font-weight:700;">&rarr; 잔차 노름 <code>‖h_l‖</code> 및 층 깊이 정규화 &alpha; 필수</p>
+                  <p style="font-size:12.4px; color:var(--amber); font-weight:700;">&rarr; 비직교화(또는 <code>-v_syc</code>) + 하류 층 프로빙 + 노름 정규화 &alpha; 필수</p>
                 </div>
                 <div class="card card--teal">
                   <h3>정성 감사 권고</h3>
@@ -692,7 +692,7 @@
                   <li><strong>다중 도메인 표본 확대:</strong> 시나리오 수 확대 + 70B+ 모델 포함</li>
                   <li><strong>대칭 3언어 메타 프롬프트:</strong> EN/KO/JA 각각 규칙 vs 메타 성찰 2&times;3 설계</li>
                   <li><strong>말투(Register) 통제:</strong> <em>존댓말/케이고</em> vs <em>반말/보통체</em> 분리 검증</li>
-                  <li><strong>신뢰도 감사:</strong> Cohen's &kappa; 측정 및 노름 정규화 &alpha; 스윕</li>
+                  <li><strong>신뢰도 감사 &amp; 조향 개선:</strong> <strong>복수 인간 평가자</strong> Cohen's &kappa; 검증 + 비직교화·하류 프로빙·노름 정규화 &alpha; 스윕</li>
                   <li><strong>잠재 프로브 고도화:</strong> 50쌍 확장 + 홀드아웃 분류 정확도 보고</li>
                 </ul>
               </div>
@@ -710,7 +710,7 @@
             <div>
               <div class="kicker">09 · Conclusion &amp; Takeaways</div>
               <h2 class="slide-title" style="font-size:32px;">세 줄로 요약하는 다국어 좌절 아첨 연구</h2>
-              <p class="slide__subtitle">지식·데이터 양이 아니라 압박 정렬과 화용 규범이 비영어권을 무너뜨린다 (720회 실증)</p>
+              <p class="slide__subtitle">지식이나 단순·단조적 데이터 양 부족이 아니라 압박 정렬과 화용 규범이 비영어권을 무너뜨린다 (720회 실증)</p>
             </div>
             <div class="slide__num">11 / 11</div>
           </div>
@@ -729,7 +729,7 @@
               <div class="card--glass">
                 <h3>Takeaway 03 · 검증 &amp; 조향</h3>
                 <div class="kpi-value" style="font-size:21px; color:#5eead4;">κ=0.8521 · 조향 비유의</div>
-                <p class="kpi-desc">5규칙 유니코드 분류기 의미 검증 완료. Track B 조향은 직교화 모순으로 전 언어 비유의(q_FDR&ge;0.1146).</p>
+                <p class="kpi-desc">5규칙 유니코드 분류기 의미 검증 완료(<strong>92.96%</strong>). Track B 조향은 직교화 모순으로 전 언어 비유의(q_FDR&ge;0.1146).</p>
               </div>
             </div>
             <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:15px 22px;">

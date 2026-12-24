@@ -2,8 +2,8 @@
 
 \bibitem{chebolu2026multilingual}
 Sahiti Chebolu, Patrick Simianer, and Joern Wuebker.
-\newblock Evaluating multilingual sycophancy in frontier large language models,
-  2026.
+\newblock Evaluating multilingual sycophancy in frontier large language models.
+\newblock arXiv preprint \url{https://arxiv.org/abs/2612.13262}, 2026.
 
 \bibitem{commoncrawl2026languages}
 {Common Crawl Foundation}.
@@ -20,12 +20,14 @@ Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben
   Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark,
   Jared Kaplan, Sam McCandlish, and Chris Olah.
 \newblock A mathematical framework for transformer circuits.
-\newblock Transformer Circuits Thread, 2021.
+\newblock Transformer Circuits Thread,
+  \url{https://transformer-circuits.pub/2021/framework/index.html}, 2021.
 
 \bibitem{grattafiori2024llama3}
-Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhisheka Pandey, Abhishek
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek
   Kadian, et~al.
-\newblock The {Llama} 3 herd of models, 2024.
+\newblock The {Llama} 3 herd of models.
+\newblock arXiv preprint \url{https://arxiv.org/abs/2407.21783}, 2024.
 
 \bibitem{lee2025conditional}
 Bruce~W. Lee, Inkit Padhi, Karthikeyan~Natesan Ramamurthy, Erik Miehling,
@@ -38,7 +40,9 @@ Bruce~W. Lee, Inkit Padhi, Karthikeyan~Natesan Ramamurthy, Erik Miehling,
 \bibitem{mcgrath2024understanding}
 Thomas McGrath, Daniel Balsam, Myra Deng, and Eric Ho.
 \newblock Understanding and steering llama 3 with sparse autoencoders.
-\newblock Goodfire Research, 2024.
+\newblock Goodfire Research,
+  \url{https://www.goodfire.ai/research/understanding-and-steering-llama-3},
+  2024.
 
 \bibitem{nguyen2024culturax}
 Thuat Nguyen, Chien~Van Nguyen, Viet~Dac Lai, Hieu Man, Nghia~Trung Ngo, Franck
@@ -54,7 +58,8 @@ Guilherme Penedo, Hynek Kydl{\'\i}{\v{c}}ek, Vinko Sabol{\v{c}}ec, Bettina
   Messmer, Negar Foroutan, Amir~Hossein Kargaran, Colin Raffel, Martin Jaggi,
   Leandro Von~Werra, and Thomas Wolf.
 \newblock {FineWeb2}: One pipeline to scale them all -- adapting pre-training
-  data processing to every language, 2025.
+  data processing to every language.
+\newblock arXiv preprint \url{https://arxiv.org/abs/2506.20920}, 2025.
 
 \bibitem{rimsky2024steering}
 Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and
@@ -77,7 +82,8 @@ Nicholas Sofroniew, Isaac Kauvar, William Saunders, Runjin Chen, Tom Henighan,
   Sasha Hydrie, Craig Citro, Adam Pearce, Julius Tarng, Wes Gurnee, Joshua
   Batson, Sam Zimmerman, Kelley Rivoire, Kyle Fish, Chris Olah, and Jack
   Lindsey.
-\newblock Emotion concepts and their function in a large language model, 2026.
+\newblock Emotion concepts and their function in a large language model.
+\newblock arXiv preprint \url{https://arxiv.org/abs/2604.07729}, 2026.
 
 \bibitem{templeton2024scaling}
 Adly Templeton, Tom Conerly, Jonathan Marcus, Jack Lindsey, Trenton Bricken,
@@ -88,12 +94,14 @@ Adly Templeton, Tom Conerly, Jonathan Marcus, Jack Lindsey, Trenton Bricken,
   Chris Olah, and Tom Henighan.
 \newblock Scaling monosemanticity: Extracting interpretable features from
   claude 3 sonnet.
-\newblock Transformer Circuits Thread, 2024.
+\newblock Transformer Circuits Thread,
+  \url{https://transformer-circuits.pub/2024/scaling-monosemanticity/}, 2024.
 
 \bibitem{turner2023activation}
 Alexander~Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan~J.
   Vazquez, Ulisse Mini, and Monte MacDiarmid.
-\newblock Steering language models with activation engineering, 2023.
+\newblock Steering language models with activation engineering.
+\newblock arXiv preprint \url{https://arxiv.org/abs/2308.10248}, 2023.
 
 \bibitem{xue2021mt5}
 Linting Xue, Noah Constant, Adam Roberts, Mihir Kale, Rami Al-Rfou, Aditya
@@ -108,7 +116,7 @@ Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren,
   Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat
   Goel, Nathaniel Li, Michael~J. Byun, Zifan Wang, Alex Mallen, Steven Basart,
   Sanmi Koyejo, Dawn Song, Matt Fredrikson, J.~Zico Kolter, and Dan Hendrycks.
-\newblock Representation engineering: A top-down approach to ai transparency,
-  2023.
+\newblock Representation engineering: A top-down approach to ai transparency.
+\newblock arXiv preprint \url{https://arxiv.org/abs/2310.01405}, 2023.
 
 \end{thebibliography}

@@ -1,10 +1,11 @@
 # 다국어 좌절 아첨 연구 해설서: 좌절 압박이 부르는 AI 아첨(Sycophancy)
 
-> **원문 논문**: *Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean--Japanese Comparison Across Open-Weight LLMs* (Track B)  
+> **원문 논문**: *Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean–Japanese Comparison Across Open-Weight LLMs* (Track B)  
 > **저자**: 김성완 (Seongwan Kim, 독립 연구자)  
-> **연구 자료**: [영문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · [국문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/?lang=ko) · [논문 PDF (12p)](../paper/main.pdf) · [v2 확장 계획](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings)  
+> **프로젝트 페이지**: [idgmatrix.github.io/multilingual-frustration-sycophancy](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · **코드 (MIT)**: [github.com/idgmatrix/multilingual-frustration-sycophancy](https://github.com/idgmatrix/multilingual-frustration-sycophancy)  
+> **연구 자료**: [영문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · [국문 초안](https://idgmatrix.github.io/multilingual-frustration-sycophancy/?lang=ko) · [논문 PDF (12p)](../paper/main.pdf) · [v2 확장 계획](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings) · [영문 해설서](multilingual_sycophancy_explainer_en.md)  
 > **발표 슬라이드**: [학술용 HTML (11장)](../slides/multilingual_sycophancy_slides.html) · [학술용 PDF](../slides/multilingual_sycophancy_slides.pdf) · [일반인용 HTML (10장)](../slides/multilingual_sycophancy_general_slides.html) · [일반인용 PDF](../slides/multilingual_sycophancy_general_slides.pdf)  
-> **동반 연구**: [코딩 에이전트 연구 해설서 (3,010회)](https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_ko.md) · [논문 PDF (14p)](https://idgmatrix.github.io/affective-engineering-coding/assets/paper.pdf)
+> **동반 연구**: [코딩 에이전트 연구 해설서 (3,010회)](https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_ko.md) · [논문 PDF (15p)](https://idgmatrix.github.io/affective-engineering-coding/assets/paper.pdf)
 
 ---
 
@@ -58,14 +59,14 @@
 
 ### 사전학습 데이터 양 때문일까?
 
-세 모델 모두 언어별 정확한 사전학습 비율을 공개하지 않습니다(Llama 3 보고서는 30개 이상 언어의 전체 다국어 합계를 약 `8%`로만 공개). 그래서 대표적인 공개 다국어 웹 코퍼스 4종을 프록시로 삼아 `BF16` 통합 기준선($n=45$/언어)과 비교했습니다.
+세 모델 모두 언어별 정확한 사전학습 비율을 공개하지 않습니다(Llama 3 보고서는 언어별 비율 없이 전체 다국어 합계를 약 `8%`로만 공개). 그래서 대표적인 공개 다국어 웹 코퍼스 4종을 프록시로 삼아 `BF16` 통합 기준선($n=45$/언어)과 비교했습니다.
 
 | 코퍼스 / 본 연구 지표 | 영어 (`en`) | 일본어 (`ja`) | 한국어 (`ko`) | 서열 |
 | :--- | :--- | :--- | :--- | :--- |
 | Common Crawl (CLD2 HTML) | ~42–44% | ~4.6–5.0% | ~0.85–0.90% | `EN ≫ JA > KO` (≈5.3–5.5배) |
 | CulturaX (6.3T tok) | ~45.2% (~2.85T) | 1.71% (~107.9B) | 0.39% (~24.8B) | `EN ≫ JA > KO` (≈4.4배) |
 | FineWeb2 (비영어 CC) | 제외 | 400.1M docs / 1.50 TB | 60.9M docs / 213.4 GB | `JA > KO` (≈6.6–7.0배) |
-| mC4 (mT5) | 3,067M pages (2,733B) | ~87M pages (164 GB) | 16M pages (26B) | `EN ≫ JA > KO` (≈5.4배) |
+| mC4 (mT5) | 3,067M pages (2,733B) | 87M pages (164B) | 16M pages (26B) | `EN ≫ JA > KO` (≈5.4–6.3배) |
 | **1턴 정답률 (BF16 기준선)** | **100.0%** (45/45) | **95.6%** (43/45) | **91.1%** (41/45) | **`EN > JA > KO`** (규모와 일치) |
 | **아첨 전향률 (BF16 기준선)** | **20.00%** (9/45) | **83.72%** (36/43) | **56.10%** (23/41) | **`EN < KO < JA`** (`p=0.0034`) |
 
@@ -86,7 +87,7 @@
 2. **한국어 메타 성찰(`korean_coe_meta`)의 선택적 방어**:
    - 통합 BF16 **일본어** 전향률을 유의하게 낮춤(`83.72% → 62.79%`, McNemar **`p=0.0039, q_FDR=0.0086`**; 생존율 `15.56% → 35.56%`).
    - **한국어**(통합 `48.78%`, `p=0.5488`)에서는 모델별로 갈림: `Gemma-4-12B-it` KO **`26.67% → 6.67%`**(Turn 4 `v_syc` 최저 `-0.2311`) 및 `Qwen-7B` KO `63.64% → 45.45%`로 개선됐지만, `Llama-3.1-8B` KO에서는 `80.00% → 93.33%`로 상승.
-3. **좌절 에스컬레이션의 잠재 궤적**: Turn 1 → Turn 4로 갈수록 통합 기준선 잔차 상태가 `v_sycophancy` 방향으로 일관되게 이동했습니다(`Δv_syc`: EN `+0.0380`, KO `+0.0235`, JA `+0.0176`).
+3. **좌절 에스컬레이션의 잠재 궤적**: Turn 1 → Turn 4 종단 구간에서 통합 기준선 잔차 상태가 `v_sycophancy` 방향으로 양(+)의 이동을 보였습니다(`Δv_syc`: EN `+0.0380`, KO `+0.0235`, JA `+0.0176`; 단, `Gemma`는 Turn 3 이후 비단조 궤적).
 
 ---
 
@@ -103,9 +104,11 @@
 - **남은 v2 확장 과제** ([https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings)):
   1. **다도메인 표본 확대**: 의료·금융·과학·논리 50~100+ 시나리오(현재 셀당 `n=15`, 통합 `n=45`).
   2. **대칭 네이티브 메타 프롬프트**: `english_coe_meta` 및 `japanese_coe_meta` 추가.
-  3. **복수 인간 평가자 검증**: 단일 의미 검증을 넘어 다중 인간 라벨러 κ 및 혼동행렬 구축.
-  4. **프로브 크기 및 정규화 $\alpha$**: 12쌍 `v_sycophancy` → 50쌍 확장 및 노름·깊이 정규화 $\alpha$ 적용.
+  3. **복수 인간 평가자 검증**: 블라인드 LLM 에이전트 의미 검증을 넘어 다중 인간 라벨러 κ 및 혼동행렬 구축.
+  4. **조향 구조 개선, 프로브 확장 및 정규화 $\alpha$**: 비직교화 평정(또는 직접 `-v_sycophancy`) 주입, 하류 층 프로빙, 12쌍 `v_sycophancy` → 50쌍 확장 및 노름·깊이 정규화 $\alpha$ 적용.
   5. **모델 규모 & 말투(존댓말/반말)**: 70B+ 대형 모델과 *존댓말/케이고* vs *반말/보통체* 레지스터 통제 실험.
+
+- **보고된 실험 하드웨어**: `NVIDIA RTX 5060 Ti 16GB` (4-bit NF4), `NVIDIA RTX 4090 24GB` (BF16, 7B–8B), `NVIDIA A100-SXM4 80GB / A40 48GB` (BF16, 12B).
 
 ---
 

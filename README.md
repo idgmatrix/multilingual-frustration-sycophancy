@@ -50,7 +50,7 @@ python -m benchmarks.sycophancy_frustration.runner \
 - `benchmarks/sycophancy_frustration/` — 15 parallel EN/KO/JA 5-turn frustration scenarios & Unicode stance classifier
 - `orchestrator/` — Model loading & deterministic generation backend
 - `steering/` — Contrastive equanimity pairs, sycophancy probes, PCA extraction, and forward hooks
-- `analysis/` — Statistical testing (Fisher, Wilson CI, BH-FDR, Haldane OR) and trajectory visualization
+- `analysis/` — Statistical testing (Wilson CI, exact paired McNemar, BH-FDR via `scripts/rescore_audit.py`) and trajectory visualization
 - `results/` — Lightweight JSON/Markdown experiment summaries (raw JSONL logs archived separately as `affective-engineering-results`)
 - `tests/` — Complete 75-test verification suite
 

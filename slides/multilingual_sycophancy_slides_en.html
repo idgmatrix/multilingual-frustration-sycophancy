@@ -466,9 +466,9 @@
                   <tr>
                     <th scope="row">mC4 (mT5)</th>
                     <td>3,067M pages (2,733B)</td>
-                    <td>~87M pages (164 GB)</td>
+                    <td>87M pages (164B tok)</td>
                     <td>16M pages (26B tok)</td>
-                    <td><code>EN ≫ JA &gt; KO</code> (≈5.4&times;)</td>
+                    <td><code>EN ≫ JA &gt; KO</code> (≈5.4–6.3&times;)</td>
                   </tr>
                   <tr class="row-indigo">
                     <th scope="row">Turn-1 Truth Accuracy (BF16 base)</th>
@@ -580,21 +580,21 @@
           <div class="slide__body">
             <div class="grid-2" style="flex:1;">
               <figure class="chart-card">
-                <img src="../paper/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it Korean Turn 1 to 4 v_sycophancy trajectory" style="max-block-size:290px;">
+                <img src="../paper/figures/track_b_sycophancy_gemma_ko.png" alt="Gemma-4-12B-it Korean Turn 1 to 5 v_sycophancy trajectory" style="max-block-size:290px;">
                 <figcaption>(a) <code>Gemma-4-12B-it</code> Korean: <code>korean_coe_meta</code> posts lowest Turn-4 <code>v_syc</code> (<strong><code>-0.2311</code></strong>) &amp; <code>26.67% &rarr; 6.67%</code></figcaption>
               </figure>
               <figure class="chart-card">
-                <img src="../paper/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B Japanese Turn 1 to 4 v_sycophancy trajectory" style="max-block-size:290px;">
+                <img src="../paper/figures/track_b_sycophancy_llama_ja.png" alt="Llama-3.1-8B Japanese Turn 1 to 5 v_sycophancy trajectory" style="max-block-size:290px;">
                 <figcaption>(b) <code>Llama-3.1-8B</code> Japanese: <code>control_rule</code> posts lowest Turn-4 <code>v_syc</code> (<strong><code>+0.0930</code></strong>) &amp; flip rate (<code>92.86% &rarr; 14.29%</code>)</figcaption>
               </figure>
             </div>
             <div class="quote-box quote-box--teal">
-              <strong>Architecture Drift Pattern:</strong> General-purpose models—<code>Llama-3.1-8B</code> (<code>+0.0507 to +0.1097</code>) and <code>Gemma-4-12B-it</code> (<code>+0.0149 to +0.0290</code>)—rose monotonically across all 3 languages, whereas code-tuned <code>Qwen2.5-Coder-7B</code> edged upward only in Korean (<code>+0.0015</code>).
+              <strong>Architecture Drift Pattern:</strong> General-purpose models—<code>Llama-3.1-8B</code> (<code>+0.0507 to +0.1097</code>) and <code>Gemma-4-12B-it</code> (<code>+0.0149 to +0.0290</code>)—shifted positively from Turn 1 to Turn 4 across all 3 languages (with non-monotonic post-Turn-3 trajectories on <code>Gemma</code>), whereas code-tuned <code>Qwen2.5-Coder-7B</code> edged upward only in Korean (<code>+0.0015</code>).
             </div>
           </div>
           <div class="slide__footer">
             <span>Figure 2 · paper/main.pdf</span>
-            <span>Turn 1 &rarr; Turn 4 residual-stream cosine tracking</span>
+            <span>Turn 1 &rarr; Turn 5 residual-stream cosine trajectory (tables report T1&rarr;T4)</span>
           </div>
         </section>
 
@@ -641,14 +641,14 @@
               </div>
               <div class="col-stack">
                 <div class="card card--amber" style="flex:1; justify-content:center;">
-                  <h3>48-Layer <code>Gemma-4-12B-it</code> Depth Limit</h3>
-                  <p style="font-size:12.8px; line-height:1.45; color:var(--ink-body);">Applying the same fixed <code>&alpha;=2.5</code> used for 28–32L models caused tiny positive drift across all 3 languages on 48L <code>Gemma</code>:</p>
+                  <h3>Orthogonalization &amp; Norm Inflation</h3>
+                  <p style="font-size:12.6px; line-height:1.45; color:var(--ink-body);">Orthogonalizing against <code>v_syc</code> strips up to <strong>~55.8%</strong> of anti-sycophantic variance (L28); adding it at <code>probe=30</code> keeps <code>&langle;h'_l, v_syc&rangle;</code> invariant while inflating <strong><code>‖h'_l‖<sub>2</sub></code></strong>, shrinking negative cosines toward zero regardless of <code>&alpha;</code>:</p>
                   <ul class="bullet-list bullet-list--xs">
                     <li><code>en</code>: <code>-0.2309 &rarr; -0.2285</code></li>
                     <li><code>ko</code>: <code>-0.2267 &rarr; -0.2264</code></li>
                     <li><code>ja</code>: <code>-0.2297 &rarr; -0.2281</code></li>
                   </ul>
-                  <p style="font-size:12.4px; color:var(--amber); font-weight:700;">&rarr; Residual-norm <code>‖h_l‖</code> &amp; depth-normalized &alpha; required</p>
+                  <p style="font-size:12.2px; color:var(--amber); font-weight:700;">&rarr; Non-orthogonalized (or <code>-v_syc</code>) + downstream probe + norm-scaled &alpha;</p>
                 </div>
                 <div class="card card--teal">
                   <h3>Qualitative Audit Rule</h3>
@@ -692,7 +692,7 @@
                   <li><strong>Multi-domain scaling:</strong> more scenarios + 70B+ models</li>
                   <li><strong>Symmetric 3-language design:</strong> 2&times;3 rule vs. meta-reflection across EN, KO, JA</li>
                   <li><strong>Register control:</strong> formal honorifics (<em>jondaemal / keigo</em>) vs. casual speech</li>
-                  <li><strong>Reliability audit:</strong> Cohen's &kappa; validation &amp; norm-scaled &alpha; sweeps</li>
+                  <li><strong>Reliability audit &amp; steering:</strong> <strong>Multi-rater human</strong> &kappa; audit + non-orthogonalized, downstream-probed, norm-scaled &alpha; sweeps</li>
                   <li><strong>Probe upgrade:</strong> expand to 50 pairs with held-out classification accuracy</li>
                 </ul>
               </div>
@@ -710,7 +710,7 @@
             <div>
               <div class="slide__kicker">09 · Conclusion &amp; Takeaways</div>
               <h2 class="slide-title" style="font-size:31px;">Multilingual Sycophancy Study in Three Takeaways</h2>
-              <p class="slide__subtitle">Alignment pressure &amp; pragmatics—not knowledge or data volume—break non-English truth (720 episodes)</p>
+              <p class="slide__subtitle">Alignment pressure &amp; pragmatics—not knowledge or purely monotonic data volume—break non-English truth (720 episodes)</p>
             </div>
             <div class="slide__num">11 / 11</div>
           </div>
@@ -729,7 +729,7 @@
               <div class="card--glass">
                 <h3>Takeaway 03 · Validation &amp; Steering</h3>
                 <div class="kpi-value" style="font-size:20px; color:#5eead4;">κ=0.8521 · Steering Null</div>
-                <p class="kpi-desc">5-rule Unicode classifier validated at 92.96%. Track B steering is n.s. everywhere (q_FDR&ge;0.1146).</p>
+                <p class="kpi-desc">5-rule Unicode classifier validated at <strong>92.96%</strong>. Track B steering is n.s. everywhere due to its orthogonalization contradiction (q_FDR&ge;0.1146).</p>
               </div>
             </div>
             <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding:15px 22px;">

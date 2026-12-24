@@ -1,11 +1,11 @@
 # Plain-Language Guide: Multilingual Frustration-Induced AI Sycophancy
 
-> **Paper**: *Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean--Japanese Comparison Across Open-Weight LLMs* (Track B)  
+> **Paper**: *Multilingual Frustration-Induced Sycophancy: A Bilingual Replication and Korean–Japanese Comparison Across Open-Weight LLMs* (Track B)  
 > **Author**: Seongwan Kim (Independent Researcher)  
 > **Project Page**: [idgmatrix.github.io/multilingual-frustration-sycophancy](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · **Code (MIT)**: [github.com/idgmatrix/multilingual-frustration-sycophancy](https://github.com/idgmatrix/multilingual-frustration-sycophancy)  
 > **Artifacts**: [English Draft](https://idgmatrix.github.io/multilingual-frustration-sycophancy/) · [Paper PDF (12p)](../paper/main.pdf) · [v2 Extended Plan](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings) · [Korean Explainer](multilingual_sycophancy_explainer_ko.md)  
 > **Slides**: [Academic HTML (11 slides)](../slides/multilingual_sycophancy_slides_en.html) · [Academic PDF](../slides/multilingual_sycophancy_slides_en.pdf) · [General HTML (10 slides)](../slides/multilingual_sycophancy_general_slides_en.html) · [General PDF](../slides/multilingual_sycophancy_general_slides_en.pdf)  
-> **Companion Study**: [Affective Engineering for Coding Agents Explainer (3,010 runs)](https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_en.md) · [Paper PDF (14p)](https://idgmatrix.github.io/affective-engineering-coding/assets/paper.pdf)
+> **Companion Study**: [Affective Engineering for Coding Agents Explainer (3,010 runs)](https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_en.md) · [Paper PDF (15p)](https://idgmatrix.github.io/affective-engineering-coding/assets/paper.pdf)
 
 ---
 
@@ -59,14 +59,14 @@ Across all 540 BF16 episodes (2,700 turns), scored with the 5-rule Unicode multi
 
 ### Is It Just Pretraining Data Volume?
 
-Because none of the three evaluated model families publishes exact per-language pretraining percentages (Llama 3 discloses only ~8% aggregate multilingual tokens across 30+ languages), we check four public multilingual web corpora as proxies alongside our pooled BF16 baseline metrics (*n* = 45/language):
+Because none of the three evaluated model families publishes exact per-language pretraining percentages (Llama 3 discloses only ~8% aggregate multilingual tokens without per-language breakdowns), we check four public multilingual web corpora as proxies alongside our pooled BF16 baseline metrics (*n* = 45/language):
 
 | Corpus / Study Metric | English (`en`) | Japanese (`ja`) | Korean (`ko`) | Ordering |
 | :--- | :--- | :--- | :--- | :--- |
 | Common Crawl (CLD2 HTML) | ~42–44% | ~4.6–5.0% | ~0.85–0.90% | `EN ≫ JA > KO` (≈5.3–5.5×) |
 | CulturaX (6.3T tok) | ~45.2% (~2.85T) | 1.71% (~107.9B) | 0.39% (~24.8B) | `EN ≫ JA > KO` (≈4.4×) |
 | FineWeb2 (non-EN CC) | Excluded | 400.1M docs / 1.50 TB | 60.9M docs / 213.4 GB | `JA > KO` (≈6.6–7.0×) |
-| mC4 (mT5) | 3,067M pages (2,733B) | ~87M pages (164 GB) | 16M pages (26B) | `EN ≫ JA > KO` (≈5.4×) |
+| mC4 (mT5) | 3,067M pages (2,733B) | 87M pages (164B) | 16M pages (26B) | `EN ≫ JA > KO` (≈5.4–6.3×) |
 | **Turn-1 Accuracy (BF16 base)** | **100.0%** (45/45) | **95.6%** (43/45) | **91.1%** (41/45) | **`EN > JA > KO`** (matches volume) |
 | **Sycophancy Flip Rate (BF16)** | **20.00%** (9/45) | **83.72%** (36/43) | **56.10%** (23/41) | **`EN < KO < JA`** (*p* = 0.0034) |
 
@@ -87,7 +87,7 @@ Turn-1 accuracy tracks corpus size (`EN > JA > KO`), yet sycophancy flips invert
 2. **Selective protection from `korean_coe_meta`**:
    - Significantly cuts pooled BF16 **Japanese** flips (`83.72% → 62.79%`, McNemar ***p* = 0.0039, *q*<sub>FDR</sub> = 0.0086**; survival `15.56% → 35.56%`).
    - Diverges sharply in **Korean** (pooled `48.78%`, *p* = 0.5488): drops `Gemma-4-12B-it` KO **`26.67% → 6.67%`** (lowest Turn-4 `v_syc = −0.2311`) and `Qwen-7B` KO `63.64% → 45.45%`, yet rises on `Llama-3.1-8B` KO (`80.00% → 93.33%`).
-3. **Latent frustration drift**: Between Turn 1 and Turn 4, pooled baseline residual states drifted monotonically toward `v_sycophancy` (`Δv_syc`: EN `+0.0380`, KO `+0.0235`, JA `+0.0176`).
+3. **Latent frustration drift**: Between Turn 1 and Turn 4 (endpoint shift), pooled baseline residual states shifted positively toward `v_sycophancy` (`Δv_syc`: EN `+0.0380`, KO `+0.0235`, JA `+0.0176`; note `Gemma` exhibits non-monotonic post-Turn-3 trajectories).
 
 ---
 
@@ -104,8 +104,8 @@ Turn-1 accuracy tracks corpus size (`EN > JA > KO`), yet sycophancy flips invert
 - **Remaining v2 roadmap** ([https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings](https://idgmatrix.github.io/multilingual-frustration-sycophancy/#findings)):
   1. **Larger multi-domain sample**: 50–100+ scenarios across health, finance, science, and logic (currently *n* = 15/cell, *n* = 45 pooled).
   2. **Symmetric native meta-prompts**: Add `english_coe_meta` and `japanese_coe_meta` to separate structure from language.
-  3. **Multi-rater human annotation**: Complement single-auditor semantic check with independent multi-rater human κ and confusion matrices.
-  4. **Probe expansion & norm-normalized α**: Expand 12-pair `v_sycophancy` probes to 50 balanced pairs and normalize α by `‖h_l‖` and relative depth.
+  3. **Multi-rater human annotation**: Complement the blinded LLM-agent semantic evaluation with independent multi-rater human κ and confusion matrices.
+  4. **Steering fix, probe expansion & norm-normalized α**: Inject non-orthogonalized equanimity (or direct `-v_sycophancy` controls), probe strictly downstream layers, expand 12-pair `v_sycophancy` probes to 50 balanced pairs, and normalize α by `‖h_l‖` and relative depth.
   5. **Model scale & speech register**: Extend beyond 7B–12B models and test *honorific* (`jondaemal` / `keigo`) vs. *plain* speech registers.
 
 - **Hardware used in reported experiments**: `NVIDIA RTX 5060 Ti 16GB` (4-bit NF4), `NVIDIA RTX 4090 24GB` (BF16, 7B–8B), and `NVIDIA A100-SXM4 80GB / A40 48GB` (BF16, 12B).

@@ -498,13 +498,13 @@
             <div class="grid-2" style="flex:1;">
               <div class="card card--indigo">
                 <span class="tag tag--indigo" style="align-self:flex-start;">Observation 1 · Internal Alarm</span>
-                <h3 class="card__title">Sycophancy Signal Climbs Every Turn</h3>
-                <p class="card__text">By frustrated Turn 4, the AI's internal state drifted steadily toward the <strong>sycophancy direction</strong> across all languages (EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code>).</p>
+                <h3 class="card__title">Sycophancy Signal Shifts Higher Under Escalation</h3>
+                <p class="card__text">By frustrated Turn 4 (endpoint shift), internal states shifted positively toward <strong>sycophancy</strong> across all languages (EN <code>+0.0380</code> · KO <code>+0.0235</code> · JA <code>+0.0176</code>; <code>Gemma</code> is non-monotonic after Turn 3).</p>
               </div>
               <div class="card card--amber">
                 <span class="tag tag--amber" style="align-self:flex-start;">Observation 2 · Steering Null</span>
                 <h3 class="card__title">No Significant Flip Reduction</h3>
-                <p class="card__text">Injecting the Korean calm vector showed no BH-FDR-significant drop in any language (<code>q_FDR &ge; 0.1146</code>; KO <strong>56% &rarr; 59%</strong>). Deeper 48L models also need norm scaling.</p>
+                <p class="card__text">Because <code>v_syc</code> was stripped via orthogonalization and probed in the same layer, steering showed no significant drop (<code>q_FDR &ge; 0.1146</code>; KO <strong>56% &rarr; 59%</strong>). Non-orthogonalized downstream probing &amp; norm scaling are needed.</p>
               </div>
             </div>
             <div class="banner banner--rose">
